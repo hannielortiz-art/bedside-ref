@@ -31,7 +31,10 @@ def walk(t, wrap):
         keep = [x for x in sels if not SKIP.search(x)]
         skipped.extend(x for x in sels if SKIP.search(x))
         if not keep: continue
-        rule = '%s { font-size: calc(%spx * var(--fsk, 1))%s; }' % (', '.join(keep), m.group(1), ' !important' if m.group(2) else '')
+        val = 'calc(%spx * var(--fsk, 1))' % m.group(1)
+        # FX3 (Dec 15, 2026): a text field under 16 px makes the iPhone zoom the page on focus, so fields never go below 16 px
+        if re.search(r'\b(input|textarea|select)\b|#lkq|#q\b', ' '.join(keep)) and '::' not in ' '.join(keep) and float(m.group(1)) >= 16: val = 'max(16px, %s)' % val
+        rule = '%s { font-size: %s%s; }' % (', '.join(keep), val, ' !important' if m.group(2) else '')
         for w in reversed(wrap): rule = '%s { %s }' % (w, rule)
         out.append(rule); kept += 1
 walk(strip_comments(css), [])

@@ -9,7 +9,7 @@ body { font-size: calc(16px * var(--fsk, 1)); }
 .setrow > span { font-size: calc(15px * var(--fsk, 1)); }
 .seg button { font-size: calc(14px * var(--fsk, 1)); }
 .sheet .fine { font-size: calc(13px * var(--fsk, 1)); }
-.fullbar input { font-size: calc(17px * var(--fsk, 1)); }
+.fullbar input { font-size: max(16px, calc(17px * var(--fsk, 1))); }
 .fullbar h2 { font-size: calc(19px * var(--fsk, 1)); }
 .fullbar .txt { font-size: calc(16px * var(--fsk, 1)); }
 .rgrp { font-size: calc(14px * var(--fsk, 1)); }
@@ -18,7 +18,7 @@ body { font-size: calc(16px * var(--fsk, 1)); }
 .btn { font-size: calc(14px * var(--fsk, 1)); }
 .note-item .orph { font-size: calc(12px * var(--fsk, 1)); }
 .filters button { font-size: calc(13px * var(--fsk, 1)); }
-#hlpop textarea { font-size: calc(16px * var(--fsk, 1)); }
+#hlpop textarea { font-size: max(16px, calc(16px * var(--fsk, 1))); }
 #hlpop blockquote { font-size: calc(15px * var(--fsk, 1)); }
 #toast { font-size: calc(14px * var(--fsk, 1)); }
 .chnav button { font-size: calc(14px * var(--fsk, 1)); }
@@ -79,7 +79,7 @@ body { font-size: calc(16px * var(--fsk, 1)); }
 .tools .what { font-size: calc(15px * var(--fsk, 1)); }
 .tools .cin label { font-size: calc(14px * var(--fsk, 1)); }
 .tools .cin label span { font-size: calc(12.5px * var(--fsk, 1)); }
-.tools .cin input { font-size: calc(18px * var(--fsk, 1)); }
+.tools .cin input { font-size: max(16px, calc(18px * var(--fsk, 1))); }
 .tools .cseg { font-size: calc(14px * var(--fsk, 1)); }
 .tools .cseg .cfnote { font-size: calc(13px * var(--fsk, 1)); }
 .tools .cout { font-size: calc(15px * var(--fsk, 1)); }
@@ -92,7 +92,7 @@ body { font-size: calc(16px * var(--fsk, 1)); }
 .pearl .phd .txt { font-size: calc(14px * var(--fsk, 1)); }
 .lookup .lktabs button { font-size: calc(14px * var(--fsk, 1)); }
 .lookup .lkn { font-size: calc(12.5px * var(--fsk, 1)); }
-.lookup #lkq { font-size: calc(17px * var(--fsk, 1)); }
+.lookup #lkq { font-size: max(16px, calc(17px * var(--fsk, 1))); }
 .lookup .lkintro, .lookup .lknote { font-size: calc(14px * var(--fsk, 1)); }
 .lookup .lkspecl { font-size: calc(13px * var(--fsk, 1)); }
 .lookup .lktags { font-size: calc(12.5px * var(--fsk, 1)); }
@@ -130,7 +130,7 @@ body { font-size: calc(16px * var(--fsk, 1)); }
 .exbox .exdays small { font-size: calc(14px * var(--fsk, 1)); }
 .exbox .exdate { font-size: calc(14.5px * var(--fsk, 1)); }
 .exbox .exready { font-size: calc(14.5px * var(--fsk, 1)); }
-#content.exam .exset input { font-size: calc(16px * var(--fsk, 1)); }
+#content.exam .exset input { font-size: max(16px, calc(16px * var(--fsk, 1))); }
 #content.exam .exfine { font-size: calc(13px * var(--fsk, 1)); }
 #content.exam .exscore { font-size: calc(18px * var(--fsk, 1)); }
 #content.exam .exscore span { font-size: calc(15px * var(--fsk, 1)); }
@@ -145,16 +145,16 @@ body { font-size: calc(16px * var(--fsk, 1)); }
 #newsSheet .newsl li { font-size: calc(15px * var(--fsk, 1)); }
 .lastread { font-size: calc(13.5px * var(--fsk, 1)); }
 .lastread .rdbtn { font-size: calc(13px * var(--fsk, 1)); }
-#content.unit .unitf input, #content.unit .unitf textarea { font-size: calc(16px * var(--fsk, 1)); }
+#content.unit .unitf input, #content.unit .unitf textarea { font-size: max(16px, calc(16px * var(--fsk, 1))); }
 #content .jump label { font-size: calc(14.5px * var(--fsk, 1)); }
-#content .jump select { font-size: calc(16px * var(--fsk, 1)); }
+#content .jump select { font-size: max(16px, calc(16px * var(--fsk, 1))); }
 #content button.lnk { font-size: calc(14.5px * var(--fsk, 1)); }
 #content details.drugov .ovg { font-size: calc(14px * var(--fsk, 1)); }
 #content details.drugov .chip { font-size: calc(14px * var(--fsk, 1)); }
 #content button.prbtn { font-size: calc(14px * var(--fsk, 1)); }
-#fcPop textarea { font-size: calc(16px * var(--fsk, 1)); }
+#fcPop textarea { font-size: max(16px, calc(16px * var(--fsk, 1))); }
 .tourlvlnote { font-size: calc(14px * var(--fsk, 1)); }
-.tourunit input { font-size: calc(16px * var(--fsk, 1)); }
+.tourunit input { font-size: max(16px, calc(16px * var(--fsk, 1))); }
 #content.review .fclist .fcact { font-size: calc(14px * var(--fsk, 1)); }
 #bkPop .bktab { font-size: calc(15px * var(--fsk, 1)); }
 .tmbar .txt { font-size: calc(15px * var(--fsk, 1)); }
