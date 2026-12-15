@@ -20,7 +20,9 @@ PAIRS = [
  ("    r.setProperty('--fs', (base * settings.fs / 100).toFixed(2) + 'px');",
   "    const fsPx = Math.min(44, base * settings.fs / 100 * sysTextScale());\n"
   "    r.setProperty('--fs', fsPx.toFixed(2) + 'px');\n"
-  "    document.documentElement.toggleAttribute('data-bigtext', fsPx >= 21);   // HIG1: large text stacks label over value in Quick lookup", 1),
+  "    r.setProperty('--fsk', Math.min(2, fsPx / base).toFixed(3));   // HIG1: the app's own screens follow the text size too (1 at 100 percent)\n"
+  "    document.documentElement.toggleAttribute('data-bigtext', fsPx >= 21);   // HIG1: large text stacks label over value in Quick lookup\n"
+  "    document.documentElement.toggleAttribute('data-hugetext', fsPx >= 28);  // HIG1: very large text puts Home tiles in one column", 1),
  ("  document.addEventListener('visibilitychange', () => { schedTick(); syncWake(); });",
   "  document.addEventListener('visibilitychange', () => { schedTick(); syncWake(); });\n"
   "  // HIG1: pick up a changed iOS text size on return; keyboards: Done on number pads, no autocorrect in search fields\n"

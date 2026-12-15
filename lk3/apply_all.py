@@ -11,7 +11,7 @@ def one(s, a, what):
 def css(path):
     s = open(path, encoding='utf-8').read()
     if 'HIG1 (Dec 15, 2026)' in s: sys.exit('css already applied: ' + path)
-    add = rd('lk.css').rstrip('\n') + '\n' + rd('hig.css').rstrip('\n') + '\n'
+    add = rd('scale.css').rstrip('\n') + '\n' + rd('lk.css').rstrip('\n') + '\n' + rd('hig.css').rstrip('\n') + '\n'
     if path.endswith('.html'):
         one(s, '</style>', 'style end'); s = s.replace('</style>', add + '</style>')
     else:

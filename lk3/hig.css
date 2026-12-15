@@ -34,9 +34,22 @@
 .lookup h3.lkh { font-size: calc(var(--fs) * .941); }
 /* Layout at large text sizes: stack the label over the value instead of squeezing two columns */
 :root[data-bigtext] #content.lookup li.lkc .lkkv { grid-template-columns: minmax(0, 1fr); row-gap: 1px; }
+.seg { max-width: 100%; }
+:root[data-bigtext] .seg { flex-wrap: wrap; }
+:root[data-bigtext] .seg button { white-space: normal; }
+#content table.qztab { min-width: 0; }
+:root[data-bigtext] #content table.qztab th, :root[data-bigtext] #content table.qztab td { overflow-wrap: anywhere; hyphens: auto; -webkit-hyphens: auto; }
+:root[data-bigtext] #content div.adv > .advbtn { white-space: normal; text-align: left; max-width: 100%; box-sizing: border-box; }
+:root[data-hugetext] .hometools { grid-template-columns: minmax(0, 1fr); }
+/* three notes set their size inline; they follow the text size too */
+.fine[style*="font-size:13px"], #ncount { font-size: calc(13px * var(--fsk, 1)) !important; }
+.fine[style*="font-size:14px"] { font-size: calc(14px * var(--fsk, 1)) !important; }
 /* Dark Mode: soften photos and figures on a dark page (Night already does) */
 :root[data-theme="dark"]:not([data-tone="night"]) #content .photo img { filter: brightness(.86); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme]):not([data-tone="night"]) #content .photo img { filter: brightness(.86); } }
+/* Dark: search match marks get dark text, as Night and Low vision already do (light text on the gold mark was 2.7 to 1) */
+:root[data-theme="dark"] .res mark, :root[data-theme="dark"] mark.hit, :root[data-theme="dark"] mark.hit * { color: #140c08 !important; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme]) .res mark, :root:not([data-theme]) mark.hit, :root:not([data-theme]) mark.hit * { color: #140c08 !important; } }
 /* Increase Contrast (iOS Accessibility): stronger secondary text, rules and link underlines in every theme but Low vision, which is already maximal */
 @media (prefers-contrast: more) {
   :root:not([data-theme="lowvision"]) { --muted: #3a444a; --line: #9a8b8f; --tborder: #7a5560; --tline: #b9a6aa; --link-ul: #6b1f2c; }
