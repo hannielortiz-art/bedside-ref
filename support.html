@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bedside Ref support</title>
+<meta name="description" content="Support for Bedside Ref, an offline ICU nursing reference.">
+<style>
+body{font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;max-width:42rem;margin:0 auto;padding:1.5rem 1.1rem 3rem;color:#111;background:#fff}
+h1{font-size:1.6rem;color:#0b2545;margin:.2rem 0 .3rem}h2{font-size:1.15rem;color:#0b2545;margin:1.6rem 0 .3rem}
+a{color:#a4161a}.tiny{font-size:.9rem;color:#444}
+@media (prefers-color-scheme:dark){body{background:#111;color:#eee}h1,h2{color:#cfe0ff}a{color:#ff9b9b}.tiny{color:#bbb}}
+</style>
+</head>
+<body>
+<main>
+<h1>Bedside Ref support</h1>
+<p>Bedside Ref is an offline reference and study app for adult ICU nurses: 53 sections with citations, drug monographs, bedside calculators, emergency step-by-step cards and seven CCRN-style practice exams.</p>
+<h2>Help</h2>
+<p>Inside the app, open the menu and choose <em>Questions and answers</em> for how search, annotations, backups, reading settings and updates work.</p>
+<h2>Report an error or ask a question</h2>
+<p>To report an error in the text, select the sentence in the app and tap <em>Report</em>. For anything else, use <em>Contact the author</em> in About this app<span id="em"></span>. Please do not include any patient information.</p>
+<h2>Important</h2>
+<p>Bedside Ref is for education. It is not medical advice or an order. Always follow your orders, your facility&rsquo;s policies and the physician or other licensed provider responsible for the patient.</p>
+<p class="tiny"><a href="privacy.html">Privacy policy</a> &middot; <a href="./">Open Bedside Ref</a></p>
+</main>
+
+<script>
+(function(){var a=[104,97,110,105,101,108,46,111,114,116,105,122],b=[103,109,97,105,108,46,99,111,109];
+var e=String.fromCharCode.apply(null,a)+String.fromCharCode(64)+String.fromCharCode.apply(null,b);
+var s=document.getElementById('em');s.appendChild(document.createTextNode(', or email '));
+var l=document.createElement('a');l.href='mailto:'+e+'?subject='+encodeURIComponent('Bedside Ref: support');l.textContent=e;s.appendChild(l);})();
+</script>
+</body>
+</html>
