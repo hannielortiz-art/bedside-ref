@@ -5,7 +5,7 @@
 .seg button, .lvlpick .seg.lvlseg button { min-width: 44px; min-height: 44px; }
 .btn { min-height: 44px; }
 .chip, .fchip, #content details.drugov .chip { min-height: 44px; }
-.stepper button { width: 44px; height: 44px; }
+.stepper button { width: auto; min-width: 44px; height: 44px; padding: 0 .45em; }
 .tocrow .exp { flex: 0 0 44px; height: 44px; }
 .tocgrp.tg { min-height: 44px; }
 .dlinks button.dplain { min-height: 44px; }
@@ -48,6 +48,8 @@
 .tocgrp span:not(.tgt) { margin-right: calc(6px * var(--fsk, 1) * var(--fsk, 1)); }
 .fullbar input, .fullbar input::placeholder, .lookup #lkq, .lookup #lkq::placeholder { text-overflow: ellipsis; }
 :root[data-hugetext] .lookup .lkbar { position: static; }
+/* at large text the Deep dive pill sits on its own line instead of covering Open the monograph */
+:root[data-bigtext] #content.lookup li.lkc a.lkdd { position: relative; right: auto; bottom: auto; margin: 0 12px 10px 14px; }
 /* A quick second tap on a button no longer zooms the whole page (pinch zoom still works) */
 button, a, summary, label, select, input, [role="button"], [role="link"] { touch-action: manipulation; }
 /* three notes set their size inline; they follow the text size too */

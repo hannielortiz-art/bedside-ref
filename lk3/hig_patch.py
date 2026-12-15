@@ -22,7 +22,9 @@ PAIRS = [
   "    r.setProperty('--fs', fsPx.toFixed(2) + 'px');\n"
   "    r.setProperty('--fsk', Math.min(2, fsPx / base).toFixed(3));   // HIG1: the app's own screens follow the text size too (1 at 100 percent)\n"
   "    document.documentElement.toggleAttribute('data-bigtext', fsPx >= 21);   // HIG1: large text stacks label over value in Quick lookup\n"
-  "    document.documentElement.toggleAttribute('data-hugetext', fsPx >= 28);  // HIG1: very large text puts Home tiles in one column", 1),
+  "    document.documentElement.toggleAttribute('data-hugetext', fsPx >= 28);  // HIG1: very large text puts Home tiles in one column\n"
+  "    const hq = document.getElementById('q');   // HIG1: a short search hint at large text (the long one was cut off); the spoken label keeps the full wording\n"
+  "    if (hq) { if (!hq.dataset.ph) hq.dataset.ph = hq.placeholder; hq.placeholder = fsPx >= 21 ? 'Search' : hq.dataset.ph; hq.setAttribute('aria-label', hq.dataset.ph); }", 1),
  ("  document.addEventListener('visibilitychange', () => { schedTick(); syncWake(); });",
   "  document.addEventListener('visibilitychange', () => { schedTick(); syncWake(); });\n"
   "  // HIG1: pick up a changed iOS text size on return; keyboards: Done on number pads, no autocorrect in search fields\n"
