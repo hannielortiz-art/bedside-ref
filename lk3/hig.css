@@ -41,6 +41,15 @@
 :root[data-bigtext] #content table.qztab th, :root[data-bigtext] #content table.qztab td { overflow-wrap: anywhere; hyphens: auto; -webkit-hyphens: auto; }
 :root[data-bigtext] #content div.adv > .advbtn { white-space: normal; text-align: left; max-width: 100%; box-sizing: border-box; }
 :root[data-hugetext] .hometools { grid-template-columns: minmax(0, 1fr); }
+/* Simulator findings (Dec 15): font cards broke words mid-word on wide phones at large text; the stepper value touched its buttons;
+   the Part label ran into its title in the Contents menu; a cut-off search placeholder; the sticky Quick lookup bar took a third of the screen */
+.fontpick { grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(118px * var(--fsk, 1))), 1fr)); }
+.stepper output { min-width: calc(48px * var(--fsk, 1)); }
+.tocgrp span:not(.tgt) { margin-right: calc(6px * var(--fsk, 1) * var(--fsk, 1)); }
+.fullbar input, .fullbar input::placeholder, .lookup #lkq, .lookup #lkq::placeholder { text-overflow: ellipsis; }
+:root[data-hugetext] .lookup .lkbar { position: static; }
+/* A quick second tap on a button no longer zooms the whole page (pinch zoom still works) */
+button, a, summary, label, select, input, [role="button"], [role="link"] { touch-action: manipulation; }
 /* three notes set their size inline; they follow the text size too */
 .fine[style*="font-size:13px"], #ncount { font-size: calc(13px * var(--fsk, 1)) !important; }
 .fine[style*="font-size:14px"] { font-size: calc(14px * var(--fsk, 1)) !important; }
