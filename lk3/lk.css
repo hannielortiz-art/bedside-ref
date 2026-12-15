@@ -1,0 +1,88 @@
+/* LK2 (Dec 15, 2026): Quick lookup cards styled like the drug monographs: a colored name band (the
+   monograph pill colors, rotating), label and value rows like the monograph table, and the monograph
+   tints for warnings (Watch for, Action threshold) and Report rows. */
+#content.lookup .lkul li.lkc { --lkc: #8c2f3f; --lkcf: #fff; background: var(--paper); border: 1.5px solid var(--tborder); border-radius: 12px; box-shadow: var(--shadow); margin: 0 0 12px; overflow: hidden; }
+#content.lookup .lkul li.lkc.c1 { --lkc: #8a6416; }
+#content.lookup .lkul li.lkc.c2 { --lkc: #6b58a6; }
+#content.lookup .lkul li.lkc.c3 { --lkc: #234a63; }
+#content.lookup .lkul li.lkc.c4 { --lkc: #f6c453; --lkcf: #3a2d05; }
+#content.lookup li.lkc a.lkrow { display: block; padding: 0; color: var(--fg); text-decoration: none; }
+#content.lookup li.lkc a.lkrow b.lkt { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 0; padding: 9px 14px 8px; background: var(--lkc); color: var(--lkcf); font-family: 'BR Digits', Fredoka, sans-serif; font-weight: 600; font-size: var(--fs); line-height: 1.25; }
+#content.lookup li.lkc b.lkt .lkarr { flex: 0 0 auto; font-size: calc(var(--fs) * .765); font-weight: 700; opacity: .9; font-family: inherit; }
+#content.lookup li.lkc .lkkv { display: grid; grid-template-columns: 6.4em minmax(0, 1fr); column-gap: 10px; margin: 0; padding: 8px 14px; border-top: 1px solid var(--tline); font-size: calc(var(--fs) * .853); line-height: 1.42; }
+#content.lookup li.lkc .lkt + .lkkv { border-top: 0; }
+#content.lookup li.lkc .lkkv i { font-style: normal; font-weight: 700; font-size: calc(var(--fs) * .794); line-height: 1.5; color: var(--navy); margin: 0; }
+#content.lookup li.lkc .lkkv.lkd { background: var(--row); }
+#content.lookup li.lkc .lkkv.lkd .lkv { font-weight: 600; }
+#content.lookup li.lkc .lkkv.lkw { background: var(--tipwarn); }
+#content.lookup li.lkc .lkkv.lkw i { font-family: 'BR Digits', Caveat, cursive; font-size: 1.3em; line-height: 1.15; color: #b5301e; }
+#content.lookup li.lkc .lkkv.lkr { background: var(--tipnurse); }
+#content.lookup li.lkc .lkkv.lkr i { color: #5b4a9a; }
+#content.lookup li.lkc .lktags { display: flex; flex-wrap: wrap; gap: 5px; margin: 0; padding: 8px 14px 10px; border-top: 1px solid var(--tline); }
+#content.lookup li.lkc .lktags span { font-size: max(11px, calc(var(--fs) * .706)); font-weight: 700; padding: 2px 9px; border-radius: 10px; background: var(--box); color: var(--fg); }
+#content.lookup li.lkc .lkgo { display: block; padding: 8px 14px 9px; border-top: 1px solid var(--tline); font-size: calc(var(--fs) * .794); font-weight: 700; color: var(--link); }
+#content.lookup .lkul li.lkc { position: relative; }
+#content.lookup li.lkc a.lkdd { position: absolute; right: 12px; bottom: 7px; display: inline-block; margin: 0; padding: 3px 11px; border-radius: 14px; border: 1.5px solid var(--lkc); font-size: calc(var(--fs) * .765); font-weight: 700; color: var(--link); background: var(--paper); text-decoration: none; }
+/* Abbreviations: A to Z letter groups; each letter takes the next monograph color for its badge and card edge */
+#content.lookup h3.lkab { --lkc: #8c2f3f; --lkcf: #fff; display: flex; align-items: center; gap: 10px; margin: 18px 0 8px; font-size: calc(var(--fs) * .794); font-weight: 700; color: var(--muted, #5b6470); }
+#content.lookup .lkgl { --lkc: #8c2f3f; }
+#content.lookup .c1.lkab, #content.lookup .c1.lkgl { --lkc: #8a6416; }
+#content.lookup .c2.lkab, #content.lookup .c2.lkgl { --lkc: #6b58a6; }
+#content.lookup .c3.lkab, #content.lookup .c3.lkgl { --lkc: #234a63; }
+#content.lookup .c4.lkab, #content.lookup .c4.lkgl { --lkc: #f6c453; --lkcf: #3a2d05; }
+#content.lookup h3.lkab .lkltr { display: inline-flex; align-items: center; justify-content: center; width: 1.8em; height: 1.8em; border-radius: .5em; background: var(--lkc); color: var(--lkcf); font-family: 'BR Digits', Fredoka, sans-serif; font-size: calc(var(--fs) * 1.118); font-weight: 600; box-shadow: var(--shadow); }
+#content.lookup .lkul.lkgl { background: var(--paper); border: 1.5px solid var(--tborder); border-left: 6px solid var(--lkc); border-radius: 12px; box-shadow: var(--shadow); overflow: hidden; }
+#content.lookup .lkul.lkgl li.lkc { margin: 0; border: 0; border-radius: 0; box-shadow: none; background: none; border-top: 1px solid var(--tline); }
+#content.lookup .lkul.lkgl li.lkc:first-child { border-top: 0; }
+#content.lookup .lkul.lkgl li.lkc a.lkrow { padding: 9px 14px 10px; }
+#content.lookup .lkul.lkgl li.lkc a.lkrow b.lkt { display: block; padding: 0; background: none; color: var(--fg); font-size: calc(var(--fs) * .941); }
+#content.lookup .lkul.lkgl li.lkc .lkdef { display: block; margin: 2px 0 0; font-size: calc(var(--fs) * .853); line-height: 1.42; }
+:root[data-tone="night"] #content.lookup h3.lkab, :root[data-tone="night"] #content.lookup .lkgl { --lkc: #6b3220; --lkcf: #f6e0c4; }
+:root[data-tone="night"] #content.lookup .c1.lkab, :root[data-tone="night"] #content.lookup .c1.lkgl { --lkc: #6e5012; }
+:root[data-tone="night"] #content.lookup .c2.lkab, :root[data-tone="night"] #content.lookup .c2.lkgl { --lkc: #5e4a3e; }
+:root[data-tone="night"] #content.lookup .c3.lkab, :root[data-tone="night"] #content.lookup .c3.lkgl { --lkc: #4a2e20; }
+:root[data-tone="night"] #content.lookup .c4.lkab, :root[data-tone="night"] #content.lookup .c4.lkgl { --lkc: #b8892b; --lkcf: #1a1204; }
+:root[data-theme="lowvision"] #content.lookup h3.lkab { --lkc: #000; --lkcf: #ffd400; color: #fff; }
+:root[data-theme="lowvision"] #content.lookup h3.lkab .lkltr { border: 2px solid #ffd400; }
+:root[data-theme="lowvision"] #content.lookup .lkul.lkgl { background: #000; border: 2px solid #fff; border-left: 6px solid #ffd400; }
+:root[data-theme="lowvision"] #content.lookup .lkul.lkgl li.lkc { background: #000 !important; border: 0 !important; border-top: 1px solid #fff !important; }
+:root[data-theme="lowvision"] #content.lookup .lkul.lkgl li.lkc b.lkt { color: #ffd400 !important; border: 0; }
+@media (max-width: 359px) { #content.lookup li.lkc .lkkv { grid-template-columns: minmax(0, 1fr); row-gap: 1px; } }
+/* dark (chosen or by device) */
+:root[data-theme="dark"] #content.lookup li.lkc .lkkv i { color: #9cc3df; }
+:root[data-theme="dark"] #content.lookup li.lkc .lkkv.lkw i { color: #ff8a78; }
+:root[data-theme="dark"] #content.lookup li.lkc .lkkv.lkr i { color: #b9a8ee; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) #content.lookup li.lkc .lkkv i { color: #9cc3df; }
+  :root:not([data-theme]) #content.lookup li.lkc .lkkv.lkw i { color: #ff8a78; }
+  :root:not([data-theme]) #content.lookup li.lkc .lkkv.lkr i { color: #b9a8ee; }
+}
+/* night: the monograph's warm night pill colors */
+:root[data-tone="night"] #content.lookup .lkul li.lkc { --lkc: #6b3220; --lkcf: #f6e0c4; }
+:root[data-tone="night"] #content.lookup .lkul li.lkc.c1 { --lkc: #6e5012; }
+:root[data-tone="night"] #content.lookup .lkul li.lkc.c2 { --lkc: #5e4a3e; }
+:root[data-tone="night"] #content.lookup .lkul li.lkc.c3 { --lkc: #4a2e20; }
+:root[data-tone="night"] #content.lookup .lkul li.lkc.c4 { --lkc: #b8892b; --lkcf: #1a1204; }
+:root[data-tone="night"] #content.lookup li.lkc .lkkv i { color: #e0b27a; }
+:root[data-tone="night"] #content.lookup li.lkc .lkkv.lkw i { color: #ff8a78; }
+:root[data-tone="night"] #content.lookup li.lkc .lkkv.lkr i { color: #d6b98f; }
+/* low vision: black, white and yellow, heavier rules, no tints */
+:root[data-theme="lowvision"] #content.lookup .lkul li.lkc { --lkc: #000; --lkcf: #ffd400; background: #000 !important; border: 2px solid #fff !important; }
+:root[data-theme="lowvision"] #content.lookup li.lkc b.lkt { border-bottom: 2px solid #ffd400; }
+:root[data-theme="lowvision"] #content.lookup li.lkc .lkkv, :root[data-theme="lowvision"] #content.lookup li.lkc .lktags, :root[data-theme="lowvision"] #content.lookup li.lkc .lkgo { background: #000 !important; border-top: 1px solid #fff; }
+:root[data-theme="lowvision"] #content.lookup li.lkc .lkkv i { color: #ffd400 !important; }
+:root[data-theme="lowvision"] #content.lookup li.lkc .lktags span { background: #000; border: 1px solid #fff; color: #fff !important; }
+/* LK3: tappable section numbers inside Quick lookup cards, and tap-to-define abbreviations in the book */
+#content.lookup .lkxr { color: var(--link); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.gdef { text-decoration: underline dotted; text-decoration-color: var(--link); text-decoration-thickness: 1.5px; text-underline-offset: 3px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.gdef[aria-expanded="true"] { background: var(--row); border-radius: 3px; }
+.gdpop { position: fixed; z-index: 60; box-sizing: border-box; background: var(--paper); color: var(--fg); border: 1.5px solid var(--tborder); border-radius: 12px; box-shadow: 0 8px 28px rgba(0,0,0,.22); overflow: hidden; font-size: calc(var(--fs) * .882); line-height: 1.42; }
+.gdpop b.gdt { display: block; padding: 8px 14px 7px; background: #8c2f3f; color: #fff; font-family: 'BR Digits', Fredoka, sans-serif; font-weight: 600; font-size: var(--fs); }
+.gdpop .gdd { display: block; padding: 10px 14px; }
+.gdpop a.gdgo { display: block; padding: 9px 14px 10px; border-top: 1px solid var(--tline); font-size: calc(var(--fs) * .824); font-weight: 700; color: var(--link); text-decoration: none; }
+:root[data-tone="night"] .gdpop b.gdt { background: #6b3220; color: #f6e0c4; }
+:root[data-theme="lowvision"] .gdef { text-decoration-color: #ffd400; }
+:root[data-theme="lowvision"] .gdpop { background: #000; color: #fff; border: 2px solid #fff; }
+:root[data-theme="lowvision"] .gdpop b.gdt { background: #000; color: #ffd400; border-bottom: 2px solid #ffd400; }
+:root[data-theme="lowvision"] .gdpop a.gdgo { color: #ffd400; border-top: 1px solid #fff; }
+@media print { .gdef { text-decoration: none; } .gdpop { display: none !important; } }

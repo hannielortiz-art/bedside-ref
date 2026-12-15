@@ -1,0 +1,52 @@
+/* HIG1 (Dec 15, 2026): Apple Human Interface Guidelines pass.
+   Buttons: every control has a hit area of at least 44 by 44 points and a press state.
+   Typography: nothing under 11 points; Quick lookup follows the text size setting.
+   Color and Dark Mode: Increase Contrast is honored; photos are softened on dark backgrounds. */
+.seg button, .lvlpick .seg.lvlseg button { min-width: 44px; min-height: 44px; }
+.btn { min-height: 44px; }
+.chip, .fchip, #content details.drugov .chip { min-height: 44px; }
+.stepper button { width: 44px; height: 44px; }
+.tocrow .exp { flex: 0 0 44px; height: 44px; }
+.tocgrp.tg { min-height: 44px; }
+.dlinks button.dplain { min-height: 44px; }
+.fullbar .txt { min-width: 44px; min-height: 44px; }
+.qclear { width: 44px; height: 44px; }
+.lastread .rdbtn { min-height: 44px; padding-top: 8px; padding-bottom: 8px; }
+#content button.outbtn, #content button.prbtn, #content button.pin.pinsec, #content button.lnk { min-height: 44px; }
+#content button.pinsub, #content button.prsub { width: 44px; height: 44px; margin: -12px -10px -12px -2px; }
+#content .zmb { width: 44px; height: 44px; border-radius: 22px; }
+#content details > summary, #content details.drugov > summary { min-height: 44px; box-sizing: border-box; }
+/* small text buttons keep their look; an invisible pad widens the hit area */
+.pearl .phd .txt, .shelf .shh .txt, #results .txt, #results .qlink, .tools .btnline .txt, #content.review .rvmeta .txt, #content.exam .exset .txt, #content.lookup a.lkdd { position: relative; }
+.pearl .phd .txt::after, .shelf .shh .txt::after, #results .txt::after, #results .qlink::after, .tools .btnline .txt::after, #content.review .rvmeta .txt::after, #content.exam .exset .txt::after, #content.lookup a.lkdd::after { content: ''; position: absolute; left: 50%; top: 50%; width: max(100%, 44px); height: max(100%, 44px); transform: translate(-50%, -50%); }
+#content.lookup a.lkdd { position: absolute; }
+.x { width: 44px; height: 44px; margin: -5px; border: 5px solid transparent; background-clip: padding-box; box-sizing: border-box; }
+/* citations: at least 11 points, and a taller, wider hit area that does not move the text */
+#content sup.cite { font-size: max(.68em, 11px); }
+#content sup.cite a { padding: .6em .32em; margin: -.6em -.32em; }
+#content sup { font-size: max(.72em, 11px); }
+/* press states (a web view gives none by default) */
+.btn:active, .chip:active, #content button.outbtn:active, #content button.prbtn:active, #content button.pin:active, .lastread .rdbtn:active, .stepper button:active, #content .zmb:active, .x:active { filter: brightness(.9); }
+.tile:active, .res:active, .tocrow a:active, .dlinks button:active, #content.lookup li.lkc a.lkrow:active, .note-item:active { background-image: linear-gradient(rgba(127,127,127,.14), rgba(127,127,127,.14)); }
+.txt:active, #content button.lnk:active, #results .qlink:active, #content.lookup a.lkdd:active, .lkxr:active, .gdef:active { opacity: .6; }
+/* Quick lookup follows the text size setting (it was fixed in pixels) */
+.lookup .lkintro, .lookup .lknote { font-size: calc(var(--fs) * .824); }
+.lookup h3.lkh { font-size: calc(var(--fs) * .941); }
+/* Layout at large text sizes: stack the label over the value instead of squeezing two columns */
+:root[data-bigtext] #content.lookup li.lkc .lkkv { grid-template-columns: minmax(0, 1fr); row-gap: 1px; }
+/* Dark Mode: soften photos and figures on a dark page (Night already does) */
+:root[data-theme="dark"]:not([data-tone="night"]) #content .photo img { filter: brightness(.86); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme]):not([data-tone="night"]) #content .photo img { filter: brightness(.86); } }
+/* Increase Contrast (iOS Accessibility): stronger secondary text, rules and link underlines in every theme but Low vision, which is already maximal */
+@media (prefers-contrast: more) {
+  :root:not([data-theme="lowvision"]) { --muted: #3a444a; --line: #9a8b8f; --tborder: #7a5560; --tline: #b9a6aa; --link-ul: #6b1f2c; }
+  :root[data-theme="sepia"] { --muted: #473d31; --line: #8f7f66; --tline: #a8977c; }
+  :root[data-theme="dark"] { --muted: #cfd6da; --line: #7b858c; --tborder: #a98a92; --tline: #6f7880; --link-ul: #f3aebb; }
+  :root:not([data-theme="lowvision"]) #content a:not(.lkrow):not(.btn), :root:not([data-theme="lowvision"]) .res b { text-decoration-thickness: 2px; }
+  :root:not([data-theme="lowvision"]) .gdef { text-decoration-style: solid; }
+  :root:not([data-theme="lowvision"]) #content.lookup .lkul li.lkc, :root:not([data-theme="lowvision"]) #content.lookup .lkul.lkgl, :root:not([data-theme="lowvision"]) .gdpop { border-width: 2px; }
+}
+@media (prefers-contrast: more) and (prefers-color-scheme: dark) {
+  :root:not([data-theme]) { --muted: #cfd6da; --line: #7b858c; --tborder: #a98a92; --tline: #6f7880; --link-ul: #f3aebb; }
+}
+@media (prefers-reduced-motion: reduce) { .btn:active, .chip:active { filter: none; } }
