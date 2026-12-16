@@ -1,0 +1,38 @@
+
+/* ===== B6: centered hero icon; Contents as a grouped list (gray surface, one white group per Part, hairlines) ===== */
+:root:not([data-theme="lowvision"]) .home .gostart.hero .nlsys { display: inline-grid; place-items: center; }
+:root { --nl-grp: #efebe6; --nl-sep: rgba(60,50,45,.17); --nl-sel: rgba(140,47,63,.10); --nl-selink: var(--burg); }
+:root[data-theme="sepia"] { --nl-grp: #e8dcc6; --nl-sep: rgba(80,60,30,.2); --nl-sel: rgba(140,47,63,.12); }
+:root[data-theme="dark"] { --nl-grp: #141618; --nl-sep: rgba(255,255,255,.13); --nl-sel: rgba(243,174,187,.15); --nl-selink: var(--link); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme]) { --nl-grp: #141618; --nl-sep: rgba(255,255,255,.13); --nl-sel: rgba(243,174,187,.15); --nl-selink: var(--link); } }
+:root:not([data-theme="lowvision"]):not([data-tone="night"]) #drawer { background: var(--nl-grp); }
+:root:not([data-theme="lowvision"]):not([data-tone="night"]) #drawer > .tocgrp { margin: 12px 12px 4px; padding: 0 12px; min-height: 44px; display: flex; align-items: center; background: var(--card) !important; box-shadow: none !important; border-radius: 12px; font-weight: 600; }
+:root:not([data-theme="lowvision"]):not([data-tone="night"]) #drawer #tocquick { padding: 0 12px; }
+:root:not([data-theme="lowvision"]):not([data-tone="night"]) #drawer #tocquick .qtip { margin: 8px 12px 12px; }
+:root:not([data-theme="lowvision"]):not([data-tone="night"]) #drawer #tocquick .pitem { background: var(--card); }
+:root:not([data-theme="lowvision"]):not([data-tone="night"]) #drawer #toclist .tgrp { margin: 0 12px 12px; background: var(--card); border-radius: 12px; overflow: hidden; }
+:root:not([data-theme="lowvision"]):not([data-tone="night"]) #drawer #toclist .tocgrp.tg, :root:not([data-theme="lowvision"]):not([data-tone="night"]) #drawer #toclist .tocgrp.tg[aria-expanded="true"] { margin: 0; width: 100%; padding: 9px 8px 9px 12px; border-radius: 0; background: var(--card) !important; box-shadow: none !important; }
+:root:not([data-theme="lowvision"]):not([data-tone="night"]) #drawer #toclist .tocgrp.tg:focus-visible, :root:not([data-theme="lowvision"]):not([data-tone="night"]) #drawer #toclist .tocrow a:focus-visible, :root:not([data-theme="lowvision"]):not([data-tone="night"]) #drawer #toclist .tocrow .exp:focus-visible, :root:not([data-theme="lowvision"]):not([data-tone="night"]) #drawer #toclist .subs a:focus-visible { outline-offset: -3px; }
+:root:not([data-theme="lowvision"]):not([data-tone="night"]) #drawer .tgbody { padding-bottom: 0; }
+:root:not([data-theme="lowvision"]):not([data-tone="night"]) #drawer .tocrow { position: relative; align-items: center; }
+:root:not([data-theme="lowvision"]):not([data-tone="night"]) #drawer .tocrow::before, :root:not([data-theme="lowvision"]):not([data-tone="night"]) #drawer .subs li::before { content: ""; position: absolute; top: 0; left: 12px; right: 0; height: 1px; background: var(--nl-sep); pointer-events: none; }
+:root:not([data-theme="lowvision"]):not([data-tone="night"]) #drawer .tocrow > a { padding: 8px 2px 8px 12px; min-height: 44px; box-sizing: border-box; border-radius: 0; }
+:root:not([data-theme="lowvision"]):not([data-tone="night"]) #drawer .tocrow > a .n { color: var(--muted); font-variant-numeric: tabular-nums; }
+:root:not([data-theme="lowvision"]):not([data-tone="night"]) #drawer .tocrow.cur { background: var(--nl-sel); }
+:root:not([data-theme="lowvision"]):not([data-tone="night"]) #drawer .tocrow.cur > a { background: transparent; color: var(--nl-selink); }
+:root:not([data-theme="lowvision"]):not([data-tone="night"]) #drawer .tocrow.cur > a .n { color: var(--nl-selink); }
+:root:not([data-theme="lowvision"]):not([data-tone="night"]) #drawer .subs { margin: 0; border-left: 0 !important; }
+:root:not([data-theme="lowvision"]):not([data-tone="night"]) #drawer .subs li { position: relative; }
+:root:not([data-theme="lowvision"]):not([data-tone="night"]) #drawer .subs li::before { left: 46px; }
+:root:not([data-theme="lowvision"]):not([data-tone="night"]) #drawer .subs a { display: flex; gap: 8px; align-items: center; padding: 8px 12px 8px 46px; min-height: 44px; box-sizing: border-box; }
+:root:not([data-theme="lowvision"]):not([data-tone="night"]) #drawer .subs a b { flex: 0 0 auto; min-width: 3em; margin-right: 0; color: var(--muted); font-variant-numeric: tabular-nums; }
+:root:not([data-theme="lowvision"]):not([data-tone="night"]) #drawer .tocrow > a, :root:not([data-theme="lowvision"]):not([data-tone="night"]) #drawer .subs a { min-width: 0; overflow-wrap: anywhere; }
+:root:not([data-theme="lowvision"]):not([data-tone="night"]) #drawer .tocrow > a > span:last-child { min-width: 0; }
+:root:not([data-theme="lowvision"]):not([data-tone="night"]) #drawer .dlinks { border-top: 0; margin: 6px 12px; padding: 6px 8px; background: var(--card); border-radius: 12px; }
+
+/* B6 icons: one picture per chapter group; groups that are not a body system share one neutral color */
+:root:not([data-theme="lowvision"]) :is([data-sys="orient"], [data-sys="rest"], [data-sys="shift"], [data-sys="assess"], [data-sys="alert"], [data-sys="talk"], [data-sys="people"], [data-sys="lines"], [data-sys="handling"], [data-sys="ethics"], [data-sys="law"], [data-sys="exam"], [data-sys="quick"]) { --nl-c: var(--sys-practice); }
+
+:root { --sys-orient: var(--sys-practice); --sys-rest: var(--sys-practice); --sys-shift: var(--sys-practice); --sys-assess: var(--sys-practice); --sys-alert: var(--sys-practice); --sys-talk: var(--sys-practice); --sys-people: var(--sys-practice); --sys-lines: var(--sys-practice); --sys-handling: var(--sys-practice); --sys-ethics: var(--sys-practice); --sys-law: var(--sys-practice); --sys-exam: var(--sys-practice); --sys-quick: var(--sys-practice); --sys-lab: var(--sys-blood); --sys-burn: var(--sys-trauma); --sys-ortho: var(--sys-trauma); }   /* color for the top bar number and banners */
+:root:not([data-theme="lowvision"]) [data-sys="lab"] { --nl-c: var(--sys-blood); }
+:root:not([data-theme="lowvision"]) :is([data-sys="burn"], [data-sys="ortho"]) { --nl-c: var(--sys-trauma); }

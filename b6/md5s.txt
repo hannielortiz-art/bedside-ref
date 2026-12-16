@@ -1,0 +1,4 @@
+e3d92f82c6ab5519a5092a8fa62de8c3  apply_b6.py
+540a38caedbbba51b64dd9518c81a009  add_news.py
+fb6d2d7d51a79f84dd098944edf08a4b  b6.css
+2c539660a86a07507d498c1c989ef810  icons_block.js
