@@ -1,0 +1,76 @@
+
+/* ===== B5 new look: one color and icon per body system, livelier Home (not in Low vision) ===== */
+:root { --nl-mat: rgba(251,247,242,.92); --nl-matline: rgba(60,40,45,.14); --nl-tab: #5a6166; --nl-ink: #1f2427;
+  --sys-cardio: #bc3346; --sys-resp: #1d6cac; --sys-neuro: #7b4fb0; --sys-renal: #107468; --sys-blood: #aa4c16;
+  --sys-infect: #33742e; --sys-meds: #876100; --sys-trauma: #8a5a3c; --sys-practice: #56646c; --nl-navy: #234a63; }
+:root[data-theme="sepia"] { --nl-mat: rgba(243,234,217,.92); }
+:root[data-theme="dark"] { --nl-mat: rgba(27,30,33,.90); --nl-matline: rgba(255,255,255,.12); --nl-tab: #9aa5ab; --nl-ink: #e9e5e0;
+  --sys-cardio: #ff7d8e; --sys-resp: #6cb6ff; --sys-neuro: #c6a5f2; --sys-renal: #5fd3c3; --sys-blood: #ffa36b;
+  --sys-infect: #84d77c; --sys-meds: #f2c14e; --sys-trauma: #dba582; --sys-practice: #aab7be; --nl-navy: #8fb9d8; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme]) { --nl-mat: rgba(27,30,33,.90); --nl-matline: rgba(255,255,255,.12); --nl-tab: #9aa5ab; --nl-ink: #e9e5e0;
+  --sys-cardio: #ff7d8e; --sys-resp: #6cb6ff; --sys-neuro: #c6a5f2; --sys-renal: #5fd3c3; --sys-blood: #ffa36b;
+  --sys-infect: #84d77c; --sys-meds: #f2c14e; --sys-trauma: #dba582; --sys-practice: #aab7be; --nl-navy: #8fb9d8; } }
+:root[data-theme="dark"][data-tone="night"] { --nl-mat: rgba(19,13,10,.92); --nl-tab: #dcc08f; --nl-ink: #ecd0a2; }
+:root:not([data-theme="lowvision"]) .home.tiles .hhead b { color: var(--nl-ink) !important; }
+:root:not([data-theme="lowvision"]) .home.tiles .hhead { position: relative; }
+:root:not([data-theme="lowvision"]) .home .gostart.hero { position: relative; overflow: hidden; background: linear-gradient(135deg, #9b3446, #6b1f2c) !important; color: #fff !important; box-shadow: 0 6px 18px rgba(107,31,44,.28); }
+:root:not([data-theme="lowvision"]) .home .gostart.hero::after { content: ''; position: absolute; right: 14px; top: 10px; width: 150px; height: 46px; opacity: .30; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 190 60'%3E%3Cpath d='M0 40h52l8-6 7 6h10l6-30 8 46 7-26 6 10h24l9-8 9 8h44' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right bottom / contain; }
+:root:not([data-theme="lowvision"]) .home .gostart.hero .hbar { background: rgba(255,255,255,.22) !important; }
+:root:not([data-theme="lowvision"]) .home .gostart.hero .hbar i { background: #fff !important; }
+:root:not([data-theme="lowvision"]) .home .gostart.hero .nlsys { display: inline-flex; vertical-align: -3px; margin-right: 6px; }
+:root:not([data-theme="lowvision"]) .nl-today { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0 2px; }
+:root:not([data-theme="lowvision"]) .nl-today button { display: flex; align-items: center; gap: 10px; text-align: left; padding: 12px; border-radius: 16px; border: 0; background: var(--card); color: var(--fg); box-shadow: var(--shadow); font: inherit; cursor: pointer; min-height: 44px; }
+:root:not([data-theme="lowvision"]) .nl-today button:active { transform: scale(.98); }
+:root:not([data-theme="lowvision"]) .nl-ring { flex: 0 0 auto; width: calc(52px * var(--fsk,1)); height: calc(52px * var(--fsk,1)); }
+:root:not([data-theme="lowvision"]) .nl-ring circle { fill: none; stroke-width: 6; }
+:root:not([data-theme="lowvision"]) .nl-ring .tr { stroke: var(--line); }
+:root:not([data-theme="lowvision"]) .nl-ring .fg { stroke-linecap: round; transform: rotate(-90deg); transform-origin: 50% 50%; }
+:root:not([data-theme="lowvision"]) .nl-ring text { font: 700 15px 'BR Digits', Nunito, sans-serif; fill: var(--fg); text-anchor: middle; dominant-baseline: central; }
+:root:not([data-theme="lowvision"]) .nl-today b { display: block; font-size: max(11px, calc(15px * var(--fsk,1))); line-height: 1.2; }
+:root:not([data-theme="lowvision"]) .nl-today small { display: block; font-size: max(11px, calc(12.5px * var(--fsk,1))); color: var(--muted); line-height: 1.3; margin-top: 2px; }
+:root:not([data-theme="lowvision"])[data-hugetext] .nl-today { grid-template-columns: 1fr; }
+:root:not([data-theme="lowvision"]) .home .examcd { display: none !important; }
+:root:not([data-theme="lowvision"]) .home.tiles .hometools .tile .tico { width: 22px !important; height: 22px !important; padding: 7px; border-radius: 10px; box-sizing: content-box; color: #fff !important; background: var(--nl-tile, var(--nl-navy)); }
+:root[data-theme="dark"] .home.tiles .hometools .tile .tico { color: #111 !important; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme]) .home.tiles .hometools .tile .tico { color: #111 !important; } }
+:root:not([data-theme="lowvision"]) .home .pearl { position: relative; border-left: 4px solid var(--gold) !important; }
+:root:not([data-theme="lowvision"]) .home .pearl .phd h3::before { content: ''; display: inline-block; width: 18px; height: 18px; margin-right: 6px; vertical-align: -3px;
+  background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1.2 1.6 1.2 2.5h5.6c0-.9.4-1.7 1.2-2.5A6 6 0 0 0 12 3Z' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1.2 1.6 1.2 2.5h5.6c0-.9.4-1.7 1.2-2.5A6 6 0 0 0 12 3Z' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+:root:not([data-theme="lowvision"]) .nlsys { display: inline-grid; place-items: center; flex: 0 0 auto; width: calc(26px * var(--fsk,1)); height: calc(26px * var(--fsk,1)); border-radius: 8px; background: var(--nl-c); color: #fff; }
+:root[data-theme="dark"] .nlsys { color: #121416; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme]) .nlsys { color: #121416; } }
+:root:not([data-theme="lowvision"]) .nlsys svg { width: 62%; height: 62%; }
+:root:not([data-theme="lowvision"]) [data-sys="cardio"] { --nl-c: var(--sys-cardio); }
+:root:not([data-theme="lowvision"]) [data-sys="resp"] { --nl-c: var(--sys-resp); }
+:root:not([data-theme="lowvision"]) [data-sys="neuro"] { --nl-c: var(--sys-neuro); }
+:root:not([data-theme="lowvision"]) [data-sys="renal"] { --nl-c: var(--sys-renal); }
+:root:not([data-theme="lowvision"]) [data-sys="blood"] { --nl-c: var(--sys-blood); }
+:root:not([data-theme="lowvision"]) [data-sys="infect"] { --nl-c: var(--sys-infect); }
+:root:not([data-theme="lowvision"]) [data-sys="meds"] { --nl-c: var(--sys-meds); }
+:root:not([data-theme="lowvision"]) [data-sys="trauma"] { --nl-c: var(--sys-trauma); }
+:root:not([data-theme="lowvision"]) [data-sys="practice"] { --nl-c: var(--sys-practice); }
+:root:not([data-theme="lowvision"]) #drawer .tocgrp { background: var(--card) !important; color: var(--nl-ink) !important; text-transform: none !important; letter-spacing: 0 !important;
+  border-radius: 12px !important; box-shadow: var(--shadow) !important; font-family: Nunito, system-ui, sans-serif !important; font-weight: 700 !important; }
+:root:not([data-theme="lowvision"]) #drawer .tocgrp[style*="navy"] { background: var(--card) !important; }
+:root:not([data-theme="lowvision"]) #drawer .tocgrp span:not(.tgt) { display: block; font-family: Nunito, system-ui, sans-serif !important; font-size: max(11px, calc(12px * var(--fsk,1))) !important; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--nl-tab) !important; margin: 0 0 1px !important; }
+:root:not([data-theme="lowvision"]) #drawer .tocgrp .tgt > span { color: var(--nl-tab) !important; }
+:root:not([data-theme="lowvision"]) #drawer .tocgrp.tg[aria-expanded="true"] { background: var(--card) !important; box-shadow: inset 4px 0 0 var(--burg), var(--shadow) !important; }
+:root:not([data-theme="lowvision"]) #drawer .tocgrp > svg { color: var(--muted); }
+:root:not([data-theme="lowvision"]) #drawer .tocrow a { display: flex; align-items: center; gap: 10px; }
+:root:not([data-theme="lowvision"]) #drawer .tocrow a .nlsys { order: -1; }
+:root:not([data-theme="lowvision"]) .nl-hasys { display: flex !important; align-items: center; gap: 10px; }
+:root:not([data-theme="lowvision"]) .nl-lk .lkt { background: var(--nl-c) !important; color: #fff !important; }
+:root[data-theme="dark"] .nl-lk .lkt { color: #121416 !important; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme]) .nl-lk .lkt { color: #121416 !important; } }
+:root:not([data-theme="lowvision"]) .nl-lk { border-color: color-mix(in srgb, var(--nl-c) 45%, var(--line)) !important; }
+:root:not([data-theme="lowvision"]) #content .nl-chsys { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; font-size: max(11px, calc(13px * var(--fsk,1))); font-weight: 800; color: var(--nl-c); letter-spacing: .02em; }
+:root:not([data-theme="lowvision"]) .nl-ring .ic { color: var(--muted); }
+:root:not([data-theme="lowvision"]) .nl-today .nl-ico { stroke: var(--muted); }
+:root:not([data-theme="lowvision"]) section.chap.nl-ban > h2:first-of-type { background: linear-gradient(135deg, var(--nl-ban), #1d2226 220%) !important; }
+:root:not([data-theme="lowvision"]) #bartitle .n { background: var(--nl-sys, var(--burg)) !important; color: #fff !important; }
+:root[data-theme="dark"] #bartitle .n { background: var(--nl-sys, var(--link)) !important; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme]) #bartitle .n { background: var(--nl-sys, var(--link)) !important; } }
+:root[data-theme="dark"] #bartitle .n { color: #141618 !important; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme]) #bartitle .n { color: #141618 !important; } }

@@ -1,0 +1,17 @@
+
+/* ===== B5 lighter bars: see-through material, wine only on the selected tab (Apple: accent color sparingly) ===== */
+:root:not([data-theme="lowvision"]) { --chrome: var(--bg) !important; --chrome-fg: var(--fg) !important; }
+:root:not([data-theme="lowvision"]) #bar { background: var(--nl-mat) !important; color: var(--nl-ink) !important; box-shadow: none !important;
+  border-bottom: .5px solid var(--nl-matline) !important; -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); }
+:root:not([data-theme="lowvision"]) #bar .ib { color: var(--burg); }
+:root[data-theme="dark"] #bar .ib { color: var(--link); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme]) #bar .ib { color: var(--link); } }
+:root:not([data-theme="lowvision"]) #bar .ib:active, :root:not([data-theme="lowvision"]) #bar .ib.on { background: var(--box) !important; }
+:root:not([data-theme="lowvision"]) #bartitle { color: var(--nl-ink); font-weight: 700; }
+:root:not([data-theme="lowvision"])[data-bbar="on"] #bbar { background: var(--nl-mat) !important; border-top: .5px solid var(--nl-matline) !important; box-shadow: none !important;
+  -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); }
+:root:not([data-theme="lowvision"])[data-bbar="on"] #bbar button { color: var(--nl-tab) !important; font-weight: 600; background: transparent !important; }
+:root:not([data-theme="lowvision"])[data-bbar="on"] #bbar button.on { color: var(--burg) !important; background: transparent !important; font-weight: 800; }
+:root[data-theme="dark"][data-bbar="on"] #bbar button.on { color: var(--link) !important; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme])[data-bbar="on"] #bbar button.on { color: var(--link) !important; } }
+:root:not([data-theme="lowvision"])[data-bbar="on"] #bbar button.on svg { fill: currentColor; fill-opacity: .16; }

@@ -1,0 +1,39 @@
+
+/* ===== B5 (build 5, Dec 16, 2026): Apple guideline fixes ===== */
+/* audit 1: small-caps spans stay inline in calculator results (P/F, A-a) */
+.tools .cout span.smcp { display: inline; margin-top: 0; }
+/* audit 2: citation numbers in colored header cells take the header's own text color */
+th sup.cite, th sup.cite a { color: inherit !important; }
+th sup.cite a { text-decoration: underline; }
+/* audit 3: 44 pt tap targets */
+#calc-jump a, #nfilt button, button.qlink, a.lkdd, #tourSkip { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; }
+#calc-gcs button, #rassSteps button, #camSteps button, #ciwaItems button, #sofaVer button, #sofaItems button { min-height: 44px; box-sizing: border-box; }
+/* audit 4: nothing under 11 pt in calculator reference lists */
+#content ol.calcrefs > li::before { font-size: 11px !important; min-width: 1.7em; height: 1.7em; line-height: 1.7em; }
+/* long press on a control: no text selection or Copy, Look Up, Translate menu (book text keeps them) */
+button, [role="button"], [role="tab"], .seg, #bbar, #bar, .tile, .lktabs, .fchip, label.qzopt, .mkopt { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+/* no dashed ring on a heading the app focuses for VoiceOver (it is not a control); controls keep their focus ring */
+#page [tabindex="-1"]:focus, #page:focus:not(:focus-visible), main:focus:not(:focus-visible) { outline: none !important; }
+/* a tapped bar button does not stay lit on a touch screen */
+@media (hover: none) {
+  #bar .ib:hover:not(:active) { background: transparent !important; }
+  #bbar button:hover:not(:active):not(.on) { background: transparent !important; }
+}
+/* timers: digits keep their width so Pause does not shift */
+#qzClock, #mkClock, .tmbar { font-variant-numeric: tabular-nums; }
+/* free water and creatinine clearance choices show which one is picked */
+#cFwGrp button[aria-pressed="true"], #cCrSex button[aria-pressed="true"] { background: var(--burg); color: #fff; border-color: var(--burg); }
+:root[data-theme="lowvision"] #cFwGrp button[aria-pressed="true"], :root[data-theme="lowvision"] #cCrSex button[aria-pressed="true"] { background: #ffd400; color: #000; border-color: #ffd400; }
+/* keyboard up: the bottom tab bar steps aside so it never covers fields or results */
+:root.kbopen #bbar { display: none !important; }
+:root.kbopen body { padding-bottom: 0 !important; }
+/* iPhone Duo and landscape: keep content clear of the camera and rounded corners on the sides */
+#bar { padding-left: max(6px, env(safe-area-inset-left)) !important; padding-right: max(6px, env(safe-area-inset-right)) !important; }
+#bbar { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
+#page { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
+.sheet, #search, #notes, #settings, #drawer { padding-right: env(safe-area-inset-right); }
+#drawer { padding-left: env(safe-area-inset-left); }
+/* wide screens (iPhone Duo open, landscape): a comfortable line length that does not cross the fold */
+@media (min-width: 700px) { #content { max-width: min(var(--maxw, 40em), 42em); margin-left: auto; margin-right: auto; } }
+/* haptics switch shows only inside the iPhone app */
+#hapRow[hidden] { display: none; }
