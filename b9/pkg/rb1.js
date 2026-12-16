@@ -21,15 +21,18 @@
   bar.insertBefore(back, $('#menuBtn'));
   $('#searchBtn').classList.add('rbround');
   const pill = document.createElement('nav'); pill.id = 'rbPill'; pill.setAttribute('aria-label', 'Reading toolbar');
-  pill.innerHTML = '<button type="button" data-rb="toc" aria-label="Contents">' + I.list + '</button>' +
-    '<button type="button" data-rb="find" aria-label="Find in page">' + I.find + '</button>' +
-    '<button type="button" data-rb="notes" aria-label="Highlights and notes">' + I.mark + '</button>' +
-    '<button type="button" data-rb="ts" aria-label="Text size">' + I.aa + '</button>' +
-    '<button type="button" data-rb="more" aria-label="More" aria-haspopup="menu" aria-expanded="false">' + I.more + '</button>';
+  pill.innerHTML = '<button type="button" id="rbToc" data-rb="toc" aria-label="Contents" aria-controls="drawer" aria-expanded="false">' + I.list + '</button>' +
+    '<button type="button" id="rbFindBtn" data-rb="find" aria-label="Find in page">' + I.find + '</button>' +
+    '<button type="button" id="rbNotes" data-rb="notes" aria-label="Highlights and notes">' + I.mark + '</button>' +
+    '<button type="button" id="rbTs" data-rb="ts" aria-label="Text size">' + I.aa + '</button>' +
+    '<button type="button" id="rbMoreBtn" data-rb="more" aria-label="More" aria-haspopup="menu" aria-controls="rbMore" aria-expanded="false">' + I.more + '</button>';
   document.body.appendChild(pill);
+  { const mb = $('#menuBtn'), tb = pill.querySelector('#rbToc'), sync = () => tb.setAttribute('aria-expanded', mb.getAttribute('aria-expanded') === 'true' ? 'true' : 'false');
+    new MutationObserver(sync).observe(mb, { attributes: true, attributeFilter: ['aria-expanded'] }); sync(); }
   const more = document.createElement('div'); more.id = 'rbMore'; more.setAttribute('role', 'menu'); more.hidden = true;
   const scr = document.createElement('div'); scr.id = 'rbScrim'; scr.hidden = true;
-  document.body.appendChild(scr); document.body.appendChild(more);
+  document.body.appendChild(scr);
+  { const w = document.createElement('nav'); w.setAttribute('aria-label', 'More reading actions'); w.appendChild(more); document.body.appendChild(w); }   // the menu sits in a landmark
   const NAMED = /^(terms|about|faq|tools|lookup|review|quiz|exam|scenarios|news|unit|mock)$/;
   let depth = 0;
   function sync() {
@@ -65,6 +68,7 @@
   });
   more.addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return; const m = b.dataset.m, s = cur(); closeMore();
+    if (more.contains(document.activeElement) || document.activeElement === document.body) { try { $('#rbMoreBtn').focus({ preventScroll: true }); } catch (x) {} }
     const hit = (sel) => { const x = s && s.querySelector(sel); if (x) x.click(); };
     if (m === 'out') hit('.outbtn'); else if (m === 'set') $('#setBtn').click(); else if (m === 'pin') hit('.pinsec');
     else if (m === 'read') hit('.rdbtn'); else if (m === 'print') hit('.prbtn'); else if (m === 'home') location.hash = '';
@@ -111,7 +115,8 @@
   function syncFindBtns() { $('#rbFindUp', fb).disabled = $('#rbFindDn', fb).disabled = hits.length < 2; }
   function step(d) { if (!hits.length) return; hi = (hi + d + hits.length) % hits.length; showCur(); }
   function openFind() { closeAll2(); fb.hidden = false; document.documentElement.classList.add('rbfinding'); fIn.value = ''; runFind(); setTimeout(() => fIn.focus(), 30); placeFind(); }
-  function closeFind() { fb.hidden = true; document.documentElement.classList.remove('rbfinding'); clearHL(); hits = []; fIn.blur(); }
+  function closeFind() { const had = fb.contains(document.activeElement); fb.hidden = true; document.documentElement.classList.remove('rbfinding'); clearHL(); hits = []; fIn.blur();
+    if (had && document.documentElement.classList.contains('rb1')) { try { $('#rbFindBtn').focus({ preventScroll: true }); } catch (x) {} } }
   function closeAll2() { const s = document.getElementById('scrim'); if (s && !s.hidden) s.click(); }
   function placeFind() { const vv = window.visualViewport; if (!vv) return; fb.style.bottom = Math.max(0, window.innerHeight - vv.height - vv.offsetTop) + 'px'; }
   if (window.visualViewport) { visualViewport.addEventListener('resize', placeFind); visualViewport.addEventListener('scroll', placeFind); }
@@ -122,5 +127,5 @@
   $('#rbFindDone', fb).addEventListener('click', closeFind);
   window.addEventListener('hashchange', closeFind);
   window.rbFindDemo = (q) => { openFind(); fIn.value = q; runFind(); step(1); };
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !more.hidden) closeMore(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !more.hidden) { const k = more.contains(document.activeElement); closeMore(); if (k) $('#rbMoreBtn').focus(); } });
 })();
