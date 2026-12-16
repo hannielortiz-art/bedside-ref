@@ -19,7 +19,9 @@
 :root:not([data-theme="lowvision"]) .home .gostart.hero .hbar { background: rgba(255,255,255,.22) !important; }
 :root:not([data-theme="lowvision"]) .home .gostart.hero .hbar i { background: #fff !important; }
 :root:not([data-theme="lowvision"]) .home .gostart.hero .nlsys { display: inline-flex; vertical-align: -3px; margin-right: 6px; }
-:root:not([data-theme="lowvision"]) .nl-today { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0 2px; }
+:root:not([data-theme="lowvision"]) .nl-today { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 14px 0 2px; }
+:root:not([data-theme="lowvision"]) .nl-today button, :root:not([data-theme="lowvision"]) .nl-today button > span { min-width: 0; overflow-wrap: break-word; }
+:root:not([data-theme="lowvision"])[data-bigtext] .nl-today { grid-template-columns: minmax(0, 1fr); }
 :root:not([data-theme="lowvision"]) .nl-today button { display: flex; align-items: center; gap: 10px; text-align: left; padding: 12px; border-radius: 16px; border: 0; background: var(--card); color: var(--fg); box-shadow: var(--shadow); font: inherit; cursor: pointer; min-height: 44px; }
 :root:not([data-theme="lowvision"]) .nl-today button:active { transform: scale(.98); }
 :root:not([data-theme="lowvision"]) .nl-ring { flex: 0 0 auto; width: calc(52px * var(--fsk,1)); height: calc(52px * var(--fsk,1)); }

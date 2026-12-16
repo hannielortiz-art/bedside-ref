@@ -11,7 +11,7 @@ ITEMS = [
     "In the iPhone app, Bedside Ref opens where you left off and keeps a second copy of your notes, highlights, and progress in the app's own storage on your phone.",
     "Leaving the app pauses a timed quiz or mock examination; tap Resume to carry on.",
     "While you type, the bottom bar steps aside, and a back swipe no longer loses a flashcard you are writing.",
-    "Larger buttons, no text smaller than 11 points, and citation numbers you can see in colored table headers.",
+    "Larger buttons, small print no smaller than 11 points at the standard text size, and citation numbers you can see in colored table headers.",
     "In the iPhone app, Settings has a Haptics switch.",
 ]
 e = "    {'date': 'December 16, 2026', 'since': '2026-12-16.0000', 'items': [\n" + ''.join('        %r,\n' % i for i in ITEMS) + "    ]},\n"

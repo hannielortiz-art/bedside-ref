@@ -1,7 +1,7 @@
-b807d0788d54f318a75955efac7cdca6  add_news.py
+f2af52a74482d8568bd447d66c6e3546  add_news.py
 4d61bbe53aad088ee5d49d77747fe03b  apply_b5.py
 e45aa2db2125b7a7b514ac387cf0e12c  apply_ios.py
 465be97c347c670af42c108932264f32  b5_fix.css
 5ca9c37e25026a6528675e6232038745  nl_bars.css
-d95e508c1fd6e8601e5cd4bdd1400375  nl_core.css
+dc869386ae862c46cedf45885fce5435  nl_core.css
 2c9b53ea6f9535841306d795e6fd4f05  b5_tail.js
