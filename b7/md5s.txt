@@ -1,3 +1,3 @@
 ac18fcdfa9e713d9f53a97d520bb1bf6  apply_b7.py
 f2e97a0da3ce8a3b435f83cd4969c0e5  add_news.py
-0707d1ce6cfc26c8daa843a441584eaf  b7_edits.py
+35e5dcf89f154215a2582c9f961fb880  b7_edits.py
