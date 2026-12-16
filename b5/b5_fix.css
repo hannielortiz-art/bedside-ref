@@ -6,12 +6,12 @@
 th sup.cite, th sup.cite a { color: inherit !important; }
 th sup.cite a { text-decoration: underline; }
 /* audit 3: 44 pt tap targets */
-#calc-jump a, #nfilt button, button.qlink, a.lkdd, #tourSkip { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; }
+#calc-jump a, #nfilt button, button.qlink, #tourSkip { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; }
 #calc-gcs button, #rassSteps button, #camSteps button, #ciwaItems button, #sofaVer button, #sofaItems button { min-height: 44px; box-sizing: border-box; }
 /* audit 4: nothing under 11 pt in calculator reference lists */
 #content ol.calcrefs > li::before { font-size: 11px !important; min-width: 1.7em; height: 1.7em; line-height: 1.7em; }
 /* long press on a control: no text selection or Copy, Look Up, Translate menu (book text keeps them) */
-button, [role="button"], [role="tab"], .seg, #bbar, #bar, .tile, .lktabs, .fchip, label.qzopt, .mkopt { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+button, [role="button"], .seg, #bbar, #bar, .tile, .lktabs, .fchip, label.qzopt, .mkopt { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 /* no dashed ring on a heading the app focuses for VoiceOver (it is not a control); controls keep their focus ring */
 #page [tabindex="-1"]:focus, #page:focus:not(:focus-visible), main:focus:not(:focus-visible) { outline: none !important; }
 /* a tapped bar button does not stay lit on a touch screen */
@@ -31,7 +31,8 @@ button, [role="button"], [role="tab"], .seg, #bbar, #bar, .tile, .lktabs, .fchip
 #bar { padding-left: max(6px, env(safe-area-inset-left)) !important; padding-right: max(6px, env(safe-area-inset-right)) !important; }
 #bbar { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
 #page { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
-.sheet, #search, #notes, #settings, #drawer { padding-right: env(safe-area-inset-right); }
+.sheet, #settings { padding-right: max(18px, env(safe-area-inset-right)); }
+#search, #notes, #drawer { padding-right: env(safe-area-inset-right); }
 #drawer { padding-left: env(safe-area-inset-left); }
 /* wide screens (iPhone Duo open, landscape): a comfortable line length that does not cross the fold */
 @media (min-width: 700px) { #content { max-width: min(var(--maxw, 40em), 42em); margin-left: auto; margin-right: auto; } }

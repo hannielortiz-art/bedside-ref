@@ -91,6 +91,8 @@ rep(H, '<div class="setrow"><span>Bottom toolbar</span><span class="seg" data-ke
        '<div class="setrow"><span>Bottom toolbar</span><span class="seg" data-key="bbar"><button data-v="off">Off</button><button data-v="on">On</button></span></div>\n'
        '  <div class="setrow" id="hapRow" hidden><span>Haptics</span><span class="seg" data-key="hap"><button data-v="on">On</button><button data-v="off">Off</button></span></div>')
 
+if BARS == 'light':   # the first paint matches the lighter bars too (app.js keeps it in step with the theme afterwards)
+    rep(H, '<meta name="theme-color" content="#8c2f3f">', '<meta name="theme-color" content="#fbf7f2">')
 for w in ['Android', 'Chrome', 'Mac or PC', 'Add to Home Screen', 'install it']:   # the iOS store_wording.py check
     for f in T:
         if f == 'app.js' and w == 'Android': continue

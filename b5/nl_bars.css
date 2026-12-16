@@ -15,3 +15,9 @@
 :root[data-theme="dark"][data-bbar="on"] #bbar button.on { color: var(--link) !important; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme])[data-bbar="on"] #bbar button.on { color: var(--link) !important; } }
 :root:not([data-theme="lowvision"])[data-bbar="on"] #bbar button.on svg { fill: currentColor; fill-opacity: .16; }
+/* keyboard focus ring on the lighter bars: wine on the light and sepia bars, white on the dark ones */
+:root:not([data-theme="lowvision"]) #bar :focus-visible { outline-color: var(--burg); }
+:root:not([data-theme="lowvision"])[data-bbar="on"] #bbar button:focus-visible { outline-color: var(--burg); }
+:root[data-theme="dark"] #bar :focus-visible { outline-color: #fff; }
+:root[data-theme="dark"][data-bbar="on"] #bbar button:focus-visible { outline-color: #fff; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme]) #bar :focus-visible, :root:not([data-theme])[data-bbar="on"] #bbar button:focus-visible { outline-color: #fff; } }
