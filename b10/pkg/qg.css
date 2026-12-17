@@ -1,0 +1,40 @@
+/* ---------- QG1 Quick Guide cards (preview) ---------- */
+#content .qg { margin: 1.1em 0 1.5em; }
+#content .qghd { display: flex; align-items: center; gap: 10px; margin: 0 0 .3em; }
+#content .qgic { flex: none; width: 34px; height: 34px; border-radius: 9px; background: var(--burg); color: #fff; display: inline-flex; align-items: center; justify-content: center; }
+#content .qgtitle { flex: 1; margin: 0; font-weight: 700; font-size: 1.15em; line-height: 1.25; color: var(--fg); }
+#content .qgclr { flex: none; min-height: 44px; padding: 0 4px 0 12px; border: 0; background: none; color: var(--link); font: inherit; font-size: .9em; font-weight: 600; cursor: pointer; }
+#content .qgclr[hidden] { display: none; }
+#content .qgnote { margin: 0 0 .75em; font-size: .86em; line-height: 1.4; color: var(--muted); }
+#content .qgcard { --qg-bg: #e7eff6; --qg-fg: #1f4a6b; --qg-edge: #c6d7e5;
+  border: 1.5px solid var(--qg-edge); border-radius: 14px; overflow: hidden; background: var(--card); margin: 0 0 .85em; }
+#content .qg-rf { --qg-bg: #fbe5e1; --qg-fg: #a3261a; --qg-edge: #eec3bc; }
+#content .qg-do { --qg-bg: #e2f1e7; --qg-fg: #1d6640; --qg-edge: #bcdcc7; }
+#content .qgch { margin: 0; padding: .55em .95em .5em; background: var(--qg-bg); color: var(--qg-fg); font-weight: 700; font-size: 1.03em; line-height: 1.3; }
+#content .qgl { list-style: none; margin: 0; padding: .15em 0; }
+#content .qgi { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: start; margin: 0; padding: .3em 0 .3em .35em; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+#content .qgi + .qgi { box-shadow: inset 0 1px 0 var(--tline); }
+#content .qgck { position: relative; width: 44px; height: 44px; margin: -6px 0 -6px -2px; padding: 0; border: 0; background: none; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+#content .qgck::before { content: ""; width: 24px; height: 24px; box-sizing: border-box; border-radius: 7px; border: 2px solid var(--muted); background: var(--card); }
+#content .qgck[aria-checked="true"]::before { background: var(--qg-fg); border-color: var(--qg-fg); }
+#content .qgck[aria-checked="true"]::after { content: ""; position: absolute; left: 50%; top: 50%; width: 6px; height: 12px; margin: -8px 0 0 -3px; border: solid var(--card); border-width: 0 3px 3px 0; transform: rotate(45deg); }
+#content .qgck:focus-visible { outline: 3px solid var(--gold); outline-offset: -4px; border-radius: 10px; }
+#content .qgtx { padding: .3em 0 .2em; font-size: .94em; line-height: 1.42; color: var(--fg); }
+#content .qgi.on .qgtx { color: var(--muted); }
+#content .qggo { width: 44px; min-height: 44px; margin: -6px 0; display: flex; align-items: center; justify-content: center; color: var(--muted); text-decoration: none; border-radius: 10px; }
+#content .qggo:focus-visible { outline: 3px solid var(--gold); outline-offset: -4px; }
+#content [id^="qg-"] { scroll-margin-top: 84px; }
+:root[data-theme="dark"] #content .qgcard, :root[data-theme="night"] #content .qgcard { --qg-bg: #1b2a36; --qg-fg: #a8cdea; --qg-edge: #2e4252; }
+:root[data-theme="dark"] #content .qg-rf, :root[data-theme="night"] #content .qg-rf { --qg-bg: #35201c; --qg-fg: #ff9d8c; --qg-edge: #4f2f29; }
+:root[data-theme="dark"] #content .qg-do, :root[data-theme="night"] #content .qg-do { --qg-bg: #172a20; --qg-fg: #92d6aa; --qg-edge: #2a4534; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) #content .qgcard { --qg-bg: #1b2a36; --qg-fg: #a8cdea; --qg-edge: #2e4252; }
+  :root:not([data-theme]) #content .qg-rf { --qg-bg: #35201c; --qg-fg: #ff9d8c; --qg-edge: #4f2f29; }
+  :root:not([data-theme]) #content .qg-do { --qg-bg: #172a20; --qg-fg: #92d6aa; --qg-edge: #2a4534; }
+}
+:root[data-theme="dark"] #content .qgic, :root[data-theme="night"] #content .qgic { background: var(--burg); }
+:root[data-theme="lowvision"] #content .qgcard, :root[data-theme="lowvision"] #content .qg-rf, :root[data-theme="lowvision"] #content .qg-do { --qg-bg: #000; --qg-fg: #ffd400; --qg-edge: #fff; }
+:root[data-theme="lowvision"] #content .qgch { border-bottom: 2px solid #ffd400; }
+:root[data-theme="lowvision"] #content .qgic { background: #ffd400; color: #000; }
+:root[data-theme="lowvision"] #content .qgck::before { border-color: #fff; }
+@media print { #content .qg { break-inside: avoid; } #content .qggo, #content .qgclr, #content .qgnote { display: none; } #content .qgch { background: none; color: #000; border-bottom: 1px solid #000; } #content .qgcard { border-color: #000; } }

@@ -1,0 +1,10 @@
+03d6a867d24f4c3ea2c6fce23c560ca7  pkg/add_news.py
+e0537f10a1d037ce74107008d4477cbf  pkg/apply_b10.py
+11867e836f6fc1d1391d974bb852bb81  pkg/qg.css
+9771a3313fc03f7ee88097af6a93b094  pkg/qg_block.js
+62fde645741cf7b2e308cd1e3b55c79c  pkg/qg_gen.py
+0f9e61336aa5ed44aeebeaf53d8513f8  pkg/qgb1.py
+d7696bf1c044aeffa5d7cb197aacaac0  cloud/build_b10.py
+6e26131ce6f6df91dc64ce642651341f  final/app.css
+d57f9f9c857fadda9230ed8a55d77f0a  final/app.js
+f938bfe1fc3d3b244cf09a223f2f0383  final/whatsnew.py
