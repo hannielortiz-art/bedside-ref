@@ -1,0 +1,29 @@
+
+/* ===== IP1 iPad (build 11): iPad mini and iPad Pro 13". One app for iPhone and iPad (Apple HIG Layout: adapt to the
+   width you get, including Split View and Stage Manager windows, any orientation). Touch screens of any width now get the
+   iPhone's floating glass tab bar and reading toolbar (build 9). On widths of 600 points and up the glass bars are centered
+   capsules instead of spanning the screen; with the Contents sidebar showing (landscape, 1100 points and up) they center
+   over the reading column. Portrait keeps Contents as a slide-over panel, as Apple's own apps do. ===== */
+@media screen and (pointer: coarse) and (min-width: 600px) {
+  html:root:not([data-theme="lowvision"])[data-bbar="on"]:not(.rb1) #bbar { left: 0; right: 0; margin: 0 auto; width: min(540px, calc(100% - 48px)); bottom: calc(14px + env(safe-area-inset-bottom)); }
+  :root[data-theme="lowvision"][data-bbar="on"]:not(.rb1) #bbar { left: 0; right: 0; margin: 0 auto; width: min(560px, calc(100% - 48px)); bottom: calc(14px + env(safe-area-inset-bottom)); border: 2px solid #fff; border-radius: 16px; }
+  :root[data-bbar="on"].rb1 #rbPill { bottom: calc(18px + env(safe-area-inset-bottom)); }
+  :root[data-bbar="on"] #fab, :root[data-bbar="on"] #backchip { bottom: calc(92px + env(safe-area-inset-bottom)); }
+  :root[data-bbar="on"] .hasback #fab { bottom: calc(150px + env(safe-area-inset-bottom)); }
+  :root[data-bbar="on"] #selbar { bottom: calc(90px + env(safe-area-inset-bottom)); }
+  /* the round top buttons sit a little in from the edges, the title centered over the page */
+  :root[data-bbar="on"].rb1 #bar { padding-left: calc(18px + env(safe-area-inset-left)); padding-right: calc(18px + env(safe-area-inset-right)); }
+}
+@media screen and (pointer: coarse) and (min-width: 1100px) {
+  /* sidebar showing: Contents fills the full height; the bars and toolbar center over the reading column */
+  :root[data-bbar="on"] body.pinned:not(.collapsed) #drawer { bottom: 0; padding-bottom: calc(20px + env(safe-area-inset-bottom)); }
+  html:root[data-bbar="on"]:not(.rb1) body.pinned:not(.collapsed) #bbar { left: 360px; width: min(540px, calc(100% - 408px)); }
+  :root[data-bbar="on"].rb1 body.pinned:not(.collapsed) #rbPill, :root[data-bbar="on"].rb1 body.pinned:not(.collapsed) #rbMore:not([hidden]) { left: 360px; }
+  :root[data-bbar="on"].rb1 body.pinned:not(.collapsed) #rbFind:not([hidden]) { left: calc(360px + 16px); }
+}
+/* Home: four tiles to a row from 640 points up (iPad mini, half-screen Split View) (two even rows of four, no lone tile) */
+@media (min-width: 640px) { .home.tiles .hometools { grid-template-columns: repeat(4, 1fr); } }
+/* sidebar showing on a touch screen: the reading column centers in the space beside Contents (it sat against the sidebar) */
+@media screen and (pointer: coarse) and (min-width: 1100px) {
+  body.pinned:not(.collapsed) #wrap { margin-left: calc(360px + max(0px, (100vw - 360px - var(--maxw) - 2 * var(--pad)) / 2)); }
+}

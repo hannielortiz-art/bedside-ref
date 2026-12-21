@@ -1,0 +1,14 @@
+efde6ba45be2b392a0ce1d201b98ef8a  final/app.css
+ef34abb058899f523ca95589447b8725  final/app.js
+6f4bc6bd98b88fc9f898b701e5824a98  final/index.html
+8c62b2539924a7f3c5546d0928e54bd2  final/shell.html
+c1c805b02ef9f65883ef088ebf9d4904  final/sw.js
+408dde0cf6f7951a7f7191faadaf95a5  final/whatsnew.py
+fc258385593588be2f5e397eafd2245c  pkg/add_news.py
+4fed7949671f8fb71a3259a2d4c0372c  pkg/aline_gen.py
+76d7626cc0992e98dbc569809829041c  pkg/apply_ipad.py
+3216c027f3cbd723931d0809ea81cf05  pkg/art.css
+524ddd7f416ac22e6e3eb56b0d721dca  pkg/ipad.css
+3d4bdcd05827cb01544a325ec0bb4c3b  pkg/ipad_text.py
+cd7f8234342ad2847d090eebf2a42f44  tools/test_pr1.py
+6761336418fa5fb0ffd2e83c504ff626  cloud/build_b11.py

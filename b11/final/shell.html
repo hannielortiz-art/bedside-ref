@@ -1,0 +1,764 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bedside Ref</title>
+<meta name="description" content="Orientation to CCRN: An ICU Nurse's Bedside Reference as an offline reader with search, highlights and notes.">
+<meta name="theme-color" content="#fbf7f2">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#5a1d28">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Bedside Ref">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-nd/4.0/">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+{{FONTS}}
+:root { {{ICONS}} }
+{{CSS}}
+</style>
+</head>
+<body data-build="{{BUILD}}">
+<button type="button" id="skipBtn" class="skip">Skip to content</button>
+<header id="bar">
+  <h1 id="appH1" class="srt">Bedside Ref</h1>
+  <button class="ib" id="menuBtn" aria-label="Contents" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6.5" x2="20" y2="6.5"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17.5" x2="20" y2="17.5"/></svg></button>
+  <div id="bartitle" role="button" tabindex="0">Bedside Ref</div>
+  <button class="updpill" id="updBtn" type="button" hidden aria-label="A new version is ready. Update now">Update</button>
+  <button class="ib" id="searchBtn" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7.5"/><line x1="16.3" y1="16.3" x2="20.8" y2="20.8"/></svg></button>
+  <button class="ib" id="notesBtn" aria-label="Annotations: highlights and notes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"><path d="M6 4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5V21l-6-4-6 4Z"/></svg></button>
+  <button class="ib" id="setBtn" aria-label="Reading settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18.5L5.4 9.8l3.4 8.7"/><line x1="3.2" y1="15.4" x2="7.6" y2="15.4"/><path d="M11.6 18.5L16.6 4.5l5 14"/><line x1="13.1" y1="14.2" x2="20.1" y2="14.2"/></svg></button>
+</header>
+<div id="prog"><i></i></div>
+<div id="wrap"><main id="page"></main></div>
+<div id="fab" hidden>
+  <button class="fabb" id="fabOut" type="button" aria-label="On this page: jump to a subsection"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true" stroke-linejoin="round"><line x1="4" y1="6.5" x2="20" y2="6.5"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17.5" x2="13.5" y2="17.5"/></svg></button>
+  <button class="fabb" id="fabTop" type="button" aria-label="Back to top of this section"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19.5" x2="12" y2="4.5"/><polyline points="5.5 11 12 4.5 18.5 11"/></svg></button>
+</div>
+<nav id="bbar" aria-label="Toolbar">
+  <button type="button" data-act="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5L12 3.5l8 7V19a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/></svg><span>Home</span></button>
+  <button type="button" data-act="toc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" stroke-linejoin="round"><line x1="4" y1="6.5" x2="20" y2="6.5"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17.5" x2="20" y2="17.5"/></svg><span>Contents</span></button>
+  <button type="button" data-act="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" stroke-linejoin="round"><circle cx="11" cy="11" r="7.5"/><line x1="16.3" y1="16.3" x2="20.8" y2="20.8"/></svg><span>Search</span></button>
+  <button type="button" data-act="notes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5V21l-6-4-6 4Z"/></svg><span>Notes</span></button>
+  <button type="button" data-act="settings" aria-label="Aa reading settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18.5L5.4 9.8l3.4 8.7"/><line x1="3.2" y1="15.4" x2="7.6" y2="15.4"/><path d="M11.6 18.5L16.6 4.5l5 14"/><line x1="13.1" y1="14.2" x2="20.1" y2="14.2"/></svg><span>Settings</span></button>
+</nav>
+
+
+<div id="scrim" class="scrim" hidden></div>
+
+<nav id="drawer" class="panel" aria-label="Contents">
+  <div class="dhead"><img src="icon-192.png" alt=""><b>Orientation to CCRN<small>An ICU Nurse&rsquo;s Bedside Reference</small></b></div>
+  <div class="tocgrp" data-act="home" role="button" tabindex="0" style="background:var(--gold)">Home</div>
+  <div id="tocquick" class="ui"></div>
+  <div id="toclist"></div>
+  <div class="dlinks ui">
+    <h3 class="dgrp">At the bedside</h3>
+    <button data-go="lookup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="16.66" y1="16.66" x2="21" y2="21"/><line x1="8.2" y1="9" x2="13.8" y2="9"/><line x1="8.2" y1="13" x2="11.8" y2="13"/></svg><span>Quick lookup</span><small>Drugs, infusions, laboratory values and abbreviations</small></button>
+    <button data-go="tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2.2" width="16" height="19.6" rx="2.5"/><line x1="8" y1="6.2" x2="16" y2="6.2"/><path d="M8 10.1h.01M12 10.1h.01M16 10.1h.01M8 14h.01M12 14h.01M16 14h.01"/><path d="M8 17.9h.01M12 17.9h.01M16 17.9h.01"/></svg><span>Bedside calculators</span><small>MAP, P/F, drips, scores and more</small></button>
+    <button data-go="unit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21.2V4.5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16.7"/><line x1="3" y1="21.2" x2="21" y2="21.2"/><path d="M9.5 21.2V16a1.2 1.2 0 0 1 1.2-1.2h2.6a1.2 1.2 0 0 1 1.2 1.2v5.2"/><path d="M12 6.6v4M10 8.6h4"/></svg><span>My unit</span><small>Your own unit notes, on this device</small></button>
+    <button data-act="notes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5V21l-6-4-6 4Z"/></svg><span>Annotations</span><small>Your highlights and notes</small></button>
+    <h3 class="dgrp">Study</h3>
+    <button data-go="review"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="18.36 2.2 18.36 5.64 14.92 5.64"/><polyline points="8.5 12.2 11 14.7 15.2 10.5"/></svg><span>Review</span><small>Missed questions and your flashcards</small></button>
+    <button data-go="quiz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="4.5" width="15" height="17.3" rx="2"/><path d="M9.5 4.5V3.2a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v1.3"/><path d="M8.5 8.5h7M8.5 12.4h3.8"/><polyline points="10 16.8 11.6 18.2 14.8 15"/></svg><span>Quiz</span><small>Weak areas, one section or mixed</small></button>
+    <button data-go="scenarios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-12L14.5 2.5Z"/><polyline points="14.5 2.5 14.5 7.5 19.5 7.5"/><line x1="8.5" y1="8.5" x2="10.8" y2="8.5"/><path d="M8.5 12.8h7M8.5 17h7"/></svg><span>Scenario self-checks</span><small>Bedside cases with hidden answers</small></button>
+    <button data-go="exam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="16.8" rx="2.2"/><path d="M8 2.3v2.2M16 2.3v2.2"/><line x1="3.5" y1="8.8" x2="20.5" y2="8.8"/><polyline points="12 12.6 12 15.5 14.5 17"/></svg><span>Examination countdown</span><small>CCRN date and readiness estimate</small></button>
+    <h3 class="dgrp">About and help</h3>
+    <div class="dhelp">
+      <button class="dplain" data-go="news"><span>What&rsquo;s new</span></button>
+      <button class="dplain" data-act="tour"><span>Quick tour</span></button>
+      <button class="dplain" data-go="faq"><span>Questions and answers</span></button>
+      <button class="dplain" data-go="about"><span>About this app</span></button>
+      <button class="dplain" data-act="recommend"><span>Recommend this app</span></button>
+      <button class="dplain" data-act="feedback"><span>Contact the author</span></button>
+      <button class="dplain" data-go="terms"><span>Disclaimer &amp; terms of use</span></button>
+    </div>
+  </div>
+</nav>
+
+<section id="search" class="panel full" hidden role="dialog" aria-modal="true" aria-label="Search">
+  <div class="fullbar"><button class="hxback" id="searchClose" type="button" aria-label="Close search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 4.5 7.5 12 15 19.5"/></svg></button><div class="qbox"><input id="q" type="search" placeholder="Search the book" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button class="qclear" id="qClear" type="button" aria-label="Clear search" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button></div><button class="hxbtn" id="hxBtn" type="button" aria-label="Search history" aria-expanded="false" aria-controls="hxPanel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6"/><polyline points="3 3.5 3.5 7.5 7.5 7"/><polyline points="12 7.5 12 12 15 14"/></svg></button></div>
+  <div class="sfilt" id="sFilt" role="group" aria-label="Filter results">
+    <p class="stip" id="sTip">Tips: <b>&quot;exact phrase&quot;</b>, <b>-exclude</b>, <b>OR</b></p>
+    <div class="schips"><button class="fchip" type="button" data-f="all" aria-pressed="true">All</button><button class="fchip" type="button" data-f="drugs" aria-pressed="false">Drugs</button><button class="fchip" type="button" data-f="heads" aria-pressed="false">Section titles</button><button class="fchip" type="button" data-f="notes" aria-pressed="false">My notes</button><button class="fchip" type="button" data-f="here" aria-pressed="false" hidden>This section</button></div>
+  </div>
+  <div class="fullbody"><div class="inner" id="results"><p class="empty">Type at least 2 letters. Searches the whole book and your notes.</p></div></div>
+  <div class="hxscrim" id="hxScrim" hidden></div>
+  <aside class="hxpanel" id="hxPanel" aria-labelledby="hxH" hidden>
+    <div class="hxhead"><h2 id="hxH">Search history</h2><button class="x" id="hxClose" type="button" aria-label="Close search history">&times;</button></div>
+    <div class="hxlist" id="hxList"></div>
+    <div class="hxfoot"><label class="hxkeep"><span>Keep search history<small>Saved on this device only</small></span><input type="checkbox" role="switch" id="hxKeep" checked></label><button type="button" id="hxClear">Clear search history</button></div>
+  </aside>
+</section>
+
+<section id="bkPop" class="panel sheet" role="dialog" aria-modal="true" aria-labelledby="bkH" hidden>
+  <div class="grab"></div>
+  <h2 class="sh"><span id="bkH" tabindex="-1">Restore from backup</span> <button class="x" id="bkClose" type="button" aria-label="Close">&times;</button></h2>
+  <p class="fine">Backup: <span id="bkWhat"></span></p>
+  <table class="bktab"><caption class="sr">What the backup holds, and what this device holds now</caption><thead><tr><th scope="col">What</th><th scope="col">In the file</th><th scope="col">On this device</th></tr></thead><tbody id="bkRows"></tbody></table>
+  <p class="fine" id="bkSkip" role="status"></p>
+  <fieldset class="bkmode"><legend>How to restore</legend>
+    <label><input type="radio" name="bkMode" id="bkMerge" checked> <span><b>Merge</b> (safest): add what is new</span></label>
+    <label><input type="radio" name="bkMode" id="bkReplace"> <span><b>Replace</b>: make this device match the file</span></label>
+  </fieldset>
+  <p class="fine" id="bkExplain" role="status" aria-live="polite"></p>
+  <p class="fine bkmsg" id="bkMsg" role="status" aria-live="polite"></p>
+  <div class="btnrow"><button class="btn" id="bkGo" type="button">Merge the file in</button><button class="btn alt" id="bkCopy" type="button">Save a copy of this device first</button><button class="btn alt" id="bkCancel" type="button">Cancel</button></div>
+</section>
+<section id="notes" class="panel full" hidden role="dialog" aria-modal="true" aria-label="Annotations">
+  <div class="fullbar"><h2>Annotations <small class="sub">Highlights and notes</small></h2><button class="txt" id="notesClose">Close</button></div>
+  <div class="fullbody"><div class="inner">
+    <p class="fine" style="margin:6px 2px 0;color:var(--muted);font-size:13px;line-height:1.45">Saved on this device only. Back up saves all of it (highlights, pins, Review, flashcards, My unit notes, your progress and your reading settings) to one file, to move to another device or keep a copy. Never put patient-identifying information in a note.</p>
+    <div class="btnrow"><button class="btn" id="nBackup">Back up</button><button class="btn alt" id="nImport">Restore from backup</button><button class="btn alt" id="nText">Export as text</button></div>
+    <input type="file" id="nFile" accept="application/json,.json" hidden>
+    <div class="filters" id="nfilt"><button data-f="all">All</button><button data-f="notes">With notes</button><button data-f="y">Yellow</button><button data-f="g">Green</button><button data-f="b">Blue</button><button data-f="p">Pink</button></div>
+    <p id="ncount" style="color:var(--muted);font-size:13px;margin:8px 2px 0"></p>
+    <div id="nlist"></div>
+  </div></div>
+</section>
+
+<section id="outline" class="panel sheet" hidden role="dialog" aria-modal="true" aria-label="On this page">
+  <div class="grab"></div>
+  <h2 class="sh">On this page <button class="x" id="outClose" aria-label="Close">&times;</button></h2>
+  <p class="fine outsec" id="outSec"></p>
+  <div id="outList"></div>
+</section>
+
+<section id="settings" class="panel sheet" hidden role="dialog" aria-modal="true" aria-label="Reading settings">
+  <div class="grab"></div>
+  <h2 class="sh">Reading settings <button class="x" id="setClose" aria-label="Close">&times;</button></h2>
+  <div class="setrow tsrow"><span id="tsLbl">Text size</span><button type="button" class="tsopen" id="tsOpen" aria-haspopup="dialog" aria-labelledby="tsLbl fsOut"><output id="fsOut">100%</output><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 5.5 15.5 12 9 18.5"/></svg></button></div>
+  <div class="setrow"><span>Font</span><div class="fontpick" data-key="font">
+    <button data-v="default">Atkinson Hyperlegible<small>Default, easy to read</small></button>
+    <button data-v="nunito">Nunito<small>Rounded, friendly</small></button>
+    <button data-v="serif">Literata<small>E-reader serif</small></button>
+    <button data-v="georgia">Georgia<small>Classic screen serif</small></button>
+    <button data-v="baskerville">Baskerville<small>Traditional book serif</small></button>
+    <button data-v="palatino">Palatino<small>Elegant, open serif</small></button>
+    <button data-v="slab">Bitter<small>Slab serif</small></button>
+    <button data-v="dyslexic">Open<wbr>Dyslexic<small>Weighted letters</small></button>
+    <button data-v="system">System<small>Your device&rsquo;s font</small></button>
+  </div></div>
+  <div class="setrow"><span>Alignment</span><span class="seg" data-key="align"><button data-v="left">Left</button><button data-v="justify">Justified</button></span></div>
+  <div class="setrow"><span>Line spacing</span><span class="seg" data-key="lh"><button data-v="compact">Compact</button><button data-v="normal">Normal</button><button data-v="roomy">Roomy</button></span></div>
+  <div class="setrow"><span>Paragraph spacing</span><span class="seg" data-key="ps"><button data-v="compact">Compact</button><button data-v="normal">Normal</button><button data-v="roomy">Roomy</button></span></div>
+  <div class="setrow"><span>Margins</span><span class="seg" data-key="mg"><button data-v="narrow">Narrow</button><button data-v="normal">Normal</button><button data-v="wide">Wide</button></span></div>
+  <div class="setrow"><span>My level</span><span class="seg" data-key="level"><button data-v="all">All</button><button data-v="newgrad">New grad</button><button data-v="experienced">Experienced</button><button data-v="ccrn">CCRN prep</button></span></div>
+  <div class="setrow"><span>Show Advanced sections open</span><span class="seg" data-key="advopen"><button data-v="auto">Follow my level</button><button data-v="on">On</button><button data-v="off">Off</button></span></div>
+  <p class="fine" id="advNote" role="status" aria-live="polite"></p>
+  <div class="setrow"><span>Wide tables</span><span class="seg" data-key="tables"><button data-v="scroll">Scroll</button><button data-v="cards">Cards</button></span></div>
+  <div class="setrow"><span>Chapters</span><span class="seg" data-key="flow"><button data-v="paged">One at a time</button><button data-v="scroll">Continuous</button></span></div>
+  <div class="setrow"><span>Theme</span><span class="seg" data-key="theme"><button data-v="auto">Auto</button><button data-v="light">Light</button><button data-v="sepia">Sepia</button><button data-v="dark">Dark</button><button data-v="night">Night</button><button data-v="lowvision">Low vision</button></span></div>
+  <div class="setrow"><span>Night schedule</span><span class="seg" data-key="nightsched"><button data-v="off">Off</button><button data-v="on">19:00 to 07:00</button></span></div>
+  <div class="setrow"><span>Keep screen on</span><span class="seg" data-key="awake"><button data-v="off">Off</button><button data-v="on">On</button></span></div>
+  <div class="setrow"><span>Bottom toolbar</span><span class="seg" data-key="bbar"><button data-v="off">Off</button><button data-v="on">On</button></span></div>
+  <div class="setrow" id="hapRow" hidden><span>Haptics</span><span class="seg" data-key="hap"><button data-v="on">On</button><button data-v="off">Off</button></span></div>
+  <p class="fine" id="awakeNote" hidden>This browser cannot keep the screen on. Use your device&rsquo;s display settings instead.</p>
+  <div class="setrow offrow"><span>Offline copy</span></div>
+  <div class="offcard" data-off role="status" aria-live="polite"></div>
+  <div class="setrow offrow"><span>Back up and restore</span></div>
+  <div class="btnrow"><button class="btn alt" id="setBackup" type="button">Back up</button><button class="btn alt" id="setRestore" type="button">Restore from backup</button></div>
+  <div class="btnrow"><button class="btn alt" id="setReset">Reset to defaults</button></div>
+  <p class="fine">Auto follows your device&rsquo;s light or dark setting. Night is a dim, warm theme for night shifts: near-black with soft amber text and no blue. Low vision uses white and yellow on black at high contrast. Night schedule switches to Night from 19:00 to 07:00 by your device&rsquo;s clock, then back to your theme; it never replaces Low vision. Keep screen on stops the screen from dimming while the app is open (it uses more battery, and it turns off when you leave the app). Continuous adds the next chapter as you scroll. Wide tables: Scroll keeps the first column in place while you scroll a wide table sideways; Cards shows each row of a simple table as a card on phones and narrow windows. Bottom toolbar puts Home, Contents, Search, Notes, and Aa at the bottom of the screen on phones and tablets, within reach of your thumb. My level changes what Home shows first: New grad puts the orientation sections first, Experienced puts Quick lookup, the calculators, and the reference sections first, and CCRN prep puts the examination sections first; All is the usual Home. Show Advanced sections open decides whether the Advanced blocks under some topics (the technical layer: full terminology, trial details, hemodynamic and drug detail, CCRN-level nuance) start expanded or collapsed; Follow my level opens them for Experienced and CCRN prep. Settings are saved on this device.<br>{{EDITION}}<br><a href="#/news" data-go="news" style="color:var(--link)">What&rsquo;s new</a> &middot; <a href="#/about" data-go="about" style="color:var(--link)">About this app</a> &middot; <a href="#" data-act="feedback" style="color:var(--link)">Contact the author</a> &middot; <a href="#/terms" data-go="terms" style="color:var(--link)">Disclaimer and terms of use</a><br>&copy; 2026 Hanniel G. Ortiz &middot; <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" rel="license noopener" target="_blank" style="color:var(--link)">CC BY-NC-ND 4.0</a></p>
+</section>
+
+<section id="tsSheet" class="panel sheet" hidden role="dialog" aria-modal="true" aria-labelledby="tsTitle">
+  <div class="grab"></div>
+  <h2 class="sh"><span id="tsTitle">Text size</span> <button class="x" id="tsClose" aria-label="Close">&times;</button></h2>
+  <div class="tsico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18.5L5.4 9.8l3.4 8.7"/><line x1="3.2" y1="15.4" x2="7.6" y2="15.4"/><path d="M11.6 18.5L16.6 4.5l5 14"/><line x1="13.1" y1="14.2" x2="20.1" y2="14.2"/></svg></div>
+  <p class="tsnote">Drag to change the text in the book and on every screen. Your iPhone or iPad text size setting also counts.</p>
+  <p class="tslab" aria-hidden="true">Preview</p>
+  <div class="tsprev" id="tsPrev" aria-hidden="true"></div>
+  <div class="tsctl">
+    <div class="tsval"><output id="tsOut" aria-hidden="true">100%</output><small id="tsStd" aria-hidden="true">Standard</small><button type="button" id="tsReset">Reset</button></div>
+    <div class="tsbar"><button type="button" class="tsa tss" id="tsSmall" aria-label="Smaller text">A</button><div class="tsrw"><input type="range" id="tsRange" min="70" max="200" step="5" value="100" aria-label="Text size"></div><button type="button" class="tsa tsl" id="tsBig" aria-label="Larger text">A</button></div>
+  </div>
+</section>
+<section id="tourSheet" class="panel sheet" role="dialog" aria-modal="true" aria-labelledby="tourH" hidden>
+  <div class="grab"></div>
+  <h2 class="sh"><span id="tourH" tabindex="-1">Quick tour</span> <button class="x" id="tourClose" aria-label="Close">&times;</button></h2>
+  <p class="fine newsver" id="tourStep"></p>
+  <div id="tourBody"></div>
+  <div class="btnrow"><button class="btn alt" id="tourBack" type="button">Back</button><button class="btn" id="tourNext" type="button">Next</button><button class="txt" id="tourSkip" type="button">Skip tour</button></div>
+</section>
+
+<section id="newsSheet" class="panel sheet" role="dialog" aria-modal="true" aria-labelledby="newsH" hidden>
+  <div class="grab"></div>
+  <h2 class="sh"><span id="newsH" tabindex="-1">What&rsquo;s new</span> <button class="x" id="newsClose" aria-label="Close">&times;</button></h2>
+  <p class="fine newsver" id="newsVer"></p>
+  <div id="newsBody"></div>
+  <div class="btnrow"><button class="btn" id="newsOk" type="button">Got it</button><button class="btn alt" id="newsAll" type="button">See all changes</button></div>
+</section>
+
+<div id="selbar" class="panel" hidden>
+  <button class="dot" data-c="y" aria-label="Highlight yellow"></button><button class="dot" data-c="g" aria-label="Highlight green"></button><button class="dot" data-c="b" aria-label="Highlight blue"></button><button class="dot" data-c="p" aria-label="Highlight pink"></button>
+  <button class="sbtn" id="selNote">Note</button><button class="sbtn" id="selCard" aria-label="Make flashcard">Flashcard</button><button class="sbtn" id="selCopy">Copy</button><button class="sbtn" id="selReport">Report</button>
+</div>
+
+<section id="hlpop" class="panel sheet" hidden role="dialog" aria-modal="true" aria-label="Highlight">
+  <div class="grab"></div>
+  <h2 class="sh">Highlight <button class="x" id="hlDone" aria-label="Done">&times;</button></h2>
+  <blockquote></blockquote>
+  <div class="btnrow" style="margin-bottom:12px"><button class="dot" data-c="y" aria-label="Yellow"></button><button class="dot" data-c="g" aria-label="Green"></button><button class="dot" data-c="b" aria-label="Blue"></button><button class="dot" data-c="p" aria-label="Pink"></button></div>
+  <textarea placeholder="Add a note (saved as you type)"></textarea>
+  <div class="btnrow"><button class="btn" id="hlDone2" onclick="document.getElementById('hlDone').click()">Done</button><button class="btn alt" id="hlCard" type="button">Make flashcard</button><button class="btn alt" id="hlDel">Delete highlight</button></div>
+</section>
+
+<section id="fcPop" class="panel sheet" role="dialog" aria-modal="true" aria-labelledby="fcH" hidden>
+  <div class="grab"></div>
+  <h2 class="sh"><span id="fcH" tabindex="-1">Make a flashcard</span> <button class="x" id="fcClose" type="button" aria-label="Close">&times;</button></h2>
+  <p class="fine fcwhere" id="fcWhere" hidden></p>
+  <label for="fcQ" class="fclab">Front</label>
+  <textarea id="fcQ" rows="3" maxlength="600" placeholder="A question or a cue"></textarea>
+  <label for="fcA" class="fclab">Back</label>
+  <textarea id="fcA" rows="6" maxlength="2000" placeholder="The answer"></textarea>
+  <p class="fine">Both sides are yours to edit. The card is saved on this device and joins Review, which brings it back after 1, 3, 7, 14 and 30 days. Never put patient-identifying information on a card.</p>
+  <p class="fine fcmsg" id="fcMsg" role="status" aria-live="polite"></p>
+  <div class="btnrow"><button class="btn" id="fcSave" type="button">Save to Review</button><button class="btn alt" id="fcCancel" type="button">Cancel</button><button class="btn alt" id="fcDel" type="button" hidden>Delete card</button></div>
+</section>
+
+<section id="prPop" class="panel sheet" role="dialog" aria-modal="true" aria-labelledby="prH" hidden>
+  <div class="grab"></div>
+  <h2 class="sh"><span id="prH" tabindex="-1">What do you want to print?</span> <button class="x" id="prClose" type="button" aria-label="Close">&times;</button></h2>
+  <p class="fine prwhere" id="prWhere"></p>
+  <fieldset class="prchoice">
+    <legend class="srt">Print choice</legend>
+    <label class="propt" for="prFull"><input type="radio" name="prKind" id="prFull" value="full" checked> <span><strong>Full subsection</strong><br><span class="prdesc">All the text, tables and open Advanced blocks, with the sources it cites. Can run several pages.</span></span></label>
+    <label class="propt" for="prSheet"><input type="radio" name="prKind" id="prSheet" value="sheet"> <span><strong>One-page topic sheet</strong><br><span class="prdesc">Headings, tables, boxes, and lists only, set small to fit about one page. Paragraphs are left out.</span></span></label>
+  </fieldset>
+  <div class="btnrow"><button class="btn" id="prGo" type="button">Print</button><button class="btn alt" id="prCancel" type="button">Cancel</button></div>
+</section>
+
+<div id="discScrim" class="scrim" style="z-index:70" hidden></div>
+<section id="discModal" class="panel" role="dialog" aria-modal="true" aria-labelledby="discH" hidden>
+  <h2 id="discH">Before you start</h2>
+  <div id="discText" class="disc"></div>
+  <p class="fine" style="margin:0 0 14px;font-size:14px">By continuing, you agree to the <a href="#/terms" id="discTerms" style="color:var(--link)">Disclaimer and terms of use</a>.</p>
+  <button class="btn" id="discOk">I understand</button>
+</section>
+<div id="fbScrim" class="scrim" style="z-index:70" hidden></div>
+<section id="fbModal" class="panel" role="dialog" aria-modal="true" aria-labelledby="fbH" hidden>
+  <h2 id="fbH" tabindex="-1">Contact the author</h2>
+  <p class="fbtxt" id="fbTxt">Send the author a question, a correction, or an idea. Do not include any patient information.</p>
+  <a class="btn" id="fbMail" href="#">Open my email app</a>
+  <p id="fbHint" class="fbhint" role="status" hidden>Nothing opened? This device may not have an email app set up. Copy the address and paste it into the email app you use.</p>
+  <button class="btn alt" id="fbCopy">Copy the email address</button>
+  <button class="btn alt" id="fbClose">Cancel</button>
+</section>
+<button id="backchip" hidden></button>
+<section id="zoomView" role="dialog" aria-modal="true" aria-labelledby="zmH" hidden>
+<h2 id="zmH" class="zmvh">Enlarged figure</h2>
+<div class="zmbar">
+<button type="button" id="zmOut" aria-label="Zoom out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
+<span id="zmPct" class="zmpct">100%</span>
+<button type="button" id="zmIn" aria-label="Zoom in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><line x1="12" y1="5" x2="12" y2="19"/></svg></button>
+<button type="button" id="zmFit">Fit</button>
+<button type="button" id="zmX" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>
+</div>
+<div id="zmStage" class="zmstage"><div id="zmCard" class="zmcard"></div></div>
+<div class="zmfoot"><p id="zmCap" class="zmcap"></p><p class="zmhint">Pinch, double tap or use + and &minus; to zoom. Drag to move around.</p></div>
+</section>
+<div id="toast" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+
+<template id="appcover"><div class="cover appcov">
+<svg class="cvscene" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+<defs>{{CVSYMS}}
+<filter id="cvFar" x="-30%" y="-30%" width="160%" height="160%"><feFlood flood-color="#8fb8d6"/><feComposite in2="SourceAlpha" operator="in"/><feGaussianBlur stdDeviation="2"/></filter>
+<filter id="cvMid" x="-20%" y="-20%" width="140%" height="140%"><feFlood flood-color="#b7d4e9"/><feComposite in2="SourceAlpha" operator="in"/><feGaussianBlur stdDeviation="0.5"/></filter>
+<filter id="cvShadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#06141c" flood-opacity=".55"/></filter>
+<radialGradient id="cvGlow" cx="50%" cy="47%" r="50%"><stop offset="0" stop-color="#2c5e7e" stop-opacity=".9"/><stop offset="1" stop-color="#2c5e7e" stop-opacity="0"/></radialGradient>
+<radialGradient id="cvClear" cx="50%" cy="48%" r="50%"><stop offset=".35" stop-color="#173a50" stop-opacity=".92"/><stop offset="1" stop-color="#173a50" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="400" height="600" fill="url(#cvGlow)"/>
+<g class="far" filter="url(#cvFar)" opacity=".17">
+<use href="#cvi3" x="27.5" y="39.5" width="23" height="23"/><use href="#cvi9" x="123" y="19" width="20" height="20"/><use href="#cvi6" x="241.5" y="29.5" width="23" height="23"/>
+<use href="#cvi1" x="355" y="125" width="22" height="22"/><use href="#cvi4" x="15" y="213" width="20" height="20"/><use href="#cvi8" x="370.5" y="254.5" width="19" height="19"/>
+<use href="#cvi2" x="19.5" y="397.5" width="23" height="23"/><use href="#cvi5" x="369" y="409" width="20" height="20"/><use href="#cvi7" x="113" y="513" width="20" height="20"/>
+<use href="#cvi0" x="275" y="523" width="22" height="22"/><use href="#cvi8" x="190" y="96" width="18" height="18"/><use href="#cvi4" x="200" y="530" width="18" height="18"/>
+</g>
+<g class="mid" filter="url(#cvMid)" opacity=".34">
+<use href="#cvi8" x="62" y="96" width="50" height="50"/><use href="#cvi2" x="290" y="96" width="52" height="52"/><use href="#cvi9" x="342" y="318" width="50" height="50"/>
+<use href="#cvi6" x="4" y="290" width="50" height="50"/><use href="#cvi1" x="54" y="452" width="48" height="48"/><use href="#cvi3" x="236" y="466" width="46" height="46"/>
+</g>
+<rect width="400" height="600" fill="url(#cvClear)"/>
+</svg>
+<svg class="cvscene cvfront" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+<g class="front" filter="url(#cvShadow)">
+<g transform="translate(-22 -14) scale(1.18)"><circle cx="50" cy="50" r="48" fill="#ffffff"/><circle cx="50" cy="50" r="48" fill="none" stroke="#e8c6cc" stroke-width="5"/><use href="#cvi0" x="16" y="16" width="68" height="68"/></g>
+<g transform="translate(306 2) scale(1.18)"><circle cx="42" cy="42" r="40" fill="#ffffff"/><circle cx="42" cy="42" r="40" fill="none" stroke="#e8c6cc" stroke-width="4"/><use href="#cvi7" x="14" y="13" width="56" height="56"/></g>
+<g transform="translate(-36.28 475.72) scale(1.18)"><circle cx="46" cy="46" r="44" fill="#ffffff"/><circle cx="46" cy="46" r="44" fill="none" stroke="#e8c6cc" stroke-width="4.5"/><use href="#cvi10" x="15" y="15" width="62" height="62"/></g>
+<g transform="translate(320.08 468.08) scale(1.18)"><circle cx="44" cy="44" r="42" fill="#ffffff"/><circle cx="44" cy="44" r="42" fill="none" stroke="#e8c6cc" stroke-width="4.5"/><use href="#cvi6" x="15" y="15" width="58" height="58"/></g>
+</g>
+</svg>
+<div class="cvtext">
+<p class="cvscript">Orientation to</p>
+<h1 class="cvtitle">CCRN</h1>
+<p class="cvkick">An ICU nurse&rsquo;s bedside reference</p>
+<p class="cvfor2">For adult ICU nurses, orientation through year three</p>
+<p class="cvby">Hanniel G. Ortiz, BSN, RN</p>
+</div>
+</div></template>
+<template id="cover">{{COVER}}</template>
+<template id="tools"><h2 id="tools-top"><span class="h2ttl">Bedside calculators</span></h2>
+<p>Each calculator shows its formula (or, for the scores, the steps of the examination or the bands to tap), a plain note on what the number measures, and where the numbers come from. What you type stays on this screen and is not saved. Check every result against your orders, your unit&rsquo;s policy and the patient. Never enter anything that identifies a patient.</p>
+<div class="calcjump ui" id="calc-jump" role="group" aria-label="Calculators"><a href="#calc-map">MAP</a><a href="#calc-pf">P/F ratio</a><a href="#calc-ag">Anion gap</a><a href="#calc-ca">Corrected calcium</a><a href="#calc-ibw">Ideal body weight</a><a href="#calc-drip">Drip rate</a><a href="#calc-cpp">CPP</a><a href="#calc-burn">Burn fluids</a><a href="#calc-na">Corrected sodium</a><a href="#calc-fw">Free water deficit</a><a href="#calc-crcl">CrCl</a><a href="#calc-qtc">QTc</a><a href="#calc-aa">A-a gradient</a><a href="#calc-gcs">GCS</a><a href="#calc-rass">RASS</a><a href="#calc-cam">CAM-ICU</a><a href="#calc-ciwa">CIWA-Ar</a><a href="#calc-sofa">SOFA</a></div>
+
+<section class="calc" id="calc-map">
+<h3>Mean Arterial Pressure (MAP)</h3>
+<p class="what"><b>What it measures:</b> the average pressure in the arteries over one heartbeat. It is the pressure that pushes blood into the organs.</p>
+<div class="cin ui"><label><b class="lt">Systolic</b> <span>mm Hg</span><input id="cMapS" type="number" inputmode="decimal" min="0" step="1" autocomplete="off"></label><label><b class="lt">Diastolic</b> <span>mm Hg</span><input id="cMapD" type="number" inputmode="decimal" min="0" step="1" autocomplete="off"></label></div>
+<div class="cout" id="oMap" aria-live="polite">Enter both pressures.</div>
+<p class="calcback ui"><button type="button" class="lnk" data-act="calcback">&uarr; Back to calculators</button></p>
+<p class="formula">MAP = (systolic + 2 &times; diastolic) &divide; 3<sup class="cite"><a href="#tref-1">1</a></sup></p>
+<ul class="cnotes">
+<li>Reference range: 70 to 105 mm Hg.<sup class="cite"><a href="#tref-1">1</a></sup></li>
+<li>Keeping vital organs perfused takes a mean arterial pressure (MAP) of at least about 60 mm Hg.<sup class="cite"><a href="#tref-2">2</a></sup></li>
+<li>In septic shock on vasopressors, Surviving Sepsis 2026 recommends an initial target of 65 mm Hg, managed as a range of about 5 mm Hg either way; for patients 65 and older it suggests 60 to 65 mm Hg.<sup class="cite"><a href="#tref-3">3</a></sup> More on older adults in 21.3.</li>
+<li>An automatic (oscillometric) cuff can measure MAP directly; this formula is an estimate.<sup class="cite"><a href="#tref-2">2</a></sup></li>
+</ul>
+<p class="readmore">Read more: <a href="#/x21-0" data-go="x21-0">21.1 Hemodynamics primer</a></p>
+</section>
+
+<section class="calc" id="calc-pf">
+<h3>P/F Ratio (Pa<span class="smcp">o</span><sub>2</sub>/F<span class="smcp">io</span><sub>2</sub>)</h3>
+<p class="what"><b>What it measures:</b> how much oxygen reaches the arterial blood for the oxygen being given. The lower the ratio, the worse the lungs are at oxygenating.</p>
+<div class="cin ui"><label><b class="lt">Pa<span class="smcp">o</span><sub>2</sub></b> <span>mm Hg</span><input id="cPfP" type="number" inputmode="decimal" min="0" step="1" autocomplete="off"></label><label><b class="lt">F<span class="smcp">io</span><sub>2</sub></b> <span>% or decimal</span><input id="cPfF" type="number" inputmode="decimal" min="0" step="any" autocomplete="off"></label><label><b class="lt">Sp<span class="smcp">o</span><sub>2</sub>, optional</b> <span>%</span><input id="cPfS" type="number" inputmode="decimal" min="0" step="1" autocomplete="off"></label></div>
+<div class="cout" id="oPf" aria-live="polite">Enter the Pa<span class="smcp">o</span><sub>2</sub> and F<span class="smcp">io</span><sub>2</sub>.</div>
+<p class="calcback ui"><button type="button" class="lnk" data-act="calcback">&uarr; Back to calculators</button></p>
+<p class="formula">P/F = Pa<span class="smcp">o</span><sub>2</sub> &divide; F<span class="smcp">io</span><sub>2</sub>, with F<span class="smcp">io</span><sub>2</sub> as a decimal (40% = 0.40)<sup class="cite"><a href="#tref-4">4</a></sup></p>
+<div class="tw"><table class="fit pfband" id="pfTable"><tr><th>Berlin severity<sup class="cite"><a href="#tref-4">4</a></sup></th><th>P/F, with PEEP of at least 5 cm H<sub>2</sub>O (for mild, CPAP also counts)</th></tr>
+<tr data-b="mild"><td>Mild</td><td>above 200, up to 300</td></tr>
+<tr data-b="mod"><td>Moderate</td><td>above 100, up to 200</td></tr>
+<tr data-b="sev"><td>Severe</td><td>100 or less</td></tr></table><p class="tabnote">Abbreviations: CPAP, continuous positive airway pressure; PEEP, positive end-expiratory pressure.</p></div>
+<ul class="cnotes">
+<li>The ratio alone does not make the diagnosis. The Berlin definition also needs onset within 1 week, bilateral opacities on imaging, and respiratory failure not fully explained by heart failure or fluid overload.<sup class="cite"><a href="#tref-4">4</a></sup></li>
+<li>The 2024 global definition also accepts an Sp<span class="smcp">o</span><sub>2</sub>/F<span class="smcp">io</span><sub>2</sub> of 315 or less in place of the P/F ratio, valid only when the Sp<span class="smcp">o</span><sub>2</sub> is 97% or below, and it includes patients on high-flow oxygen of at least 30 L/min or on noninvasive ventilation (NIV) or continuous positive airway pressure (CPAP) of at least 5 cm H<sub>2</sub>O.<sup class="cite"><a href="#tref-5">5</a></sup></li>
+</ul>
+<p class="readmore">Read more: <a href="#/x25-17" data-go="x25-17">25.17 Acute respiratory distress syndrome</a></p>
+</section>
+
+<section class="calc" id="calc-ag">
+<h3>Anion Gap</h3>
+<p class="what"><b>What it measures:</b> sodium minus chloride and bicarbonate. The gap stands for negative ions the panel does not measure, and the negative charges of albumin make up most of them.<sup class="cite"><a href="#tref-6">6</a></sup> When an acid such as lactic acid or a ketoacid builds up, bicarbonate falls and its unmeasured anion rises, so the gap rises.<sup class="cite"><a href="#tref-6">6</a></sup></p>
+<div class="cin ui"><label><b class="lt">Sodium</b> <span>mEq/L</span><input id="cAgN" type="number" inputmode="decimal" min="0" step="1" autocomplete="off"></label><label><b class="lt">Chloride</b> <span>mEq/L</span><input id="cAgC" type="number" inputmode="decimal" min="0" step="1" autocomplete="off"></label><label><b class="lt">Bicarbonate</b> <span>mEq/L</span><input id="cAgB" type="number" inputmode="decimal" min="0" step="1" autocomplete="off"></label><label><b class="lt">Albumin, optional</b> <span>g/dL</span><input id="cAgA" type="number" inputmode="decimal" min="0" step="0.1" autocomplete="off"></label></div>
+<div class="cout" id="oAg" aria-live="polite">Enter sodium, chloride, and bicarbonate.</div>
+<p class="calcback ui"><button type="button" class="lnk" data-act="calcback">&uarr; Back to calculators</button></p>
+<p class="formula">Anion gap = Na &minus; (Cl + HCO<sub>3</sub>)<sup class="cite"><a href="#tref-6">6</a></sup><br>Corrected gap = gap + 2.5 &times; (4 &minus; albumin in g/dL)<sup class="cite"><a href="#tref-7">7</a></sup></p>
+<ul class="cnotes">
+<li>A low albumin hides a gap: for each 1 g/dL fall in albumin, the gap falls by about 2.5 mEq/L.<sup class="cite"><a href="#tref-7">7</a></sup> This app, like 25.36, uses 4 g/dL as the normal albumin and corrects only when the albumin is lower. If your laboratory reports albumin in g/L, divide by 10.</li>
+<li>Normal values differ between laboratories, by as much as 6 to 10 mEq/L, so know your own laboratory’s range.<sup class="cite"><a href="#tref-6">6</a></sup></li>
+<li>mEq/L and mmol/L are the same numbers for sodium, chloride, and bicarbonate.</li>
+</ul>
+<p class="readmore">Read more: <a href="#/x25-36" data-go="x25-36">25.36 Acid-base: the foundations</a> &middot; <a href="#/x25-37" data-go="x25-37">25.37 Metabolic acidosis</a></p>
+</section>
+
+<section class="calc" id="calc-ca">
+<h3>Corrected Calcium (Albumin)</h3>
+<p class="what"><b>What it measures:</b> an estimate of the total calcium adjusted for a low albumin, because much of the calcium in the blood rides on albumin. Only the free (ionized) calcium is active.<sup class="cite"><a href="#tref-17">17</a></sup></p>
+<div class="cin ui"><label><b class="lt">Total calcium</b> <span>mg/dL</span><input id="cCaT" type="number" inputmode="decimal" min="0" step="0.1" autocomplete="off"></label><label><b class="lt">Albumin</b> <span>g/dL</span><input id="cCaA" type="number" inputmode="decimal" min="0" step="0.1" autocomplete="off"></label></div>
+<div class="cout" id="oCa" aria-live="polite">Enter the total calcium and the albumin.</div>
+<p class="calcback ui"><button type="button" class="lnk" data-act="calcback">&uarr; Back to calculators</button></p>
+<p class="formula">Corrected calcium = total calcium + 0.8 &times; (4 &minus; albumin in g/dL)<sup class="cite"><a href="#tref-17">17</a></sup></p>
+<ul class="cnotes">
+<li><b>In the intensive care unit (ICU), check an ionized calcium instead when you can.</b> In a study of ICU admissions, albumin-adjusted calcium was not a good stand-in for ionized calcium: it caught 78% of low ionized values, with a specificity of 63%, and the authors advise measuring ionized calcium to define hypocalcemia.<sup class="cite"><a href="#tref-18">18</a></sup></li>
+<li>In acidosis or alkalosis, no correction factor reliably estimates the shift in ionized calcium, so it should be measured directly.<sup class="cite"><a href="#tref-17">17</a></sup></li>
+<li>Usual ranges: total calcium 8.5 to 10.5 mg/dL (2.12 to 2.62 mmol/L); ionized calcium 4.65 to 5.25 mg/dL (1.16 to 1.31 mmol/L).<sup class="cite"><a href="#tref-17">17</a></sup> Use your laboratory’s range.</li>
+</ul>
+<p class="readmore">Read more: <a href="#/s34" data-go="s34">51 Laboratory values and what to do about them</a></p>
+</section>
+
+<section class="calc" id="calc-ibw">
+<h3>Ideal (Predicted) Body Weight and Tidal Volume</h3>
+<p class="what"><b>What it measures:</b> an estimate of body weight from height and sex. The acute respiratory distress syndrome (ARDS) Network trial called it predicted body weight and set tidal volume on it, not on actual weight.<sup class="cite"><a href="#tref-8">8</a></sup></p>
+<div class="cin ui"><div class="cseg"><span>Sex used in the formula</span><span class="seg" id="cIbwSex"><button type="button" data-v="m" aria-pressed="false">Male</button><button type="button" data-v="f" aria-pressed="false">Female</button></span></div><label><b class="lt">Height</b> <span id="cIbwU">cm</span><input id="cIbwH" type="number" inputmode="decimal" min="0" step="0.5" autocomplete="off"></label><div class="cseg"><span>Height in</span><span class="seg" id="cIbwUnit"><button type="button" data-v="cm" aria-pressed="true">cm</button><button type="button" data-v="in" aria-pressed="false">inches</button></span></div></div>
+<div class="cout" id="oIbw" aria-live="polite">Choose the sex and enter the height.</div>
+<p class="calcback ui"><button type="button" class="lnk" data-act="calcback">&uarr; Back to calculators</button></p>
+<p class="formula">Male: 50 + 0.91 &times; (height in cm &minus; 152.4)<br>Female: 45.5 + 0.91 &times; (height in cm &minus; 152.4)<sup class="cite"><a href="#tref-8">8</a></sup><br><span class="tiny">In inches this is the same as 2.3 kg per inch over 60 inches (our arithmetic: 0.91 &times; 2.54, and 152.4 cm = 60 in).</span></p>
+<ul class="cnotes">
+<li>The ARDS Network trial lowered tidal volume to 6 mL/kg of predicted body weight, with 4 mL/kg as the minimum.<sup class="cite"><a href="#tref-8">8</a></sup></li>
+<li>The 2023 European Society of Intensive Care Medicine (ESICM) guideline recommends low tidal volume ventilation, 4 to 8 mL/kg of predicted body weight, for ARDS.<sup class="cite"><a href="#tref-9">9</a></sup></li>
+</ul>
+<p class="readmore">Read more: <a href="#/x25-14" data-go="x25-14">25.14 Mechanical ventilation: settings and pressures</a> &middot; <a href="#/x25-17" data-go="x25-17">25.17 ARDS</a></p>
+</section>
+
+<section class="calc" id="calc-drip">
+<h3>Drip Rate (Dose and Rate)</h3>
+<p class="what"><b>What it does:</b> the dose-and-rate arithmetic from 18. The pump’s drug library does this math when you program by drug and dose. Use this to check it: a wrong weight, concentration, or unit is caught only by someone who knows what the answer should be.</p>
+<div class="cin ui">
+<div class="cseg"><span>I know the</span><span class="seg" id="cDrFind"><button type="button" data-v="rate" aria-pressed="true">Dose: find the rate</button><button type="button" data-v="dose" aria-pressed="false">Rate: find the dose</button></span></div>
+<div class="cseg"><span>Dose unit</span><span class="seg" id="cDrUnit"><button type="button" data-v="mkm" aria-pressed="true">mcg/kg/min</button><button type="button" data-v="mm" aria-pressed="false">mcg/min</button><button type="button" data-v="mgh" aria-pressed="false">mg/h</button><button type="button" data-v="uh" aria-pressed="false">units/h</button></span></div>
+<label><b class="lt">Drug in the bag</b> <span id="cDrAmtU">mg</span><input id="cDrAmt" type="number" inputmode="decimal" min="0" step="any" autocomplete="off"></label>
+<label><b class="lt">Bag volume</b> <span>mL</span><input id="cDrVol" type="number" inputmode="decimal" min="0" step="any" autocomplete="off"></label>
+<label id="cDrWtL"><b class="lt">Weight</b> <span>kg</span><input id="cDrWt" type="number" inputmode="decimal" min="0" step="0.1" autocomplete="off"></label>
+<label><b class="lt" id="cDrInL">Dose</b> <span id="cDrInU">mcg/kg/min</span><input id="cDrIn" type="number" inputmode="decimal" min="0" step="any" autocomplete="off"></label>
+</div>
+<div class="cout" id="oDr" aria-live="polite">Enter the drug amount, the bag volume and the dose.</div>
+<p class="calcback ui"><button type="button" class="lnk" data-act="calcback">&uarr; Back to calculators</button></p>
+<p class="formula">Concentration = drug amount &divide; bag volume (1 mg = 1,000 mcg)<br>mcg/kg/min: mL/h = dose &times; weight &times; 60 &divide; concentration (mcg/mL)<br>mcg/min: mL/h = dose &times; 60 &divide; concentration (mcg/mL)<br>mg/h or units/h: mL/h = dose &divide; concentration (mg/mL or units/mL)</p>
+<ul class="cnotes">
+<li>Use the weight your order and pump library use (actual or dosing weight); the result is only as good as the weight.</li>
+<li>Program the pump by drug and dose from its library, and compare its rate with this one. If they differ, stop and find out why before you start.</li>
+</ul>
+<p class="readmore">Read more: <a href="#/x18-math" data-go="x18-math">18 Dose and rate calculations, with practice</a></p>
+</section>
+
+<section class="calc" id="calc-cpp">
+<h3>Cerebral Perfusion Pressure (CPP)</h3>
+<p class="what"><b>What it measures:</b> the pressure driving blood into the brain: the mean arterial pressure (MAP) minus the intracranial pressure (ICP).<sup class="cite"><a href="#tref-13">13</a></sup></p>
+<div class="cin ui"><label><b class="lt">MAP</b> <span>mm Hg</span><input id="cCppM" type="number" inputmode="decimal" min="0" step="1" autocomplete="off"></label><label><b class="lt">ICP</b> <span>mm Hg</span><input id="cCppI" type="number" inputmode="decimal" step="1" autocomplete="off"></label></div>
+<div class="cout" id="oCpp" aria-live="polite">Enter the MAP and the ICP.</div>
+<p class="calcback ui"><button type="button" class="lnk" data-act="calcback">&uarr; Back to calculators</button></p>
+<p class="formula">CPP = MAP &minus; ICP<sup class="cite"><a href="#tref-13">13</a></sup></p>
+<ul class="cnotes">
+<li>For severe traumatic brain injury, American College of Surgeons (ACS) 2024 lists a cerebral perfusion pressure (CPP) of 60 to 70 mm Hg, depending on whether cerebral autoregulation is working, and calls 60 mm Hg or more a practical target.<sup class="cite"><a href="#tref-13">13</a></sup></li>
+<li>An ICP of 22 mm Hg is a useful initial threshold for treatment.<sup class="cite"><a href="#tref-13">13</a></sup></li>
+<li>Routinely raising CPP above 90 mm Hg is on the Seattle International Severe Traumatic Brain Injury Consensus Conference (SIBICC) list of treatments not to use.<sup class="cite"><a href="#tref-14">14</a></sup></li>
+<li>No MAP? The MAP calculator is at the top of this page. Your orders set the targets, and the team decides how the arterial line is leveled for CPP.</li>
+</ul>
+<p class="readmore">Read more: <a href="#/x26-35" data-go="x26-35">26.35 Target tables: brain injury</a></p>
+</section>
+
+<section class="calc" id="calc-burn">
+<h3>Burn Fluid Starting Rate (Adults)</h3>
+<p class="what"><b>What it does:</b> the starting-rate arithmetic from 39.11 for adults with burns of 20% total body surface area (TBSA) or more, the group the 2023 American Burn Association (ABA) guideline covers.<sup class="cite"><a href="#tref-15">15</a></sup> Formulas guide only the first rate of fluid.<sup class="cite"><a href="#tref-15">15</a></sup> After that, the order and your burn center’s protocol set how the rate changes.</p>
+<div class="cin ui"><label><b class="lt">Weight</b> <span>kg</span><input id="cBuW" type="number" inputmode="decimal" min="0" step="0.1" autocomplete="off"></label><label><b class="lt">Burn size</b> <span>% TBSA</span><input id="cBuT" type="number" inputmode="decimal" min="0" step="1" autocomplete="off"></label></div>
+<div class="cout" id="oBu" aria-live="polite">Enter the weight and the burn size.</div>
+<p class="calcback ui"><button type="button" class="lnk" data-act="calcback">&uarr; Back to calculators</button></p>
+<p class="formula">24-hour volume = 2 mL &times; weight (kg) &times; %TBSA<sup class="cite"><a href="#tref-15">15</a></sup>; half in the first 8 hours after the burn<sup class="cite"><a href="#tref-16">16</a></sup><br>Rule of 10: %TBSA to the nearest 10 &times; 10 = mL/h for adults 40 to 80 kg, plus 100 mL/h for every 10 kg above 80<sup class="cite"><a href="#tref-16">16</a></sup></p>
+<ul class="cnotes">
+<li>The 24 hours are counted from the burn.<sup class="cite"><a href="#tref-16">16</a></sup> If hours passed before fluids started, ask the team how the rate was adjusted.</li>
+<li>The rule of 10 paper quotes a urine output goal of 0.5 to 1.0 mL/kg/h or 30 to 50 mL/h.<sup class="cite"><a href="#tref-16">16</a></sup> Your goal is the one on the order.</li>
+</ul>
+<p class="readmore">Read more: <a href="#/x47-11" data-go="x47-11">39.11 Burn fluid resuscitation: the arithmetic</a></p>
+</section>
+
+<section class="calc" id="calc-na">
+<h3>Corrected Sodium (High Glucose)</h3>
+<p class="what"><b>What it measures:</b> what the sodium would be if the glucose were normal. High glucose pulls water out of the cells, which dilutes the sodium the laboratory reports.</p>
+<div class="cin ui"><label><b class="lt">Measured sodium</b> <span>mEq/L</span><input id="cNaM" type="number" inputmode="decimal" min="0" step="1" autocomplete="off"></label><label><b class="lt">Glucose</b> <span>mg/dL</span><input id="cNaG" type="number" inputmode="decimal" min="0" step="1" autocomplete="off"></label></div>
+<div class="cout" id="oNa" aria-live="polite">Enter the sodium and the glucose.</div>
+<p class="calcback ui"><button type="button" class="lnk" data-act="calcback">&uarr; Back to calculators</button></p>
+<p class="formula">Corrected sodium = measured sodium + 0.016 &times; (glucose &minus; 100)<sup class="cite"><a href="#tref-24">24</a></sup><br><span class="tiny">That is 1.6 mEq/L for every 100 mg/dL of glucose above 100 (the Katz factor).</span></p>
+<ul class="cnotes">
+<li>Glucose in mmol/L? Multiply by 18 for mg/dL.</li>
+<li>In diabetic ketoacidosis (DKA) and hyperosmolar hyperglycemic state (HHS) the corrected sodium guides the fluid choice; see 27.15.</li>
+</ul>
+<p class="readmore">Read more: <a href="#/x27-7" data-go="x27-7">27.7 Electrolyte imbalances</a></p>
+</section>
+
+<section class="calc" id="calc-fw">
+<h3>Free Water Deficit (High Sodium)</h3>
+<p class="what"><b>What it measures:</b> an estimate of how much water the body is short when the sodium is high. Total body water is estimated from weight: 0.6 of weight in men and 0.5 in women.<sup class="cite"><a href="#tref-25">25</a></sup></p>
+<div class="cin ui"><div class="cseg"><span>Total body water factor</span><span class="seg" id="cFwGrp"><button type="button" data-v="0.6" aria-pressed="false" aria-label="0.6, man under 65">0.6</button><button type="button" data-v="0.5" aria-pressed="false" aria-label="0.5, man 65 or older, or woman under 65">0.5</button><button type="button" data-v="0.45" aria-pressed="false" aria-label="0.45, woman 65 or older">0.45</button></span><small class="cfnote">0.6 man under 65; 0.5 man 65+ or woman under 65; 0.45 woman 65+</small></div><label><b class="lt">Weight</b> <span>kg</span><input id="cFwW" type="number" inputmode="decimal" min="0" step="0.1" autocomplete="off"></label><label><b class="lt">Serum sodium</b> <span>mEq/L</span><input id="cFwN" type="number" inputmode="decimal" min="0" step="1" autocomplete="off"></label><label><b class="lt">Target sodium</b> <span>mEq/L</span><input id="cFwT" type="number" inputmode="decimal" value="140" min="0" step="1" autocomplete="off"></label></div>
+<div class="cout" id="oFw" aria-live="polite">Choose the factor and enter the weight and sodium.</div>
+<p class="calcback ui"><button type="button" class="lnk" data-act="calcback">&uarr; Back to calculators</button></p>
+<p class="formula">Water deficit = factor &times; weight &times; (sodium &minus; target) &divide; target<sup class="cite"><a href="#tref-26">26</a></sup><br><span class="tiny">Factors by age and sex: men under 65 0.6, men 65 or older 0.5, women 18 to 65 0.5, women 65 or older 0.45.<sup class="cite"><a href="#tref-26">26</a></sup></span></p>
+<ul class="cnotes">
+<li>Correct slowly. For hypernatremia of unknown or long duration, Merck advises correcting over 48 hours, lowering the serum osmolality no faster than 0.5 mOsm/L an hour, to avoid brain swelling.<sup class="cite"><a href="#tref-25">25</a></sup></li>
+<li>The deficit does not include ongoing losses (urine, stool, drains, fever). The order sets the fluid and rate; recheck the sodium as ordered.</li>
+</ul>
+<p class="readmore">Read more: <a href="#/x27-7" data-go="x27-7">27.7 Electrolyte imbalances</a></p>
+</section>
+
+<section class="calc" id="calc-crcl">
+<h3>Creatinine Clearance (Cockcroft-Gault)</h3>
+<p class="what"><b>What it measures:</b> an estimate of kidney clearance from age, weight, sex, and a stable serum creatinine. Many drug labels give dose changes by creatinine clearance.<sup class="cite"><a href="#tref-27">27</a></sup></p>
+<div class="cin ui"><div class="cseg"><span>Sex used in the formula</span><span class="seg" id="cCrSex"><button type="button" data-v="m" aria-pressed="false">Male</button><button type="button" data-v="f" aria-pressed="false">Female</button></span></div><label><b class="lt">Age</b> <span>years</span><input id="cCrA" type="number" inputmode="decimal" min="0" step="1" autocomplete="off"></label><label><b class="lt">Weight</b> <span>kg</span><input id="cCrW" type="number" inputmode="decimal" min="0" step="0.1" autocomplete="off"></label><label><b class="lt">Serum creatinine</b> <span>mg/dL</span><input id="cCrC" type="number" inputmode="decimal" min="0" step="0.01" autocomplete="off"></label></div>
+<div class="cout" id="oCr" aria-live="polite">Choose the sex and enter the age, weight, and creatinine.</div>
+<p class="calcback ui"><button type="button" class="lnk" data-act="calcback">&uarr; Back to calculators</button></p>
+<p class="formula">CrCl (mL/min) = (140 &minus; age) &times; weight (kg) &divide; (72 &times; creatinine in mg/dL), &times; 0.85 if female<sup class="cite"><a href="#tref-27">27</a></sup></p>
+<ul class="cnotes">
+<li>It is valid only when the creatinine is stable. In acute kidney injury (AKI) a rising creatinine lags behind the real fall in clearance, so the number runs too high.<sup class="cite"><a href="#tref-27">27</a></sup></li>
+<li>The page this comes from asks for the estimated lean body weight. Ask pharmacy which weight to use when the patient is obese or very thin.<sup class="cite"><a href="#tref-27">27</a></sup></li>
+</ul>
+<p class="readmore">Read more: <a href="#/x27-6" data-go="x27-6">27.6 Common renal laboratory results</a></p>
+</section>
+
+<section class="calc" id="calc-qtc">
+<h3>Corrected QT (QTc, Bazett)</h3>
+<p class="what"><b>What it measures:</b> the QT interval adjusted for heart rate, so QTs at different rates can be compared.<sup class="cite"><a href="#tref-28">28</a></sup></p>
+<div class="cin ui"><label><b class="lt">QT interval</b> <span>ms</span><input id="cQtQ" type="number" inputmode="decimal" min="0" step="1" autocomplete="off"></label><label><b class="lt">Heart rate</b> <span>beats/min</span><input id="cQtH" type="number" inputmode="decimal" min="0" step="1" autocomplete="off"></label></div>
+<div class="cout" id="oQt" aria-live="polite">Enter the QT and the heart rate.</div>
+<p class="calcback ui"><button type="button" class="lnk" data-act="calcback">&uarr; Back to calculators</button></p>
+<p class="formula">QTc = QT &divide; &radic;RR, with RR = 60 &divide; heart rate, in seconds<sup class="cite"><a href="#tref-28">28</a></sup></p>
+<ul class="cnotes">
+<li>Use caution reading a corrected QT when a drug is prolonging the QT.<sup class="cite"><a href="#tref-28">28</a></sup> Measure the QT the way your unit does, and report it with the rhythm and the drug list.</li>
+<li>When to call: a corrected QT interval (QTc) over 500 ms, or 60 ms above the patient’s baseline, on a QT-prolonging drug (22.33).</li>
+</ul>
+<p class="readmore">Read more: <a href="#/x22-33" data-go="x22-33">22.33 Cardiac electrophysiology for the bedside</a></p>
+</section>
+
+<section class="calc" id="calc-aa">
+<h3>A-a Oxygen Gradient</h3>
+<p class="what"><b>What it measures:</b> the gap between the oxygen in the alveoli and the oxygen in the arterial blood. A wide gap points to a lung problem, such as shunt or V/Q mismatch, rather than to low ventilation alone.</p>
+<div class="cin ui"><label><b class="lt">F<span class="smcp">io</span><sub>2</sub></b> <span>% or decimal</span><input id="cAaF" type="number" inputmode="decimal" min="0" step="1" autocomplete="off"></label><label><b class="lt">Pa<span class="smcp">o</span><sub>2</sub></b> <span>mm Hg</span><input id="cAaP" type="number" inputmode="decimal" min="0" step="1" autocomplete="off"></label><label><b class="lt">Pa<span class="smcp">co</span><sub>2</sub></b> <span>mm Hg</span><input id="cAaC" type="number" inputmode="decimal" min="0" step="1" autocomplete="off"></label><label><b class="lt">Age, optional</b> <span>years</span><input id="cAaY" type="number" inputmode="decimal" min="0" step="1" autocomplete="off"></label></div>
+<div class="cout" id="oAa" aria-live="polite">Enter the F<span class="smcp">io</span><sub>2</sub>, Pa<span class="smcp">o</span><sub>2</sub> and Pa<span class="smcp">co</span><sub>2</sub>.</div>
+<p class="calcback ui"><button type="button" class="lnk" data-act="calcback">&uarr; Back to calculators</button></p>
+<p class="formula">P<span class="smcp">ao</span><sub>2</sub> = F<span class="smcp">io</span><sub>2</sub> &times; (760 &minus; 47) &minus; Pa<span class="smcp">co</span><sub>2</sub> &divide; 0.8<sup class="cite"><a href="#tref-29">29</a></sup><br>A-a gradient = P<span class="smcp">ao</span><sub>2</sub> &minus; Pa<span class="smcp">o</span><sub>2</sub><br>Expected gradient = 2.5 + 0.21 &times; age<sup class="cite"><a href="#tref-30">30</a></sup></p>
+<ul class="cnotes">
+<li>760 mm Hg is sea-level pressure, 47 mm Hg is water vapor, and 0.8 is the usual respiratory quotient at rest.<sup class="cite"><a href="#tref-29">29</a></sup></li>
+<li>The gradient is usually under 20 mm Hg but rises with age and with a higher F<span class="smcp">io</span><sub>2</sub>.<sup class="cite"><a href="#tref-29">29</a></sup> It is most useful on room air.</li>
+</ul>
+<p class="readmore">Read more: <a href="#/x25-2" data-go="x25-2">25.2 Arterial blood gases</a></p>
+</section>
+
+<section class="calc score" id="calc-gcs">
+<h3>Glasgow Coma Scale (GCS)</h3>
+<p class="what"><b>What it measures:</b> how impaired consciousness is, from 3 things you can see: eye opening, the verbal response, and the best motor response.<sup class="cite"><a href="#tref-10">10</a></sup></p>
+<p class="howto ui">Tap one answer in each row. The wording is the scale in 26.3.</p>
+<div class="sgrp ui" data-gcs="E"><p class="sq">Eye opening (E)</p><div class="sopts"><button type="button" data-v="4">4 Spontaneous</button><button type="button" data-v="3">3 To voice</button><button type="button" data-v="2">2 To pain</button><button type="button" data-v="1">1 None</button></div></div>
+<div class="sgrp ui" data-gcs="V"><p class="sq">Verbal response (V)</p><div class="sopts"><button type="button" data-v="5">5 Oriented</button><button type="button" data-v="4">4 Confused</button><button type="button" data-v="3">3 Inappropriate words</button><button type="button" data-v="2">2 Incomprehensible sounds</button><button type="button" data-v="1">1 None</button><button type="button" data-v="T">NT Not testable (intubated)</button></div></div>
+<div class="sgrp ui" data-gcs="M"><p class="sq">Motor response (M), best limb</p><div class="sopts"><button type="button" data-v="6">6 Obeys commands</button><button type="button" data-v="5">5 Localizes to pain</button><button type="button" data-v="4">4 Withdraws from pain</button><button type="button" data-v="3">3 Abnormal flexion (decorticate)</button><button type="button" data-v="2">2 Abnormal extension (decerebrate)</button><button type="button" data-v="1">1 None</button></div></div>
+<div class="cout" id="oGcs" aria-live="polite">Tap an answer in each row.</div>
+<p class="calcback ui"><button type="button" class="lnk" data-act="calcback">&uarr; Back to calculators</button></p>
+<div class="tw"><table class="fit pfband" id="gcsTable"><tr><th>Severity after brain injury<sup class="cite"><a href="#tref-10">10</a></sup></th><th>GCS total</th></tr>
+<tr data-b="mild"><td>Mild</td><td>13 to 15</td></tr>
+<tr data-b="mod"><td>Moderate</td><td>9 to 12</td></tr>
+<tr data-b="sev"><td>Severe</td><td>3 to 8</td></tr></table><p class="tabnote">Abbreviations: GCS, Glasgow Coma Scale.</p></div>
+<ul class="cnotes">
+<li>The total runs from 3 to 15. Report the 3 parts with it, such as E3 V4 M5.<sup class="cite"><a href="#tref-10">10</a></sup></li>
+<li>When a part cannot be tested (for example, the verbal response with a breathing tube), record it as not testable and do not add up a total.<sup class="cite"><a href="#tref-10">10</a></sup> The table in 26.3 uses NT too.</li>
+<li>How to give the stimulus, localizing vs withdrawing, and what to document with the score are in 26.3.</li>
+</ul>
+<p class="readmore">Read more: <a href="#/x26-3" data-go="x26-3">26.3 Glasgow Coma Scale</a></p>
+<p class="btnline ui"><button type="button" class="txt" data-reset="gcs">Start over</button></p>
+</section>
+
+<section class="calc score" id="calc-rass">
+<h3>RASS (Richmond Agitation-Sedation Scale)</h3>
+<p class="what"><b>What it measures:</b> how agitated or sedated the patient is, on a 10-level scale from +4 (combative) to &minus;5 (unarousable).<sup class="cite"><a href="#tref-11">11</a></sup></p>
+<p class="howto ui">Work down the steps of the Richmond Agitation-Sedation Scale (RASS) procedure. Each answer leads to the next step or to the score.</p>
+<div id="rassSteps" class="ui"></div>
+<div class="cout" id="oRass" aria-live="polite">Start with step 1.</div>
+<p class="calcback ui"><button type="button" class="lnk" data-act="calcback">&uarr; Back to calculators</button></p>
+<ul class="cnotes">
+<li>Steps and wording follow the original RASS procedure: observe first, then voice, then physical stimulation (shaking the shoulder, then rubbing the sternum).<sup class="cite"><a href="#tref-11">11</a></sup></li>
+<li>At RASS &minus;4 or &minus;5, stop: the CAM-ICU cannot be done; recheck later.<sup class="cite"><a href="#tref-12">12</a></sup></li>
+<li>Your goal is the RASS your provider ordered; the goal and how to titrate to it are in 13.2.</li>
+</ul>
+<p class="readmore">Read more: <a href="#/x13-2" data-go="x13-2">13.2 RASS</a> &middot; <a href="#/x25-23" data-go="x25-23">25.23 Sedation</a></p>
+<p class="btnline ui"><button type="button" class="txt" data-reset="rass">Start over</button> <button type="button" class="txt" id="rassToCam" hidden>Use this RASS in the CAM-ICU</button></p>
+</section>
+
+<section class="calc score" id="calc-cam">
+<h3>CAM-ICU (Delirium Screen)</h3>
+<p class="what"><b>What it measures:</b> whether delirium is present now. Delirium is present when Feature 1 and Feature 2 are both present, plus either Feature 3 or Feature 4.<sup class="cite"><a href="#tref-12">12</a></sup></p>
+<p class="howto ui">Start with the current Richmond Agitation-Sedation Scale (RASS). The steps stop as soon as the answer is known.</p>
+<div id="camSteps" class="ui"></div>
+<div class="cout" id="oCam" aria-live="polite">Start with the current RASS.</div>
+<p class="calcback ui"><button type="button" class="lnk" data-act="calcback">&uarr; Back to calculators</button></p>
+<ul class="cnotes">
+<li>RASS &minus;4 or &minus;5: stop and recheck later.<sup class="cite"><a href="#tref-12">12</a></sup></li>
+<li>If Feature 1 or Feature 2 is absent, you can stop: the screen cannot be positive without both.<sup class="cite"><a href="#tref-12">12</a></sup></li>
+<li>What to do with a positive screen, and the Intensive Care Delirium Screening Checklist (ICDSC) alternative, are in 13.4 and 25.27.</li>
+</ul>
+<p class="readmore">Read more: <a href="#/x13-4" data-go="x13-4">13.4 CAM-ICU</a> &middot; <a href="#/x25-27" data-go="x25-27">25.27 Delirium screening</a></p>
+<p class="btnline ui"><button type="button" class="txt" data-reset="cam">Start over</button></p>
+</section>
+
+<section class="calc score" id="calc-ciwa">
+<h3>CIWA-Ar (Alcohol Withdrawal)</h3>
+<p class="what"><b>What it measures:</b> how severe alcohol withdrawal is. It has 10 items: nine are scored 0 to 7 and orientation 0 to 4, for a total of 0 to 67.<sup class="cite"><a href="#tref-19">19</a></sup> Conditions other than alcohol withdrawal can raise the score, so it is not a diagnostic tool.<sup class="cite"><a href="#tref-20">20</a></sup></p>
+<p class="howto ui">Ask or observe each item and tap its score. The anchors follow the published CIWA-Ar form.<sup class="cite"><a href="#tref-19">19</a></sup> Items 1 to 5 have anchors at 0, 1, 4, and 7; scores between them (2, 3, 5, 6) are your judgment. Items 6 to 10 have an anchor at every score. Record vital signs with every score; they are not part of it.</p>
+<div id="ciwaItems" class="ui"></div>
+<div class="cout" id="oCiwa" aria-live="polite">Score all 10 items.</div>
+<p class="calcback ui"><button type="button" class="lnk" data-act="calcback">&uarr; Back to calculators</button></p>
+<div class="tw"><table class="fit pfband" id="ciwaTable"><tr><th>Total</th><th>Severity (ASAM 2020)<sup class="cite"><a href="#tref-20">20</a></sup></th></tr>
+<tr data-b="mild"><td>Under 10</td><td>Mild</td></tr>
+<tr data-b="mod"><td>10 to 18</td><td>Moderate</td></tr>
+<tr data-b="sev"><td>19 or more</td><td>Severe; with a seizure or signs of delirium, complicated</td></tr></table><p class="tabnote">Abbreviations: ASAM, American Society of Addiction Medicine.</p></div>
+<ul class="cnotes">
+<li>The published form notes that patients scoring under 10 do not usually need additional medication for withdrawal.<sup class="cite"><a href="#tref-19">19</a></sup> Your order set sets the medication triggers and when to call the provider.</li>
+<li>Most items depend on what the patient tells you. Why it does not fit an intubated, sedated or delirious patient, and what is used instead, is in 30.1.</li>
+<li>Nothing you tap here is saved.</li>
+</ul>
+<p class="readmore">Read more: <a href="#/x30-1" data-go="x30-1">30.1 Alcohol withdrawal</a></p>
+<p class="btnline ui"><button type="button" class="txt" data-reset="ciwa">Start over</button></p>
+</section>
+
+<section class="calc score" id="calc-sofa">
+<h3>SOFA Score (Organ Dysfunction)</h3>
+<p class="what"><b>What it measures:</b> how much 6 organ systems are failing, each scored from 0 (normal) to 4, for a total of 0 to 24.<sup class="cite"><a href="#tref-21">21</a></sup><sup class="cite"><a href="#tref-22">22</a></sup> It describes organ dysfunction; on its own it does not diagnose sepsis or any other condition.</p>
+<p class="howto ui">Choose the version, then tap the band that fits each system. The total shows when all six are scored.</p>
+<div class="sofaver ui"><p class="sq" id="sofaVerLbl">Version</p><div class="seg" id="sofaVer" role="group" aria-labelledby="sofaVerLbl"><button type="button" data-ver="1" aria-pressed="true">Original SOFA (used in Sepsis-3)</button><button type="button" data-ver="2" aria-pressed="false">SOFA-2 (2025)</button></div></div>
+<p class="shelp sofavn" data-ver="1">The 1996 score, as reprinted in the Sepsis-3 definitions. Sepsis-3 uses it: an acute rise of 2 or more points caused by infection marks sepsis-related organ dysfunction.<sup class="cite"><a href="#tref-21">21</a></sup></p>
+<p class="shelp sofavn" data-ver="2" hidden>The 2025 update: the same 6 systems with new thresholds, a point for drugs that treat delirium, advanced respiratory support, combined norepinephrine and epinephrine dose bands, and renal replacement therapy.<sup class="cite"><a href="#tref-22">22</a></sup> Whether it replaces the original Sequential Organ Failure Assessment (SOFA) in the Sepsis-3 definition is left to the Sepsis-3 sponsoring societies.<sup class="cite"><a href="#tref-23">23</a></sup></p>
+<div id="sofaItems" class="ui"></div>
+<div class="cin ui"><label><b class="lt">Known baseline total (optional)</b> <span>0 to 24; Sepsis-3 assumes 0 unless organ dysfunction was known before</span><input id="sofaBase" type="number" inputmode="numeric" min="0" max="24" step="1" autocomplete="off"></label></div>
+<div class="cout" id="oSofa" aria-live="polite">Tap a band for each of the 6 systems.</div>
+<p class="calcback ui"><button type="button" class="lnk" data-act="calcback">&uarr; Back to calculators</button></p>
+<ul class="cnotes sofan" data-ver="1">
+<li>Each system scores 0 to 4; the total runs from 0 to 24.<sup class="cite"><a href="#tref-21">21</a></sup></li>
+<li>Catecholamine doses are in micrograms per kilogram per minute and count when given for at least 1 hour.<sup class="cite"><a href="#tref-21">21</a></sup></li>
+<li>The respiration rows for 3 and 4 points require respiratory support.<sup class="cite"><a href="#tref-21">21</a></sup></li>
+<li>Sepsis-3: organ dysfunction is an acute rise in the total SOFA score of 2 or more points as a result of the infection. Assume a baseline of 0 unless the patient is known to have had organ dysfunction before the infection.<sup class="cite"><a href="#tref-21">21</a></sup></li>
+<li>The published bands leave a bilirubin of exactly 12.0 mg/dL and a creatinine of exactly 5.0 mg/dL between 2 rows; follow your unit’s rule.</li>
+<li>Bedside sepsis screening uses other tools; what a score means for care is your provider’s and your protocol’s decision.</li>
+</ul>
+<ul class="cnotes sofan" data-ver="2" hidden>
+<li>Each system is scored within a 24-hour period, 0 to 4; the total runs from 0 to 24.<sup class="cite"><a href="#tref-22">22</a></sup></li>
+<li>Sedated patient: use the last Glasgow Coma Scale (GCS) before sedation; if it is not known, score 0. If the 3 GCS parts cannot be assessed, use the best motor response (in brackets on each band). Any drug treatment of delirium scores 1, even with a GCS of 15.<sup class="cite"><a href="#tref-22">22</a></sup></li>
+<li>Use Pa<span class="smcp">o</span><sub>2</sub>:F<span class="smcp">io</span><sub>2</sub>. Use Sp<span class="smcp">o</span><sub>2</sub>:F<span class="smcp">io</span><sub>2</sub> (the S/F numbers in brackets) only when there is no Pa<span class="smcp">o</span><sub>2</sub> and the Sp<span class="smcp">o</span><sub>2</sub> is under 98%. Advanced ventilatory support means high-flow nasal oxygen, continuous positive airway pressure (CPAP), bilevel positive airway pressure (BiPAP) or other noninvasive ventilation, invasive ventilation, or long-term home ventilation.<sup class="cite"><a href="#tref-22">22</a></sup></li>
+<li>Without advanced ventilatory support the respiratory score is at most 2, unless that support is unavailable or limited by a ceiling of treatment. Ignore changes that last under 1 hour, such as just after suctioning.<sup class="cite"><a href="#tref-22">22</a></sup></li>
+<li>Extracorporeal membrane oxygenation (ECMO) for respiratory failure scores 4 in the respiratory system only; ECMO for a cardiovascular reason scores in both systems.<sup class="cite"><a href="#tref-22">22</a></sup></li>
+<li>Vasopressors count only by continuous infusion for at least 1 hour, with norepinephrine expressed as base. If your pump displays mcg/min, divide by the weight in kg to get mcg/kg/min. Mechanical circulatory support of any type (for example VA-ECMO, an intra-aortic balloon pump, a left ventricular assist device [LVAD] or a microaxial flow pump) scores 4.<sup class="cite"><a href="#tref-22">22</a></sup></li>
+<li>If vasoactive drugs are unavailable or not used because of a ceiling of treatment, score the mean arterial pressure (MAP) instead: 70 mm Hg or more 0, 60 to 69 1, 50 to 59 2, 40 to 49 3, under 40 4.<sup class="cite"><a href="#tref-22">22</a></sup></li>
+<li>Criteria for renal replacement therapy in a patient not receiving it: creatinine level over 1.2 mg/dL or urine output under 0.3 mL/kg/h for more than 6 hours, plus potassium 6.0 mmol/L or more or metabolic acidosis (pH 7.20 or less with bicarbonate 12 mmol/L or less). Renal replacement therapy used only for a nonrenal reason, such as removing a toxin, does not count. On intermittent therapy, score 4 on the days between sessions too.<sup class="cite"><a href="#tref-22">22</a></sup></li>
+<li>A missing value scores 0 on the first day; after that, carry the last value forward.<sup class="cite"><a href="#tref-22">22</a></sup></li>
+<li>What a score means for care is your provider’s and your protocol’s decision.</li>
+</ul>
+<p class="readmore">Read more: <a href="#/x20-1" data-go="x20-1">20.1 Sepsis</a> &middot; <a href="#/x37-6" data-go="x37-6">46.6 Multisystem gaps: systemic inflammatory response syndrome (SIRS), multiple organ dysfunction syndrome (MODS), thermoregulation, submersion</a></p>
+<p class="btnline ui"><button type="button" class="txt" data-reset="sofa">Start over</button></p>
+</section>
+
+<h3 class="secrefhead">Sources for the calculators</h3>
+<ol class="calcrefs">
+<li id="tref-1">Edwards Lifesciences. Normal Haemodynamic Parameters and Laboratory Values. Edwards Clinical Education; 2022. PP--EU-4269 v1.0. https://www.edwards.com/apm/Media/It/devices/decision%20support%20software/Normal%20Hemodynamic%20Parameters%20and%20Lab%20Values%20-EU%20Master.pdf</li>
+<li id="tref-2">DeMers D, Wachs D. Physiology, mean arterial pressure. In: StatPearls. StatPearls Publishing; updated April 10, 2023. https://www.statpearls.com/point-of-care/24804</li>
+<li id="tref-3">Prescott HC, Antonelli M, Alhazzani W, et al. Surviving Sepsis Campaign: international guidelines for management of sepsis and septic shock 2026. Crit Care Med. 2026;54(4):725-812. doi:10.1097/CCM.0000000000007075</li>
+<li id="tref-4">ARDS Definition Task Force; Ranieri VM, Rubenfeld GD, et al. Acute respiratory distress syndrome: the Berlin Definition. JAMA. 2012;307(23):2526-2533. doi:10.1001/jama.2012.5669</li>
+<li id="tref-5">Matthay MA, Arabi Y, Arroliga AC, et al. A new global definition of acute respiratory distress syndrome. Am J Respir Crit Care Med. 2024;209(1):37-47. doi:10.1164/rccm.202303-0558WS</li>
+<li id="tref-6">Kraut JA, Madias NE. Serum anion gap: its uses and limitations in clinical medicine. Clin J Am Soc Nephrol. 2007;2(1):162-174. doi:10.2215/CJN.03020906</li>
+<li id="tref-7">Figge J, Jabor A, Kazda A, Fencl V. Anion gap and hypoalbuminemia. Crit Care Med. 1998;26(11):1807-1810.</li>
+<li id="tref-8">Acute Respiratory Distress Syndrome Network. Ventilation with lower tidal volumes as compared with traditional tidal volumes for acute lung injury and the acute respiratory distress syndrome. N Engl J Med. 2000;342(18):1301-1308.</li>
+<li id="tref-9">Grasselli G, Calfee CS, Camporota L, et al. ESICM guidelines on acute respiratory distress syndrome: definition, phenotyping and respiratory support strategies. Intensive Care Med. 2023;49(7):727-759. doi:10.1007/s00134-023-07050-7</li>
+<li id="tref-10">Munakomi S, Margetis K, Iverson LM. Glasgow Coma Scale. In: StatPearls. StatPearls Publishing; updated June 17, 2026. https://www.ncbi.nlm.nih.gov/books/NBK513298/ (also https://www.statpearls.com/point-of-care/22258; PMID 30020670)</li>
+<li id="tref-11">Sessler CN, Gosnell MS, Grap MJ, et al. The Richmond Agitation-Sedation Scale: validity and reliability in adult intensive care unit patients. Am J Respir Crit Care Med. 2002;166(10):1338-1344. doi:10.1164/rccm.2107138</li>
+<li id="tref-12">Ely EW; Boehm L, Pun BT, Stollings J. Confusion Assessment Method for the ICU (CAM-ICU): the complete training manual. Revised edition, August 31, 2016. Vanderbilt University and the ICU Delirium and Cognitive Impairment Study Group. https://www.icudelirium.org/resource-downloads/cam-icu-training-manual</li>
+<li id="tref-13">American College of Surgeons Trauma Quality Programs. Best Practices Guidelines: The Management of Traumatic Brain Injury. American College of Surgeons; 2024. https://www.facs.org/media/vgfgjpfk/best-practices-guidelines-traumatic-brain-injury.pdf</li>
+<li id="tref-14">Hawryluk GWJ, Aguilera S, Buki A, et al. A management algorithm for patients with intracranial pressure monitoring: the Seattle International Severe Traumatic Brain Injury Consensus Conference (SIBICC). Intensive Care Med. 2019;45(12):1783-1794. doi:10.1007/s00134-019-05805-9</li>
+<li id="tref-15">Cartotto R, Johnson LS, Savetamal A, et al. American Burn Association clinical practice guidelines on burn shock resuscitation. J Burn Care Res. 2024;45(3):565-589. doi:10.1093/jbcr/irad125</li>
+<li id="tref-16">Chung KK, Salinas J, Renz EM, et al. Simple derivation of the initial fluid rate for the resuscitation of severely burned adult combat casualties: in silico validation of the rule of 10. J Trauma. 2010;69(Suppl 1):S49-S54. doi:10.1097/TA.0b013e3181e425f1</li>
+<li id="tref-17">Hypocalcemia. In: StatPearls. StatPearls Publishing. https://www.statpearls.com/point-of-care/23258 (NCBI Bookshelf NBK430912). Accessed November 25, 2026.</li>
+<li id="tref-18">Steele T, Kolamunnage-Dona R, Downey C, Toh CH, Welters I. Assessment and clinical course of hypocalcemia in critical illness. Crit Care. 2013;17(3):R106. doi:10.1186/cc12756</li>
+<li id="tref-19">Sullivan JT, Sykora K, Schneiderman J, Naranjo CA, Sellers EM. Assessment of alcohol withdrawal: the revised Clinical Institute Withdrawal Assessment for Alcohol scale (CIWA-Ar). Br J Addict. 1989;84(11):1353-1357. doi:10.1111/j.1360-0443.1989.tb00737.x (PMID 2597811). Abstract and the published scale form (reproduced at https://web.stanford.edu/~ashford/CIWA2.htm; the form states it is not copyrighted); full text not opened.</li>
+<li id="tref-20">The ASAM clinical practice guideline on alcohol withdrawal management. J Addict Med. 2020;14(3S suppl 1):1-72. doi:10.1097/ADM.0000000000000668. https://www.asam.org/docs/default-source/quality-science/the_asam_clinical_practice_guideline_on_alcohol-1.pdf</li>
+<li id="tref-21">Singer M, Deutschman CS, Seymour CW, et al. The Third International Consensus Definitions for Sepsis and Septic Shock (Sepsis-3). JAMA. 2016;315(8):801-810. doi:10.1001/jama.2016.0287 (PMC4968574). Table 1 reprints the SOFA score, adapted from Vincent JL, Moreno R, Takala J, et al. The SOFA (Sepsis-related Organ Failure Assessment) score to describe organ dysfunction/failure. Intensive Care Med. 1996;22(7):707-710. doi:10.1007/BF01709751 (the 1996 full text was not opened).</li>
+<li id="tref-22">Ranzani OT, Singer M, Salluh JIF, et al. Development and validation of the Sequential Organ Failure Assessment (SOFA)-2 score. JAMA. 2025;334(23):2090-2103. doi:10.1001/jama.2025.20516 (PMC12573119).</li>
+<li id="tref-23">Moreno R, Rhodes A, Ranzani O, et al. Rationale and methodological approach underlying the development of the Sequential Organ Failure Assessment (SOFA)-2 score: a consensus statement. JAMA Netw Open. 2025;8(10):e2545040. doi:10.1001/jamanetworkopen.2025.45040 (corrected January 26, 2026).</li>
+<li id="tref-24">Sodium correction in hyperglycemia (Katz 1973). Merck Manual Professional Edition medical calculators (EBMcalc). Accessed December 8, 2026. https://www.msdmanuals.com/medical-calculators/SodiumHyperglycemia-en.htm</li>
+<li id="tref-25">Lewis JL III. Hypernatremia. Merck Manual Professional Edition (peer reviewed by Braunstein GD). Full review June 2025. Accessed December 8, 2026. https://www.merckmanuals.com/en-ca/professional/nephrology/electrolyte-disorders/hypernatremia</li>
+<li id="tref-26">Water deficit in hypernatremia. Merck Manual Professional Edition medical calculators (EBMcalc), citing Adrogu&eacute; HJ, Madias NE. Hypernatremia. N Engl J Med. 2000;342(20):1493-1499. Accessed December 8, 2026. https://www.merckmanuals.com/medical-calculators/WaterDeficit.htm</li>
+<li id="tref-27">Creatinine clearance estimate by Cockcroft-Gault equation. Merck Manual Professional Edition medical calculators (EBMcalc), citing Cockcroft DW, Gault MH. Prediction of creatinine clearance from serum creatinine. Nephron. 1976;16(1):31-41. Accessed December 8, 2026. https://www.msdmanuals.com/medical-calculators/CreatinineCl_CG-en.htm</li>
+<li id="tref-28">QT interval correction (EKG). Merck Manual Professional Edition medical calculators (EBMcalc), citing Bazett HC. Heart. 1920;7:355-370, and Malik M. J Cardiovasc Electrophysiol. 2001;12(4):411-420. Accessed December 8, 2026. https://www.merckmanuals.com/medical-calculators/QTIntervalCorrection.htm</li>
+<li id="tref-29">Equations for calculating alveolar oxygen pressure and alveolar to arterial oxygen gradient (table, in Measurement of gas exchange). Merck Manual Professional Edition. Accessed December 8, 2026. https://www.merckmanuals.com/en-ca/professional/multimedia/table/equations-for-calculating-alveolar-oxygen-pressure-and-alveolar-to-arterial-oxygen-gradient</li>
+<li id="tref-30">A-a gradient. Merck Manual Professional Edition medical calculators (EBMcalc), citing Kanber GJ, King FW, Eshchar YR, et al. Am Rev Respir Dis. 1968;97(3):376-381. Accessed December 8, 2026. https://www.merckmanuals.com/medical-calculators/AAGradient.htm</li>
+</ol>
+</template>
+<template id="faq"><h2 id="faq-top"><span class="h2ttl">Questions and Answers</span></h2>
+<h3>About the Book</h3>
+<details class="qa"><summary>Who is this book for?</summary><p>Adult intensive care unit (ICU) nurses, from orientation through about the third year. That covers new graduates, nurses moving to the ICU from step-down or medical-surgical units, and anyone preparing for the Critical Care Registered Nurse (CCRN). It is written for adult critical care; it does not cover pediatric or neonatal ICU practice.</p></details>
+<details class="qa"><summary>Can I use it instead of my unit’s policies?</summary><p>No. This is general education drawn from published guidelines, drug labels, and nursing references. Hospitals differ in drip concentrations, pump libraries, titration rules, protocols, and scope. Your hospital’s policies, order sets, pharmacy, preceptors, and charge nurse always come first. Never act on anything here without an order. See the <a href="#/terms" data-go="terms">Disclaimer and terms of use</a>.</p></details>
+<details class="qa"><summary>What are the Institutional Variation Alerts?</summary><p>Boxes that flag practices known to differ between hospitals, such as how often a line is changed or which drips can run through a peripheral intravenous (IV) line. When you see one, look up your own unit’s policy and confirm it with your preceptor or educator.</p></details>
+<details class="qa"><summary>How current is it, and where do the facts come from?</summary><p>Each section ends with a list of its sources: practice guidelines, drug labels, and professional organizations. The edition date is shown in About this app and in reading settings. Every change to the book is listed in the <a href="#/sREV" data-go="sREV">Revision History</a>. Guidelines change, so if something looks out of date, please report it (see below).</p></details>
+<details class="qa"><summary>Will it help me pass the CCRN?</summary><p>It is designed to. Part VII covers <a href="#/s36" data-go="s36">the examination itself (45)</a>, <a href="#/s37" data-go="s37">test-plan topics not covered elsewhere (46)</a>, a <a href="#/s38" data-go="s38">coverage map (47)</a> that points each test-plan area to the sections that teach it, and <a href="#/s39" data-go="s39">thinking across systems (48)</a>. Use it alongside AACN’s official examination handbook and practice questions, not instead of them.</p></details>
+<details class="qa"><summary>Why “orientation through year three”?</summary><p>Because that is when many ICU nurses become eligible for the CCRN. AACN’s 2-year option asks for 1750 hours of direct care of acutely or critically ill adult patients in the previous 2 years, with 875 of those hours in the most recent year. A 5-year option asks for 2000 hours in 5 years, with 144 in the most recent year. A full-time ICU nurse usually reaches the 2-year option in about 2 years. Requirements can change, so confirm them on AACN’s website before you apply.</p></details>
+<details class="qa"><summary>How should I use it during orientation, and after?</summary><ul><li><strong>During orientation:</strong> start with Part I, including <a href="#/s6" data-go="s6">your orientation study plan (6)</a>, and Part II for the shift itself. Read about each new device, drug, or diagnosis the day you meet it. Use Part V, the skills laboratory, before each check-off.</li><li><strong>At the bedside:</strong> Part VIII is the quick-look shelf: <a href="#/s32" data-go="s32">drug monographs (49)</a>, <a href="#/s33" data-go="s33">continuous infusions (50)</a>, <a href="#/s34" data-go="s34">laboratory values (51)</a>, and the <a href="#/s35" data-go="s35">quick reference card (52)</a>.</li><li><strong>Building depth:</strong> Parts III and IV explain the why, organ system by organ system.</li><li><strong>Preparing for the CCRN:</strong> Part VII, then the self-check questions at the end of many sections.</li></ul></details>
+<details class="qa"><summary>Are the photographs real?</summary><p>No. Photographs and anatomical illustrations are AI-generated and were checked for accuracy, with labels corrected where needed. Diagrams and waveforms were drawn for this book.</p></details>
+<h3>About the App</h3>
+<details class="qa"><summary>Does it work offline?</summary><p>Yes. Open it once while online and let it load fully; it then saves the whole book on your device. After that it opens and searches without a connection.</p></details>
+<details class="qa"><summary>How do I install it on my phone or computer?</summary><ul><li><strong>iPhone or iPad:</strong> open it in Safari, then tap <em>Share</em> &rarr; <em>Add to Home Screen</em> &rarr; <em>Add</em>.</li><li><strong>Android:</strong> open it in Chrome, then tap <em>&#8942;</em> &rarr; <em>Install app</em> (or <em>Add to Home screen</em>).</li><li><strong>Mac or PC:</strong> in Chrome or Edge, click the install icon at the right end of the address bar. In Safari on a Mac, use <em>File</em> &rarr; <em>Add to Dock</em>.</li></ul></details>
+<details class="qa"><summary>How does search work?</summary><p>Tap the magnifier and type. It searches the whole book, including section titles and your own highlights and notes. Abbreviations and bedside nicknames work: <em>DKA</em> also finds “diabetic ketoacidosis,” and <em>levo</em> finds norepinephrine. When it knows a term, a <em>Best match</em> card at the top links straight to the drug monograph or section. Words can be in any order: <em>heparin bleeding</em> also lists passages that have both words near each other. Put quote marks around words to find that exact wording only, like <em>"loading dose"</em> (no nicknames, no any-order). Put a minus sign in front of a word to leave it out, like <em>heparin -HIT</em>; that drops results with the word, or its abbreviation or spelled-out form, in the title or within about 200 characters of the match. Type <em>OR</em> in capitals to search for either side, like <em>labetalol OR esmolol</em>; each side is searched on its own, and a minus applies to both. The buttons under the box narrow the results to <em>Drugs</em>, <em>Section titles</em>, <em>My notes</em>, or <em>This section</em> (the section you are reading; it is not shown on Home). Nothing to learn is required: if the box does not make sense as syntax, it searches your words as typed. If nothing matches, it suggests the closest spelling the book uses. With the box empty, your last 8 searches appear; tap one to run it again, or <em>Clear</em> them. Recent searches stay on this device and are not in backups. Never search for a patient’s name or other identifying details.</p></details>
+<details class="qa"><summary>How do I pin a section, or get back to what I just read?</summary><p>Tap <em>&#9734; Pin to Home</em> under any section title, or the &#9734; at the end of any subsection heading. Pinned places appear on Home, below the Continue button, and at the top of the Contents menu, in book order. Tap the star again to unpin, or use <em>Edit</em> on Home. <em>Recently viewed</em> lists the last 6 sections you read and reopens each at the spot where you left it. Pins and history stay on this device; <em>Back up</em> in Annotations includes your pins.</p></details>
+<details class="qa"><summary>Where are my highlights and notes saved? How do I back them up?</summary><p>Only on the device you made them on. Nothing is stored online. To keep a copy or move them to another device, tap <em>Back up</em> in <em>Annotations</em> or in Settings (Aa); it saves one file with your highlights, pins, Review items, flashcards, My unit notes, quiz and reading progress and reading settings. On the other device, tap <em>Restore from backup</em> and choose <em>Merge</em> (adds what is new and keeps what is there) or <em>Replace</em> (makes the device match the file). After a restore, an Undo button stays for a short time. Backing up and restoring work offline. Deleting the app or clearing this website’s data in your browser erases them, so back up now and then. Never write anything that could identify a patient in a note.</p></details>
+<details class="qa"><summary>How do I get updates?</summary><p>Open the app while online. When a new version is ready, it shows <em>A new version of the book is ready</em>, and an <em>Update</em> button stays at the top of the screen until you tap it. Tap <em>Update</em>. Your highlights and notes carry over; if a highlighted passage was reworded, the app finds it again by its text, or keeps it listed in Annotations. After the update, a short <em>What’s new</em> list shows once. To check right away, open <em>What’s new</em> in the menu and tap <em>Check for updates</em>.</p></details>
+<details class="qa"><summary>How do I know it works offline?</summary><p>Open the <span class="aaico" role="img" aria-label="Aa (reading settings)"><svg viewBox="0 0 24 24" fill="currentColor" overflow="visible" aria-hidden="true"><text x="6" y="19" text-anchor="middle" font-family="Georgia, serif" font-size="12" font-weight="700">A</text><text x="16.5" y="19" text-anchor="middle" font-family="Georgia, serif" font-size="17" font-weight="700">A</text></svg></span> reading settings, or <em>What’s new</em> in the menu. <em>Offline copy</em> says <em>Ready</em> once the whole book is saved on this device; the first time, that takes about a minute online, and the app says <em>Saved for offline use</em> when it is done. It also shows the app version.</p></details>
+<details class="qa"><summary>Does the app collect any of my information?</summary><p>No. There are no accounts, no tracking and no ads, and nothing you do is sent to a server. Settings, highlights, notes, pins, reading history and recent searches stay in your device’s browser storage. If you contact the author, the message goes through your own email app.</p></details>
+<details class="qa"><summary>How do I report an error or ask a question?</summary><p>To point to an exact sentence, select it and tap <em>Report</em>: the email quotes the passage and names its subsection. For anything else, use <em>Contact the author</em> in the menu; the email notes where you are in the book. Please do not include any patient information.</p><p><button class="btn" data-act="feedback">Contact the author</button></p></details>
+<details class="qa"><summary>How do I move around a long section?</summary><p>Tap <strong>On this page</strong>, next to <em>Pin to Home</em> under a section title, to see that section’s subsections. The one you are in is marked <em>You are here</em>; tap any to jump to it. After you jump, a <em>Back to</em> button returns you to where you were. Once you have scrolled down a screen or more, 2 round buttons appear at the bottom right: the list button opens the same outline, and the arrow button takes you back to the top of the section. Tap the arrow again while you are at the top of a chapter in continuous scrolling to reach the very top.</p></details>
+<details class="qa"><summary>What are the Pearl of the day and the calculators?</summary><p>Home shows one short tip a day, taken word for word from the book with its own source, and a link to the section it comes from; tap Another for a different one. Below it, Bedside calculators (also in the menu) work out the mean arterial pressure (MAP), the P/F ratio, the anion gap (with the albumin correction), the albumin-corrected calcium (with a reminder to check an ionized calcium in the ICU), the ideal body weight with tidal volumes, a drip rate or dose from the bag and the order, the cerebral perfusion pressure, an adult burn fluid starting rate, the sodium corrected for a high glucose, the free water deficit in a high sodium, the creatinine clearance (Cockcroft-Gault), the corrected QT (QTc), and the A-a oxygen gradient. Four tap-through scores (GCS, Richmond Agitation-Sedation Scale [RASS], the CAM-ICU, and the CIWA-Ar) walk you through the examination one step at a time and give the score with its meaning; the RASS result can be carried into the CAM-ICU. The Sequential Organ Failure Assessment (SOFA) score has both the original version (used in the Sepsis-3 definition) and SOFA-2 (2025): tap the band that fits each of 6 organ systems, and it adds the total and, if you enter a known baseline, the change. Each shows its formula, a plain note on what the number measures, and its sources. Nothing you type is saved. Check every result against your orders and the patient.</p></details>
+<details class="qa"><summary>How do I find a drug, a laboratory value, or an abbreviation fast?</summary><p>Open <strong>Quick lookup</strong> from Home or the menu. It has 4 lists: <em>Drugs</em> (the Section 49 monographs, with a link to the deep dive where there is one), <em>Infusions</em> (the Section 50 rows that have been checked against each drug’s label and cited; the rest are added as they are checked), <em>Laboratory</em> (the Section 51 values, order of draw and draw timing) and <em>Abbreviations</em> (the Glossary). Type in the box to filter; bedside nicknames such as levo work too, and each tab shows how many rows match. Every row is the book’s own text; tap it to open that exact place in the book with its sources, and <em>Back to Quick lookup</em> returns you to the same list.</p></details>
+<details class="qa"><summary>How does Review work?</summary><p>After you open the answers to a <em>Check yourself</em> in the book, tap the number of any question you missed; on a scenario, tap <em>Missed it? Add to Review</em>. Those items wait in <strong>Review</strong> (on Home once you have some, and in the menu). Each one shows the book’s own question; tap <em>Show answer</em>, then <em>Got it</em> or <em>Missed it</em>. Got it brings it back after 1 day, then 3, 7, 14 and 30 days; after that it counts as learned and leaves Review. Missed it brings it back the next day. <em>Open in the book</em> takes you to the question with its sources. Review is saved on this device and is included in <em>Back up</em>. Your own flashcards come back on the same schedule.</p></details>
+<details class="qa"><summary>Where are the scenario self-checks?</summary><p><strong>Scenario self-checks</strong> (on Home and in the menu) lists every bedside case in the book by section, with its question and how you did. Tap a case to open it in the book with the answer still hidden. <em>Scenario quiz</em> asks them 10 at a time, cases you have not tried first, and sends misses to Review. The cases and answers are the book’s own.</p></details>
+<details class="qa"><summary>How does the examination countdown work?</summary><p><strong>Examination countdown</strong> (in the menu, and on Home once you set a date or choose the CCRN prep level) counts the days to the CCRN examination date you type. The date stays on this device. It also shows a <em>readiness estimate</em> from 0 to 100: how much of the book’s practice you have tried in each test-plan area, weighted by that area’s share of the examination, times how often your last 50 self-graded answers were right. It appears after 20 graded answers. <strong>It does not predict whether you will pass.</strong> It only tracks your practice in this app, with the book’s own questions, which you grade yourself. Tap a test-plan area for a quiz drawn from the sections that 45.3 places in it. The book’s practice items are not spread like the examination: most are in the cardiovascular sections, so for thin areas, read the sections too. The page also lists the examination’s format from the American Association of Critical-Care Nurses (AACN) handbook, with its source.</p></details>
+<details class="qa"><summary>What is the weak-area quiz?</summary><p><strong>Quiz</strong> (on Home and in the menu) asks the book’s own <em>Check yourself</em> questions and scenarios, 10 at a time. Answer in your head, tap <em>Show answer</em>, then grade yourself with <em>Got it</em> or <em>Missed it</em>. <em>Your weak areas</em> lists the sections where you have missed the most, counting misses here, your Review grades and the questions you added to Review; <em>Quiz my weak areas</em> draws from them. You can also pick one section or take a mixed quiz from the whole book. Every miss goes to Review. At the end you see your score by section. There is no separate question bank: every question and answer is the book’s, with its sources one tap away.</p></details>
+<details class="qa"><summary>Can Home fit where I am in my career?</summary><p>Yes. Under <em>Continue reading</em> on Home (and in the <span class="aaico" role="img" aria-label="Aa (reading settings)">Aa</span> panel) choose <strong>My level</strong>. <em>New grad</em> puts a <em>Start here</em> list first: the orientation, shift, and assessment sections in reading order. <em>Experienced</em> puts Quick lookup, the calculators, and your pins first, then a list of the reference sections, arrival pathways, and target tables. <em>CCRN prep</em> puts the examination, test-plan and thinking-across-systems sections first. <em>All</em> is the usual Home. Every list only points to sections already in the book. Nothing else changes, and you can switch at any time; the choice is saved on this device.</p></details>
+<details class="qa"><summary>What are the Advanced sections?</summary><p>Some topics have an <strong>Advanced</strong> block: the technical layer under the main text, with full clinical terminology, trial details, hemodynamic and drug detail, controversies, and CCRN-level nuance. The main text stays readable for a new graduate; Advanced is there when you want more. Each block starts collapsed; tap <em>Show Advanced</em> to open it. In the <span class="aaico" role="img" aria-label="Aa (reading settings)">Aa</span> panel, <em>Show Advanced sections open</em> can open them all by default: <em>Follow my level</em> opens them for My level Experienced and CCRN prep, or choose On or Off. Search finds text inside them and opens the block; citations in a block are numbered with the rest of its section. A printout includes a block only if it is open. Advanced blocks arrive with the depth updates, topic by topic.</p></details>
+<details class="qa"><summary>Can I keep notes about my own unit?</summary><p>Yes. <strong>My unit</strong> (on Home and in the menu) has boxes for your unit’s name and type, phone numbers and extensions, where things are, the policies to look up there, and other notes. They are saved on this device as you type and included in <em>Back up</em>. Nothing there is checked by anyone, and it must never hold patient-identifying information. The name and type you enter also show on Home and as a small <em>Your unit</em> link beside every Institutional Variation Alert tag in the book, as a reminder to look up your own unit’s policy.</p></details>
+<details class="qa"><summary>What are timed practice and the mock examination?</summary><p><strong>Timed practice</strong> (in Quiz) gives you 10, 25, or 50 of the book’s own questions at the examination’s pace of 72 seconds an item, spread across the test-plan areas in proportion to their examination weights. You grade yourself, and the result shows your score by area and your time. You can pause, or turn the clock off. The <strong>multiple-choice mock examination</strong> (Quiz, then Multiple-choice mock examination) has one best answer from four, a flag for review, a review screen before you submit, a 3-hour clock for a full 150-item examination and a score by area; afterwards it shows the reasoning and source for each item, and anything you miss goes to Review. It has 1050 questions written for this guide, enough for 7 different full examinations, because questions you have not seen come first. Some show a heart rhythm strip or a waveform, and some are linked cases: 3 or 4 questions about the same patient, always kept together and in order. A Level choice lets you take all levels, levels 2 and 3, or level 3 only. These scores are practice numbers, not a prediction of passing, and they are saved on this device.</p></details>
+<details class="qa"><summary>Can I make my own flashcards?</summary><p>Yes. Select any passage in the book and tap <strong>Flashcard</strong> in the bar that appears, or open a highlight and tap <em>Make flashcard</em>. The selected text goes on the back; write the front yourself, and edit either side. The card joins <strong>Review</strong> and comes back after 1, 3, 7, 14 and 30 days. Edit or delete a card, or bring a learned one back, under <em>My flashcards</em> in Review. Cards are saved on this device and included in <em>Back up</em>. Grading them does not change your weak areas or your examination estimate. Never put patient-identifying information on a card.</p></details>
+<details class="qa"><summary>How do I know which sections I have read?</summary><p>Under each section title, a line shows when you last opened it and when you finished it. A section counts as finished once you reach its end after at least 20 seconds in it, or when you tap <em>Mark as read</em> (tap again to undo). The Examination countdown shows how many of the sections in each test-plan area you have read. This stays on this device and is included in <em>Back up</em>.</p></details>
+<details class="qa"><summary>Wide tables are hard to read on my phone. What can I do?</summary><p>On a phone, each row of a simple wide table shows as a card, with the column names beside each value; tables with merged cells scroll sideways, and their first column stays in place so you keep your bearings. To scroll every wide table instead, open <span class="aaico" role="img" aria-label="Aa (reading settings)">Aa</span> and set <strong>Wide tables</strong> to <em>Scroll</em>. Cards show only on phones and narrow windows; printing is unchanged.</p></details>
+<details class="qa"><summary>Can the buttons be at the bottom of my phone screen?</summary><p>Yes, and they are there by default. On phones, tablets, and narrow windows (and in landscape) the bottom toolbar has Home, Contents, Search, Notes, and Settings (the same as Aa) within reach of your thumb, and it marks where you are. To hide it, open <span class="aaico" role="img" aria-label="Aa (reading settings)">Aa</span> and turn <strong>Bottom toolbar</strong> off. The top bar stays as it is.</p></details>
+<details class="qa"><summary>Can I see the tour again?</summary><p>Yes. Tap <strong>Quick tour</strong> in the menu.</p></details>
+<details class="qa"><summary>Can I change how it looks?</summary><p>Yes. Tap <span class="aaico" role="img" aria-label="Aa (reading settings)"><svg viewBox="0 0 24 24" fill="currentColor" overflow="visible" aria-hidden="true"><text x="6" y="19" text-anchor="middle" font-family="Georgia, serif" font-size="12" font-weight="700">A</text><text x="16.5" y="19" text-anchor="middle" font-family="Georgia, serif" font-size="17" font-weight="700">A</text></svg></span> for text size, 9 fonts (including Atkinson Hyperlegible and OpenDyslexic), alignment, line and paragraph spacing, margins, one chapter at a time or continuous scrolling, and themes: auto, light, sepia, dark, night (dim and warm, for night shifts), and a high-contrast low vision theme. <strong>Night schedule</strong> turns Night on from 19:00 to 07:00 by your device’s clock. <strong>Keep screen on</strong> stops the screen from dimming while the app is open, where the browser allows it.</p></details>
+</template>
+<template id="about"><h2 id="about-top"><span class="h2ttl">About This App</span></h2>
+<p><strong>Bedside Ref</strong> is an offline reading app for <em>Orientation to CCRN: An ICU Nurse’s Bedside Reference</em>: a reference and a course for adult intensive care unit (ICU) nurses, from orientation through the first years and Critical Care Registered Nurse (CCRN) preparation. It covers adult patients only; pediatric and neonatal ICU practice is not included. It has 53 sections in 8 parts, with drug monographs, laboratory values, skills, practice cases, and self-checks.</p>
+<p class="tiny">{{EDITION}}</p>
+<h3>What You Can Do</h3>
+<ul>
+<li><strong>Move around a section:</strong> an On this page outline of its subsections, with a You are here marker, and a Back to top button that appears as you scroll.</li>
+<li><strong>Search</strong> the whole book, including section titles and your own annotations. Abbreviations and bedside nicknames work (DKA, levo, SBT), words can be in any order, quotes find an exact phrase, a minus leaves a word out, OR finds either, filter buttons narrow the results, it suggests a spelling when nothing matches, and it keeps your last 8 searches.</li>
+<li><strong>Follow links:</strong> every section number in the text, tables, and Index is a link, and <em>Back to&hellip;</em> returns you.</li>
+<li><strong>Annotate:</strong> highlight in 4 colors and add notes.</li>
+<li><strong>Pin and return:</strong> pin any section or subsection to Home with its &#9734; star, and reopen the last 6 sections you read from <em>Recently viewed</em>. Both lists are on Home and at the top of the Contents menu.</li>
+<li><strong>Pearl of the day and calculators:</strong> one cited tip from the book on Home each day, and bedside calculators for mean arterial pressure (MAP), P/F ratio, anion gap, corrected calcium, ideal body weight, drip rate, cerebral perfusion pressure (CPP), burn fluid starting rate, corrected sodium, free water deficit, creatinine clearance, corrected QT interval (QTc) and A-a gradient, tap-through Glasgow Coma Scale (GCS), Richmond Agitation-Sedation Scale (RASS), CAM-ICU and CIWA-Ar, and the Sequential Organ Failure Assessment (SOFA) score (original and SOFA-2), each with its formula, what it measures and its sources.</li>
+<li><strong>Review:</strong> mark the Check yourself questions and scenarios you missed, and they come back on a spaced schedule until you know them.</li>
+<li><strong>Scenario self-checks:</strong> every bedside case in the book in one list, each opening in its section with the answer hidden, plus a scenario-only quiz.</li>
+<li><strong>Examination countdown:</strong> days to your CCRN examination date and a readiness estimate by test-plan area (a study-progress number, not a prediction of passing).</li>
+<li><strong>Quiz:</strong> 10 of the book’s own questions at a time from your weak areas, one section, or the whole book, with misses sent to Review.</li>
+<li><strong>My level:</strong> New grad, Experienced or CCRN prep changes what Home shows first, with a short list of the sections that fit.</li>
+<li><strong>Quick lookup:</strong> one place to find a drug monograph, a label-checked infusion row, a laboratory value, the order of draw, draw timing or an abbreviation, filtered as you type, with each row linking to its place in the book.</li>
+<li><strong>Read your way:</strong> one chapter at a time or continuous scrolling; text size; 9 fonts, including Atkinson Hyperlegible, OpenDyslexic, Georgia, Baskerville, and Palatino; left or justified text; line and paragraph spacing; margins; and light, sepia, dark, night, auto or low-vision themes, a Night schedule from 19:00 to 07:00, Keep screen on, and Show Advanced sections open (the <span class="aaico" role="img" aria-label="Aa (reading settings)"><svg viewBox="0 0 24 24" fill="currentColor" overflow="visible" aria-hidden="true"><text x="6" y="19" text-anchor="middle" font-family="Georgia, serif" font-size="12" font-weight="700">A</text><text x="16.5" y="19" text-anchor="middle" font-family="Georgia, serif" font-size="17" font-weight="700">A</text></svg></span> button).</li>
+<li><strong>My unit:</strong> your unit’s name and type, and your own notes about it (phone numbers, where things are, policies to look up), saved on this device and in your backup. The name and type show on Home and beside every Institutional Variation Alert tag.</li>
+<li><strong>Flashcards:</strong> select any passage and tap Flashcard to make your own card from it. It joins Review.</li>
+<li><strong>Sections read:</strong> under each section title, when you last opened it and when you finished it, with <em>Mark as read</em>; the Examination countdown counts the sections read in each test-plan area.</li>
+<li><strong>Print and jump:</strong> a Print button on every section and subsection (black and white, with the sources it cites), a Jump to a drug menu in every Section 49 subsection and a Jump to a topic menu in every subsection with four or more topic headings, a Back to the drug list link after each monograph, and a round up-arrow on every long page. On a subsection, Print asks first: the full subsection, or a one-page topic sheet with just its headings, tables, boxes, and lists. Each section also says when the book last changed it, from the Revision History.</li>
+<li><strong>Wide tables and phones:</strong> the first column of a wide table stays in place as you scroll sideways, a Cards view for phones, and an optional bottom toolbar.</li>
+<li><strong>Use it offline</strong> after the first visit. Reading settings and the What’s new page show whether the offline copy is ready. To install it, open it in Safari or Chrome and choose Add to Home Screen.</li>
+<li><strong>What’s new:</strong> after an update, a short list of the changes shows once. The full list, the app version and the offline status are on the <a href="#/news" data-go="news">What’s new</a> page in the menu.</li>
+</ul>
+<h3>Annotations</h3>
+<p>Select text, then tap a color to highlight it, or tap <em>Note</em> to add a note. Tap a highlight to change its color, edit its note, or delete it. The bookmark button at the top, or <em>Annotations</em> in the menu, lists them all. From there you can filter them, <strong>back them up</strong> (the backup includes your pins), restore them on another device, or export them as text.</p>
+<p><button class="btn" data-act="notes">Open Annotations</button></p>
+<h3>Your Privacy</h3>
+<p>The app has no accounts, ads, analytics, or tracking, and the author collects no data about you. Your reading, highlights, notes, pins, settings, reading history and recent searches stay in this device’s browser storage and are never sent anywhere. Clearing your browser’s website data removes them, so back them up from Annotations. Like any website, the services that host the app (GitHub Pages, and Cloudflare for app.vantageinfusions.com) log visitors’ IP addresses for security, under their own privacy policies. Never put patient-identifying information in a note or a search. The full privacy policy is section 8 of the <a href="#/terms" data-go="terms">Disclaimer and terms</a>, and it is also online at <a href="https://vantageinfusions.com/bedside-ref/privacy.html" target="_blank" rel="noopener">vantageinfusions.com/bedside-ref/privacy.html</a>.</p>
+<h3>Updates</h3>
+<p>When a new version is published, the app shows <em>A new version of the book is ready</em>, and an <em>Update</em> button stays at the top until you use it. Tap <em>Update</em>; your annotations and pins carry over. The app checks for a new version when you open it and when you come back to it while online; <em>Check for updates</em> on the <a href="#/news" data-go="news">What’s new</a> page checks now. After an update, a short list of what changed shows once. Every change to the book’s text is listed in the Revision History at the end of the book.</p>
+<h3>Recommend This App</h3>
+<p>Know a nurse who would use it? Share the public link, <a href="https://app.vantageinfusions.com/" target="_blank" rel="noopener">app.vantageinfusions.com</a>. It opens in any browser and works offline after the first visit.</p>
+<p><button class="btn" data-act="recommend">Recommend this app</button></p>
+<h3>Credits</h3>
+<p>Written and compiled by Hanniel G. Ortiz. Photographs and anatomical illustrations are AI-generated and were checked for accuracy; diagrams and waveforms were made for this guide. Fonts: Atkinson Hyperlegible (Braille Institute), Nunito, Caveat, Literata, OpenDyslexic, Gelasio, Libre Baskerville, and Bitter, under the SIL Open Font License, and TeX Gyre Pagella, under the GUST Font License. Chapter icons: Tabler Icons, copyright © 2020-2026 Paweł Kuna, under the MIT License. Georgia, Baskerville, and Palatino use your device’s own copies when it has them. Every digit, 0 to 9, is drawn in Atkinson Hyperlegible whichever font you choose, so numbers (doses, rates, ranges) are always easy to tell apart.</p>
+<h3>Contact the Author</h3>
+<p>Found an error, a broken link, or something unclear? Have a question or an idea? Tap below. Your email app opens with a message that already says where you are in the book. To point to an exact sentence, select it and tap <em>Report</em>. Please do not include any patient information.</p>
+<p><button class="btn" data-act="feedback">Contact the author</button></p>
+<h3>Not an Official Resource</h3>
+<p>Bedside Ref is a personal study project for general education. It is not medical advice or an order. See the <a href="#/terms" data-go="terms">Disclaimer and terms of use</a>.</p>
+<p class="tiny">&copy; 2026 Hanniel G. Ortiz. Licensed under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" rel="license noopener" target="_blank">CC BY-NC-ND 4.0</a>; see section 10 of the <a href="#/terms" data-go="terms">terms</a>.</p></template>
+<template id="terms"><h2 id="terms-top"><span class="h2ttl">Disclaimer and Terms of Use</span></h2>
+<p class="tiny">Last updated December 14, 2026.</p>
+<h3>1. Educational Use Only</h3>
+<p>Bedside Ref (“the app”) presents <em>Orientation to CCRN: An ICU Nurse’s Bedside Reference</em>, for general educational and study purposes. It is not medical advice. It is not a clinical protocol, policy, procedure, standing order, or practice guideline.</p>
+<h3>2. Not an Official or Approved Resource</h3>
+<p>The app is a personal, independent project. It has not been reviewed, approved or endorsed by any hospital, health system, employer, school, educator, professional organization, or regulatory body, and it is not affiliated with any of them.</p>
+<h3>3. Not a Substitute for Orders or Professional Judgment</h3>
+<p>Never act on information in the app without a valid order or an applicable protocol. Patient care decisions belong to licensed clinicians working within their scope of practice and following their facility’s policies, order sets, pharmacy guidance, product labeling, and the direction of their preceptors and supervisors. Where anything in the app differs from those, they take precedence. Before any decision about a patient’s care, check with the physician or other licensed provider responsible for that patient. If you are not a clinician, do not use the app to make decisions about your own or anyone else’s health: ask your doctor.</p>
+<h3>4. Accuracy</h3>
+<p>The content was compiled from published sources and checked, but it may contain errors or omissions, and evidence and guidelines change. Verify every drug, dose, rate, threshold, and calculation against current authoritative references, the order, and the pharmacy before use. Practices that commonly differ between facilities are marked as Institutional Variation Alerts. Legal topics are described in general terms and are not legal advice; laws differ by state, so follow your state’s laws and your facility’s policies.</p>
+<h3>5. No Warranty</h3>
+<p>The app and its content are provided “as is” and “as available,” without warranties of any kind, express or implied, including warranties of accuracy, completeness, timeliness, merchantability, or fitness for a particular purpose.</p>
+<h3>6. Limitation of Liability</h3>
+<p>To the fullest extent permitted by law, the author is not liable for any loss, injury, claim, or damage of any kind arising from the use of, or reliance on, the app or its content. You use the app at your own risk and remain responsible for your own clinical decisions.</p>
+<h3>7. Emergencies</h3>
+<p>The app is a study and reference aid, not an emergency tool. The Emergencies section (53) is for learning the steps ahead of time. In an emergency, follow your facility’s emergency response procedures and the direction of the team leading the response. Outside a hospital, call 911 or your local emergency number.</p>
+<h3>8. Privacy</h3>
+<p><strong>What the author collects:</strong> nothing. The app has no accounts, sign-in, ads, analytics, tracking, or third-party code, and it does not send what you read, type or save to the author or anyone else.</p><p><strong>What stays on your device:</strong> highlights, notes, pins, settings, reading progress, quiz results, and recent searches are saved only in your device’s browser (or app) storage. Calculator entries are not saved at all.</p><p><strong>Others who may receive data:</strong> the services that host the app (GitHub Pages, and Cloudflare for app.vantageinfusions.com) log visitors’ IP addresses for security, under the GitHub and Cloudflare privacy policies. If you install the app from an app store, that store handles the download under its own privacy policy. If you choose to contact the author, your message goes through your own email app and is used only to answer you and fix the book.</p><p><strong>How long it is kept, and how to delete it:</strong> data on your device stays until you delete it. To delete it, clear the website data for the app in your browser settings, or delete the app. Back up your annotations first if you want to keep them. Emails are kept only as long as needed to answer and fix the book; ask the author to delete yours at any time.</p><p><strong>Health and patient information:</strong> the app does not ask for health information. Do not enter protected health information or anything that could identify a patient, in a note, a search or a message.</p><p><strong>Children:</strong> the app is written for nurses and nursing students and is not directed to children.</p><p><strong>Changes and contact:</strong> any change to this policy will be listed in What’s new, with a new “Last updated” date above. Questions: use <em>Contact the author</em> in About this app. This policy is also online at <a href="https://vantageinfusions.com/bedside-ref/privacy.html" target="_blank" rel="noopener">vantageinfusions.com/bedside-ref/privacy.html</a>.</p>
+<h3>9. Images and Trademarks</h3>
+<p>Photographs and anatomical illustrations are AI-generated and were checked for accuracy. Diagrams and waveforms were created for this guide. Critical Care Registered Nurse (CCRN) is a trademark of American Association of Critical-Care Nurses (AACN) Certification Corporation. This app is not affiliated with, sponsored by or endorsed by the American Association of Critical-Care Nurses or AACN Certification Corporation. Other names and products mentioned belong to their respective owners and are used for identification only.</p>
+<h3>10. Copyright</h3>
+<p>&copy; 2026 Hanniel G. Ortiz. The original content of the app (its text, tables, diagrams, waveforms, and illustrations, to the extent the author holds rights in them) is licensed under the <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" rel="license noopener" target="_blank">Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License (CC BY-NC-ND 4.0)</a>.</p>
+<p>In short: you may copy and share the content unchanged, in any medium, if you credit Hanniel G. Ortiz, link to the license and do not use it for commercial purposes. You may not share edited, adapted or translated versions. The full license text, not this summary, sets the terms.</p>
+<p>No claim is made to facts, doses, or guideline values, which belong to their published sources. Material from others is not covered by this license and keeps its own terms: quoted or reproduced text and tables from cited sources, trademarks, the fonts (listed under Credits in About this app), and the app’s software code. For any use the license does not allow, contact the author.</p>
+<h3>11. Acceptance</h3>
+<p>By using the app, you agree to these terms. If you do not agree, do not use the app.</p></template>
+<script id="meta" type="application/json">{{META}}</script>
+{{TEMPLATES}}
+<script>
+{{JS}}
+</script>
+</body>
+</html>
