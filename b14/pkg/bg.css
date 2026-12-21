@@ -1,0 +1,12 @@
+/* ===== BG1 (build 14): Light look page color = cool gray #eceef2, the family of Apple's grouped background (Hanniel picked
+   it Dec 21 for more contrast between the page and what sits on it). White cards, tables and bars now stand out. The top bar
+   material follows the page. Sepia, Dark, Night and Low vision keep their own colors (their rules are more specific).
+   The floating bars also get a hairline edge and a deeper shadow, because they often float over white tables and cards,
+   where no page color helps. ===== */
+:root { --bg: #eceef2; --nl-mat: rgba(236,238,242,.92); }
+html:root[data-theme="light"].rb1 :is(#rbPill, #bar .ib.rbround, #rbFind:not([hidden])),
+html:root[data-theme="light"][data-bbar="on"]:not(.rb1) #bbar { box-shadow: var(--lg-rim), 0 0 0 .5px rgba(0,0,0,.20), 0 6px 18px rgba(0,0,0,.16) !important; }
+@media not (prefers-color-scheme: dark) {
+  html:root:not([data-theme]).rb1 :is(#rbPill, #bar .ib.rbround, #rbFind:not([hidden])),
+  html:root:not([data-theme])[data-bbar="on"]:not(.rb1) #bbar { box-shadow: var(--lg-rim), 0 0 0 .5px rgba(0,0,0,.20), 0 6px 18px rgba(0,0,0,.16) !important; }
+}
