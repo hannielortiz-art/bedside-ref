@@ -1,0 +1,3 @@
+test_pr2.py rc=0 100s PASS
+test_ui1.py rc=0 103s 106/106 PASS
+DONE
