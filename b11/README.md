@@ -13,3 +13,10 @@ preview whose ship line was "Yes, ship build 11, copy the files into OneDrive wi
 - tools/test_pr1.py: part D rewritten for iPad (every touch screen reads with the glass reading toolbar; centered tab capsule).
 - pkg/aline_gen.py writes pkg/art.css (arterial waveform tile).
 - ios-ipad.md: the Xcode / Info.plist / Capacitor steps for a universal app, simulator checks, App Store screenshot note.
+
+## Fix 2026-12-21.1340 (same build 11 package)
+The Mac check found the waveform running behind long chapter titles and the progress bar on the "Continue reading" card. art.css
+now moves it beside the "Continue reading" label on that card (31 x 26 px tiles, 3 beats phone / 5 at 600 px and up, thicker
+stroke so the line weight matches). Rebuilt with apply_ipad.py (now app.css 103d744daa761f652369c9d551db7f38; app.js, shell.html,
+whatsnew.py unchanged) and build_b11.py 2026-12-21.1340 -> index.html f823888bf7a662d60d59cabe05eed887, sw.js
+2be0b5eab918e6b5df908b6d7ff368a9. Re-ran the 10 tests that draw Home or check CSS: all pass. final-1340/ has the app-src files.

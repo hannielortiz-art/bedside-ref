@@ -3,6 +3,7 @@
 d='M-1 42.3L1.2 42C2.6 41.6 4.6 12 6.4 9.2C7.6 7.2 10.2 7 11.8 9.6L21.6 26.4L23.4 23.6C24.4 22.4 26.6 22.6 28.6 24.4C36 30.6 48 38.8 61 42.5'
 svg="<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 50'><path d='%s' fill='none' stroke='#fff' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/></svg>"%d
 u=svg.replace('<','%3C').replace('>','%3E').replace('#','%23')
+u2=u.replace("stroke-width='1.7'","stroke-width='3.2'")   # small tile: the same on-screen line weight
 css='''
 /* IP1 Home "Start reading" card (Hanniel Dec 21): an arterial line waveform instead of the ECG strip. Each beat has a sharp
    upstroke, a rounded systolic peak, a dicrotic notch and a slow diastolic runoff (one tile per beat, repeated, so beats keep
@@ -13,5 +14,9 @@ css='''
   background: url("data:image/svg+xml,SVGURI") repeat-x right center / 60px 50px;
   -webkit-mask-image: linear-gradient(to right, transparent 0, #000 24%, #000 92%, transparent 100%); mask-image: linear-gradient(to right, transparent 0, #000 24%, #000 92%, transparent 100%); }
 @media (min-width: 600px) { :root:not([data-theme="lowvision"]) .home .gostart.hero::after { width: 330px; height: 55px; margin-top: -27.5px; background-size: 66px 55px; } }
-'''.replace('SVGURI',u)
+/* Continue reading card (title, progress bar): the trace moves up beside the short "Continue reading" label and gets smaller,
+   so it never runs behind a long chapter title or the progress bar (found on the Mac check, Dec 21) */
+:root:not([data-theme="lowvision"]) .home .gostart.hero[data-act="resume"]::after { top: 6px; margin-top: 0; width: 93px; height: 26px; background-image: url("data:image/svg+xml,SVGSMALL"); background-size: 31px 26px; }
+@media (min-width: 600px) { :root:not([data-theme="lowvision"]) .home .gostart.hero[data-act="resume"]::after { top: 6px; margin-top: 0; width: 155px; height: 26px; background-image: url("data:image/svg+xml,SVGSMALL"); background-size: 31px 26px; } }
+'''.replace('SVGSMALL',u2).replace('SVGURI',u)
 open('/root/ip/w/pkg/art.css','w').write(css)
