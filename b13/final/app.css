@@ -2508,10 +2508,10 @@ button, [role="button"], .seg, #bbar, #bar, .tile, .lktabs, .fchip, label.qzopt,
 
 /* --- side rail: Home, Contents, Search, Notes, Settings as icons (labels kept for VoiceOver), vertically centered --- */
 html:root[data-bbar="on"][data-vbar][data-vside]:not(.rb1) #bbar {
-  top: 0; bottom: 0; margin: auto 0; height: fit-content; width: 64px; padding: 8px 0; flex-direction: column; align-items: center; gap: 4px; border-radius: 32px; }
-html:root[data-bbar="on"][data-vbar][data-vside="right"]:not(.rb1) #bbar { left: auto; right: calc(8px + env(safe-area-inset-right)); }
-html:root[data-bbar="on"][data-vbar][data-vside="left"]:not(.rb1) #bbar { right: auto; left: calc(8px + env(safe-area-inset-left)); }
-html:root[data-bbar="on"][data-vbar][data-vside]:not(.rb1) #bbar button { flex: 0 0 auto; width: 52px; height: 52px; margin: 0; border-radius: 26px; }
+  top: 0; bottom: 0; margin: auto 0; height: fit-content; width: 56px; padding: 6px 0; flex-direction: column; align-items: center; gap: 4px; border-radius: 28px; }
+html:root[data-bbar="on"][data-vbar][data-vside="right"]:not(.rb1) #bbar { left: auto; right: calc(6px + env(safe-area-inset-right)); }
+html:root[data-bbar="on"][data-vbar][data-vside="left"]:not(.rb1) #bbar { right: auto; left: calc(6px + env(safe-area-inset-left)); }
+html:root[data-bbar="on"][data-vbar][data-vside]:not(.rb1) #bbar button { flex: 0 0 auto; width: 46px; height: 46px; margin: 0; border-radius: 23px; }
 html:root[data-bbar="on"][data-vbar][data-vside]:not(.rb1) #bbar button svg { width: 24px; height: 24px; }
 html:root[data-bbar="on"][data-vbar][data-vside] #bbar button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 :root[data-theme="lowvision"][data-bbar="on"][data-vbar][data-vside]:not(.rb1) #bbar { border: 2px solid #fff; border-radius: 16px; }
@@ -2520,29 +2520,33 @@ html:root[data-bbar="on"][data-vbar]:not(.rb1) #bar :is(#menuBtn, #searchBtn, #n
 
 /* --- side rail on the reading screen: the floating toolbar stands up on the same side --- */
 html:root[data-bbar="on"][data-vbar][data-vside].rb1 #rbPill {
-  top: 0; bottom: 0; margin: auto 0; height: fit-content; width: 64px; padding: 8px 0; flex-direction: column; gap: 4px; transform: none; border-radius: 32px; }
-html:root[data-bbar="on"][data-vbar][data-vside="right"].rb1 #rbPill { left: auto; right: calc(8px + env(safe-area-inset-right)); }
-html:root[data-bbar="on"][data-vbar][data-vside="left"].rb1 #rbPill { right: auto; left: calc(8px + env(safe-area-inset-left)); }
-html:root[data-bbar="on"][data-vbar][data-vside].rb1 #rbPill button { width: 52px; height: 52px; border-radius: 26px; }
+  top: 0; bottom: 0; margin: auto 0; height: fit-content; width: 56px; padding: 6px 0; flex-direction: column; align-items: center; gap: 4px; transform: none; border-radius: 28px; }
+html:root[data-bbar="on"][data-vbar][data-vside="right"].rb1 #rbPill { left: auto; right: calc(6px + env(safe-area-inset-right)); }
+html:root[data-bbar="on"][data-vbar][data-vside="left"].rb1 #rbPill { right: auto; left: calc(6px + env(safe-area-inset-left)); }
+html:root[data-bbar="on"][data-vbar][data-vside].rb1 #rbPill button { width: 46px; height: 46px; border-radius: 23px; }
 /* the ••• menu opens beside the rail instead of above a bottom toolbar */
 html:root[data-bbar="on"][data-vbar][data-vside].rb1 #rbMore:not([hidden]) { top: 0; bottom: 0; margin: auto 0; height: fit-content; transform: none; }
-html:root[data-bbar="on"][data-vbar][data-vside="right"].rb1 #rbMore:not([hidden]) { left: auto; right: calc(84px + env(safe-area-inset-right)); }
-html:root[data-bbar="on"][data-vbar][data-vside="left"].rb1 #rbMore:not([hidden]) { right: auto; left: calc(84px + env(safe-area-inset-left)); }
+html:root[data-bbar="on"][data-vbar][data-vside="right"].rb1 #rbMore:not([hidden]) { left: auto; right: calc(74px + env(safe-area-inset-right)); }
+html:root[data-bbar="on"][data-vbar][data-vside="left"].rb1 #rbMore:not([hidden]) { right: auto; left: calc(74px + env(safe-area-inset-left)); }
 
 /* --- page room: nothing at the bottom any more; keep text clear of the rail --- */
 html:root[data-bbar="on"][data-vbar] #wrap { padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
-html:root[data-bbar="on"][data-vbar][data-vside="right"] #wrap { padding-right: calc(var(--pad) + 72px); }
-html:root[data-bbar="on"][data-vbar][data-vside="left"] #wrap { padding-left: calc(var(--pad) + 72px); }
+/* #page already adds the safe-area inset (iOS keeps its own status bar column on that side of the outer screen), so #wrap
+   only makes room for the rail: 56 + 6 from the edge + 8 gap. Fix after the build 13 simulator walk: Home was 265 points wide. */
+html:root[data-bbar="on"][data-vbar][data-vside="right"] #wrap { padding-right: 70px; padding-left: 14px; }
+html:root[data-bbar="on"][data-vbar][data-vside="left"] #wrap { padding-left: 70px; padding-right: 14px; }
+/* the CCRN date and Review cards share a row only when each gets 190 points or more (they broke words mid-word) */
+html:root:not([data-theme="lowvision"])[data-vbar] .nl-today { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
 html:root[data-bbar="on"][data-vbar] #fab, html:root[data-bbar="on"][data-vbar] #backchip { bottom: calc(16px + env(safe-area-inset-bottom)); }
 html:root[data-bbar="on"][data-vbar] .hasback #fab { bottom: calc(74px + env(safe-area-inset-bottom)); }
 html:root[data-bbar="on"][data-vbar] #selbar { bottom: calc(14px + env(safe-area-inset-bottom)); }
-html:root[data-bbar="on"][data-vbar][data-vside="right"] #fab { right: calc(84px + env(safe-area-inset-right)); }
-html:root[data-bbar="on"][data-vbar][data-vside="right"] #rbFind:not([hidden]) { right: calc(84px + env(safe-area-inset-right)); }
-html:root[data-bbar="on"][data-vbar][data-vside="left"] #rbFind:not([hidden]) { left: calc(84px + env(safe-area-inset-left)); }
+html:root[data-bbar="on"][data-vbar][data-vside="right"] #fab { right: calc(74px + env(safe-area-inset-right)); }
+html:root[data-bbar="on"][data-vbar][data-vside="right"] #rbFind:not([hidden]) { right: calc(74px + env(safe-area-inset-right)); }
+html:root[data-bbar="on"][data-vbar][data-vside="left"] #rbFind:not([hidden]) { left: calc(74px + env(safe-area-inset-left)); }
 
 /* --- outer camera: keep top-bar buttons out from under a camera that reaches below the status bar --- */
-html:root[data-cam="tr"][data-cam] #bar, html:root[data-cam="tr"][data-cam].rb1 #bar { padding-right: calc(var(--duo-cam-w, 0px) + 8px) !important; }
-html:root[data-cam="tl"][data-cam] #bar, html:root[data-cam="tl"][data-cam].rb1 #bar { padding-left: calc(var(--duo-cam-w, 0px) + 8px) !important; }
+html:root[data-cam="tr"][data-cam] #bar, html:root[data-cam="tr"][data-cam].rb1 #bar { padding-right: max(6px, env(safe-area-inset-right), calc(var(--duo-cam-w, 0px) + 8px)) !important; }
+html:root[data-cam="tl"][data-cam] #bar, html:root[data-cam="tl"][data-cam].rb1 #bar { padding-left: max(6px, env(safe-area-inset-left), calc(var(--duo-cam-w, 0px) + 8px)) !important; }
 html:root[data-cam="br"] #fab { bottom: calc(var(--duo-cam-h, 0px) + 12px); }
 html:root[data-cam="tr"][data-vside="right"] :is(#bbar, #rbPill), html:root[data-cam="tl"][data-vside="left"] :is(#bbar, #rbPill) { top: calc(var(--duo-cam-h, 0px) + 8px); }
 html:root[data-cam="br"][data-vside="right"] :is(#bbar, #rbPill), html:root[data-cam="bl"][data-vside="left"] :is(#bbar, #rbPill) { bottom: calc(var(--duo-cam-h, 0px) + 8px); }
@@ -2560,5 +2564,5 @@ html:root[data-fold="v"] #toast { left: calc((100vw + var(--duo-fold-b, 0px)) / 
 html:root[data-fold="v"] #backchip { left: calc((100vw + var(--duo-fold-b, 0px)) / 2); }
 /* book pose: the page itself reads in the right-hand half (about 460 points, a phone's width) instead of across the fold */
 html:root[data-fold="v"] #wrap { margin-left: var(--duo-fold-b, 0px); margin-right: 0; max-width: none; }
-html:root[data-fold="v"][data-fold] #bar, html:root[data-fold="v"][data-fold].rb1 #bar { padding-left: calc(var(--duo-fold-b, 0px) + 10px) !important; }   /* build 5 sets #bar side padding with !important */
+html:root[data-fold="v"][data-fold] #bar, html:root[data-fold="v"][data-fold].rb1 #bar { padding-left: max(env(safe-area-inset-left), calc(var(--duo-fold-b, 0px) + 10px)) !important; }   /* build 5 sets #bar side padding with !important */
 html:root[data-fold="v"] .home.tiles .hometools { grid-template-columns: repeat(2, 1fr); }

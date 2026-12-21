@@ -1,6 +1,6 @@
 # Build 13: iPhone Duo, Mac steps (iOS project ~/Developer/bedside-ref-ios)
 
-Do these only after Hanniel's typed go for build 13. Web side: `pkg/apply_duo.py` on the 1340 app-src (adds `duo.css` to app.css and `duo.js` to app.js; app.css c4eb2fdf4adac92cf0b93846b944759e, app.js e78cde817e3e6b8fa80c7bf6e8a04d5b).
+Do these only after Hanniel's typed go for build 13. Web side: `pkg/apply_duo.py` on the 1340 app-src (adds `duo.css` to app.css and `duo.js` to app.js; app.css c07aa763c303f2177a9a8c0ee0c92eba, app.js e78cde817e3e6b8fa80c7bf6e8a04d5b).
 
 ## 1. What the page needs from iOS
 
