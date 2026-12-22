@@ -1,0 +1,23 @@
+/* ===== CARD1 (build 16): on the cool gray page (build 14) the pale blue-gray fills chosen for the old cream page
+   (#e9eef3, #f3f6f9) matched the gray almost exactly (1.00:1), so the note cards, the On this page / Print / Share / Pin
+   buttons under chapter headers, scenario cards, the Quick lookup tabs and pale buttons disappeared (Hanniel, Dec 21).
+   Light look only: these surfaces turn white with a visible edge, the way Apple's grouped lists sit on their gray.
+   Edges are inset shadows so nothing changes size. Sepia, Dark, Night and Low vision keep their own colors. ===== */
+html:root[data-theme="light"] #content .pinrow > button { background: #fff; box-shadow: inset 0 0 0 1px #bcc6d1; }
+html:root[data-theme="light"] #content .box { background-color: #fff; border-color: #a3b1bf; }
+html:root[data-theme="light"] #content .scen { background: #fff; }
+html:root[data-theme="light"] .seg.lktabs, html:root[data-theme="light"] .lvlpick .seg.lvlseg { background: #fff; box-shadow: inset 0 0 0 1px #bcc6d1; }
+html:root[data-theme="light"] #content.review .rvempty { background: #fff; box-shadow: inset 0 0 0 1px #bcc6d1; }
+html:root[data-theme="light"] #page .btn.alt { background: #fff; box-shadow: inset 0 0 0 1px #bcc6d1; }
+html:root[data-theme="light"] #content button.zmb { background: #fff; }
+html:root[data-theme="light"] #calc-jump a { background: #fff; border-color: #bcc6d1; }
+@media not (prefers-color-scheme: dark) {
+  html:root:not([data-theme]) #content .pinrow > button { background: #fff; box-shadow: inset 0 0 0 1px #bcc6d1; }
+  html:root:not([data-theme]) #content .box { background-color: #fff; border-color: #a3b1bf; }
+  html:root:not([data-theme]) #content .scen { background: #fff; }
+  html:root:not([data-theme]) .seg.lktabs, html:root:not([data-theme]) .lvlpick .seg.lvlseg { background: #fff; box-shadow: inset 0 0 0 1px #bcc6d1; }
+  html:root:not([data-theme]) #content.review .rvempty { background: #fff; box-shadow: inset 0 0 0 1px #bcc6d1; }
+  html:root:not([data-theme]) #page .btn.alt { background: #fff; box-shadow: inset 0 0 0 1px #bcc6d1; }
+  html:root:not([data-theme]) #content button.zmb { background: #fff; }
+  html:root:not([data-theme]) #calc-jump a { background: #fff; border-color: #bcc6d1; }
+}
