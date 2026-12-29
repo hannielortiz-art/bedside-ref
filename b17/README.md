@@ -1,5 +1,5 @@
 # Build 17: checklist gaps (base: build 16, 2026-12-22.1150)
-Version 2026-12-29.1609. New text in Sections 11 (Email, Secure Chat, and Text), 27.14, 33.5, 35.4, 38.2, 43.5; 32.4 pointers; 17 source entries.
+Version 2026-12-29.1609. New text in Sections 11 (Email, Secure Chat, and Text), 27.14, 33.5, 35.4, 38.2, 43.5; 32.4 pointers; 16 source entries.
 Shipped page: index.html and sw.js on bedside-ref main (68d8d43).
 - edits_s4.py: the content edit (source, index, appjs, pas). Run LAST in build.sh, after ecg/edits_ecg.py, 2_current first and 3_general second (cite_shift.json must be the General one, because app.js uses it).
 - app-src/app.js (only Quick Guide cite numbers moved) and app-src/whatsnew.py replace the Mac copies. app.css and shell.html are unchanged.
