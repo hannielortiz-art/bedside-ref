@@ -1,0 +1,68 @@
+# F5 tap-through scores (GCS, RASS, CAM-ICU) checks (Playwright, 390 px, four themes). Run in the cloud after cloud_build.py build: python3 test_f5.py
+from playwright.sync_api import sync_playwright
+URL = 'file:///root/fg/app/index.html'
+res = []; errs = []
+def ok(name, cond, info=''):
+    res.append((name, bool(cond))); print(('PASS ' if cond else 'FAIL ') + name, info)
+with sync_playwright() as p:
+    b = p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
+    pg = b.new_page(viewport={'width': 390, 'height': 844})
+    pg.on('pageerror', lambda e: errs.append(str(e)))
+    pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' and 'ERR_FILE_NOT_FOUND' not in m.text else None)
+    pg.goto(URL); pg.wait_for_timeout(800)
+    if pg.is_visible('#discOk'): pg.click('#discOk'); pg.wait_for_timeout(400); pg.is_visible('#tourSkip') and pg.click('#tourSkip')
+    ok('Home Calculators tile lists the calculators; the menu line is short (UI2, Dec 2026)', 'GCS, RASS' in pg.inner_text('.toolsbtn[data-go="tools"]') and 'MAP, P/F, drips, scores and more' in pg.text_content('#drawer .dlinks [data-go="tools"]'))
+    pg.evaluate("location.hash='#/tools'"); pg.wait_for_timeout(500)
+    ok('three new cards', all(pg.locator('#' + i).count() == 1 for i in ['calc-gcs', 'calc-rass', 'calc-cam']))
+    ok('23 sources (12 through F5, 6 added in G3, 2 in H2, 3 in N5)', pg.locator('ol.calcrefs li').count() == 30)
+    ok('all cite links resolve', pg.evaluate("Array.from(document.querySelectorAll('#content sup.cite a')).every(a=>document.getElementById(a.getAttribute('href').slice(1)))"))
+    def gtap(k, v): pg.click('.sgrp[data-gcs="%s"] button[data-v="%s"]' % (k, v)); pg.wait_for_timeout(50)
+    out = lambda i: pg.inner_text(i)
+    gtap('E', '3'); gtap('V', '4'); ok('GCS partial', 'So far: E3 V4 M?' in out('#oGcs'), out('#oGcs'))
+    gtap('M', '6'); ok('GCS 13 mild', 'GCS 13' in out('#oGcs') and 'E3 V4 M6' in out('#oGcs') and 'Mild' in out('#oGcs'))
+    ok('GCS mild row lit', pg.get_attribute('#gcsTable tr[data-b="mild"]', 'class') == 'on')
+    gtap('E', '2'); gtap('V', '2'); gtap('M', '4'); ok('GCS 8 severe', 'GCS 8' in out('#oGcs') and 'Severe' in out('#oGcs'))
+    gtap('E', '4'); gtap('V', '3'); gtap('M', '5'); ok('GCS 12 moderate', 'GCS 12' in out('#oGcs') and 'Moderate' in out('#oGcs'))
+    gtap('E', '1'); gtap('V', '1'); gtap('M', '1'); ok('GCS 3 severe', 'GCS 3 ' in out('#oGcs') + ' ' and 'Severe' in out('#oGcs'))
+    gtap('V', 'T'); ok('GCS intubated: parts, no total', 'E1 VNT M1' in out('#oGcs') and 'no total' in out('#oGcs') and pg.locator('#gcsTable tr.on').count() == 0)
+    pg.click('button[data-reset="gcs"]'); ok('GCS start over', 'Tap an answer' in out('#oGcs'))
+    def rstep(n, v): pg.click('#rassSteps .sstep[data-step="%s"] button[data-v="%s"]' % (n, v)); pg.wait_for_timeout(50)
+    rstep(1, '0'); ok('RASS 0', 'RASS 0, Alert and calm' in out('#oRass'))
+    rstep(1, 'agit'); ok('RASS agitated shows 4 choices', pg.locator('#rassSteps .sstep[data-step="2"] button').count() == 4)
+    rstep(2, '3'); ok('RASS +3', 'RASS +3, Very agitated' in out('#oRass'), out('#oRass'))
+    rstep(1, 'down'); rstep(2, '-2'); ok('RASS -2', 'RASS −2, Light sedation' in out('#oRass'), out('#oRass'))
+    rstep(2, 'none'); ok('step 3 appears', pg.locator('#rassSteps .sstep[data-step="3"]').count() == 1 and 'RASS' not in out('#oRass'))
+    rstep(3, '-4'); ok('RASS -4 with CAM stop note', 'RASS −4, Deep sedation' in out('#oRass') and 'cannot be done' in out('#oRass'))
+    rstep(3, '-5'); ok('RASS -5', 'Unarousable' in out('#oRass'))
+    pg.click('#rassToCam'); pg.wait_for_timeout(150); ok('RASS carried to CAM: unable to assess', 'Unable to assess' in out('#oCam'))
+    def cstep(n, v): pg.click('#camSteps .sstep[data-step="%s"] button[data-v="%s"]' % (n, v)); pg.wait_for_timeout(50)
+    cstep('R', '-1'); cstep(1, 'n'); ok('CAM negative at F1', 'negative' in out('#oCam') and 'Feature 1 is absent' in out('#oCam'))
+    cstep(1, 'y'); cstep(2, '2'); ok('CAM negative at F2 (2 errors)', 'negative' in out('#oCam') and 'Feature 2' in out('#oCam'))
+    cstep(2, '3'); ok('CAM positive via F3 (RASS -1)', 'positive' in out('#oCam') and 'Feature 3' in out('#oCam') and pg.locator('#camSteps .sstep[data-step="3"]').count() == 0)
+    cstep('R', '0'); ok('changing RASS resets features', pg.locator('#camSteps .sstep').count() == 2)
+    cstep(1, 'y'); cstep(2, '3'); ok('RASS 0 asks Feature 4', pg.locator('#camSteps .sstep[data-step="3"]').count() == 1)
+    cstep(3, '1'); ok('CAM negative with 1 error on F4', 'negative' in out('#oCam'))
+    cstep(3, '2'); ok('CAM positive with 2 errors on F4', 'positive' in out('#oCam') and 'Feature' in out('#oCam'))
+    cstep('R', '-3'); cstep(1, 'y'); cstep(2, '3'); ok('RASS -3 assessable, positive via F3', 'positive' in out('#oCam'))
+    cstep('R', '-4'); ok('RASS -4 unable to assess', 'Unable to assess' in out('#oCam'))
+    pg.click('button[data-reset="cam"]'); ok('CAM start over', 'Start with the current RASS' in out('#oCam'))
+    pg.click('.calcjump a[href="#calc-rass"]'); pg.wait_for_timeout(400); ok('jump chip stays on tools', pg.evaluate('location.hash').startswith('#/tools'))
+    pg.click('#calc-gcs .readmore a'); pg.wait_for_timeout(700); ok('GCS read more opens 26.3', pg.evaluate('location.hash').endswith('/x26-3'))
+    # no-text-leak check: none of the new answers saved
+    ok('nothing saved', not pg.evaluate("Object.keys(localStorage).some(k=>/gcs|rass|cam/i.test(k))"))
+    for name, js in [('light', "document.documentElement.removeAttribute('data-theme');document.documentElement.removeAttribute('data-tone')"),
+                     ('sepia', "document.documentElement.setAttribute('data-theme','sepia');document.documentElement.removeAttribute('data-tone')"),
+                     ('night', "document.documentElement.setAttribute('data-theme','dark');document.documentElement.setAttribute('data-tone','night')"),
+                     ('lowvision', "document.documentElement.setAttribute('data-theme','lowvision');document.documentElement.removeAttribute('data-tone')")]:
+        pg.evaluate("location.hash='#/tools'"); pg.wait_for_timeout(400); pg.evaluate(js)
+        gtap('E', '3'); gtap('V', '4'); gtap('M', '6')
+        rstep(1, 'down'); rstep(2, 'none'); rstep(3, '-4')
+        cstep('R', '0'); cstep(1, 'y'); cstep(2, '3')
+        pg.wait_for_timeout(100)
+        ok('no overflow %s' % name, not pg.evaluate("document.documentElement.scrollWidth > innerWidth + 1"))
+        for cid in ['calc-gcs', 'calc-rass', 'calc-cam']:
+            pg.evaluate("document.getElementById('%s').scrollIntoView({block:'start'})" % cid); pg.wait_for_timeout(150)
+            pg.screenshot(path='/home/claude/tests/f5_%s_%s.png' % (name, cid))
+    ok('no console errors', not errs, errs[:3])
+    b.close()
+print('%d/%d PASS' % (sum(r[1] for r in res), len(res)))

@@ -1,0 +1,8 @@
+5e3007fe19038448a17185232d1d415e  index.html
+32540a4b21a6acc2213cd06a1915f7c5  sw.js
+adf7f46a901080527c49eee3d3afa096  app-src/app.js
+cd82a35219121c6fea286ead8e899ffa  app-src/whatsnew.py
+e70bd2d296f8651db50ba751b0e8aa55  app-src/app.css
+df901e06268bbfa72ceb065869737dc9  app-src/shell.html
+585fc31bd85b2c276e6f09bacc9b4a82  edits_bd.py
+633b3cb74dbac56399256ddf63c4bd0c  cite_shift_bd.json
