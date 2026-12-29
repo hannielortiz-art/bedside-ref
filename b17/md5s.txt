@@ -1,0 +1,8 @@
+1f4ceb8f8a47ca23884d3b066c36f0c8  index.html
+b7a16a2759de532916d99241e790cd23  sw.js
+db6799a57a6fa5c9887671f5ef6a8c56  app-src/app.js
+e820d6294010302e72dab7088f9dc467  app-src/whatsnew.py
+e70bd2d296f8651db50ba751b0e8aa55  app-src/app.css
+df901e06268bbfa72ceb065869737dc9  app-src/shell.html
+8b58ed6a2278b25f8b4cbab4ef946600  edits_s4.py
+eee5a53ff476a967a5c1192f659acaa3  cite_shift.json
